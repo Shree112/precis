@@ -48,3 +48,9 @@ drop policy if exists "own briefs" on public.user_briefs;
 create policy "own briefs" on public.user_briefs for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
 drop policy if exists "insert feedback" on public.feedback;
 create policy "insert feedback" on public.feedback for insert to anon, authenticated with check (user_id is null or auth.uid() = user_id);
+
+-- Data API access (this project does not grant it to new tables automatically). RLS above still limits rows.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.profiles to authenticated;
+grant select, insert, update, delete on public.user_briefs to authenticated;
+grant insert on public.feedback to anon, authenticated;

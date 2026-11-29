@@ -46,7 +46,7 @@ async function newsapiAi(day) {
   const out = [];
   for (const q of NEWSAPI_QUERIES) {
     for (let page = 1; page <= q.pages; page++) {
-      const body = { ...q.body, dateStart: date, dateEnd: date, articlesCount: 100, articlesPage: page, articleBodyLen: -1, articlesSortBy: 'sourceImportance', dataType: ['news', 'pr'], resultType: 'articles', isDuplicateFilter: 'keepAll', apiKey: key };
+      const body = { ...q.body, dateStart: date, dateEnd: date, articlesCount: 100, articlesPage: page, articleBodyLen: -1, articlesSortBy: 'sourceImportance', dataType: ['news'], resultType: 'articles', isDuplicateFilter: 'keepAll', apiKey: key };
       const r = await fetch('https://eventregistry.org/api/v1/article/getArticles', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
       if (!r.ok) { log(`newsapi.ai ${q.name} p${page}: HTTP ${r.status}`); break; }
       const j = await r.json();

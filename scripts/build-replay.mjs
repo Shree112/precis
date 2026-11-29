@@ -27,6 +27,8 @@ const TAGS = ['Watchlist', 'Your sector', 'Your market', 'Outside your bubble'];
 const step = (n, s) => log(`\n== ${n}. ${s} ==`);
 const JUNK = /\/(sports?|cricket|football|entertainment|bollywood|hollywood|tv|movies?|music|lifestyle|fashion|astrology|horoscope|web-?stories|photos?|photogallery|videos?|gallery|religion|recipes?|travel|health-fitness|relationships)\//i;
 const JUNK_TITLE = /horoscope|\bIPL\b|box office|recipe|wordle|quiz of the day|live updates|LIVE:/i;
+// Paid market-research press releases ("X Market to Reach $Y Billion by 2035"): not news.
+const MARKET_PR = /\bmarket\b.{0,60}\b(size|forecast|projected|projecting|expected|estimated|to reach|to hit|to surpass|worth|valued|report|study|analysis|outlook|insights|CAGR)\b|\bCAGR\b|\bmarket (report|study|research)\b|(by|through|till) 20(2[8-9]|3\d)\b.*\bmarket\b|\bmarket\b.*(by|through) 20(2[8-9]|3\d)\b/i;
 const chunk = (arr, n) => Array.from({ length: Math.ceil(arr.length / n) }, (_, i) => arr.slice(i * n, i * n + n));
 const canonical = (url) => { try { const u = new URL(url); return (u.hostname.replace(/^www\./, '') + u.pathname).replace(/\/$/, '').toLowerCase(); } catch { return url; } };
 
@@ -48,7 +50,7 @@ for (const [di, day] of DAYS.entries()) {
       if (!x.title || seenUrl.has(cu) || seenTitle.has(ct + '|' + x.outlet)) continue;
       read += 1;
       // Cheap code filter before any model sees it: sport, entertainment, galleries, horoscopes.
-      if (JUNK.test(x.url) || JUNK_TITLE.test(x.title)) { seenUrl.add(cu); junk += 1; continue; }
+      if (JUNK.test(x.url) || JUNK_TITLE.test(x.title) || MARKET_PR.test(x.title) || /openpr\.com|einpresswire|globenewswire\.com\/news-release\/.*market|marketsandmarkets|researchandmarkets|precedenceresearch|fortunebusinessinsights|alliedmarketresearch|giiresearch/i.test(x.url)) { seenUrl.add(cu); junk += 1; continue; }
       seenUrl.add(cu); seenTitle.add(ct + '|' + x.outlet);
       const id = `d${di + 1}a${++n}`;
       const body = clean(x.body);
@@ -93,7 +95,7 @@ for (const batch of chunk(clusterList, 120)) {
   const lines = batch.map((c) => `${c.cid} | ${rep(c).title} | ${new Set(c.ids.map((id) => articles.get(id).outlet)).size} outlets`).join('\n');
   const prompt = `You triage news for an executive morning brief (India and Asia business focus).
 For each line (id | headline | outlets), decide:
-- keep: true for business, economy, markets, companies, policy or regulation, tech industry, commodities; false for sport, entertainment, crime, lifestyle, horoscopes, opinion columns, listicles, live blogs, stock-tip clickbait.
+- keep: true for business, economy, markets, companies, policy or regulation, tech industry, commodities; false for sport, entertainment, crime, lifestyle, horoscopes, opinion columns, listicles, live blogs, stock-tip clickbait, and paid market-research press releases ("X market to reach $Y by 2032", "firm releases market study").
 - topics: 1-3 from ${JSON.stringify(TOPICS)}
 - entities: up to 4 company, regulator or person names in the headline, exactly as written
 - importance: 1 (trivial) to 5 (front-page business news)
