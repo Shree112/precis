@@ -133,11 +133,13 @@ async function primary(day) {
   return out;
 }
 
+// --refetch newsapi,worldnews: pull these feeds again even if cached (e.g. after a query change).
+const REFETCH = String(a.refetch || '').split(',').map((x) => x.trim()).filter(Boolean);
 const feeds = { newsapi: newsapiAi, worldnews: worldNews, guardian, primary };
 for (const day of DAYS) {
   for (const [name, fn] of Object.entries(feeds)) {
     const file = path.join(CACHE, 'raw', day, `${name}.json`);
-    if (readJson(file, null) && !a.force) { log(`${day} ${name}: cached, skipping (use --force to refetch)`); continue; }
+    if (readJson(file, null) && !a.force && !REFETCH.includes(name)) { log(`${day} ${name}: cached, skipping (use --force to refetch)`); continue; }
     try {
       const items = (await fn(day)).filter((x) => x.title && x.url);
       writeJson(file, items);

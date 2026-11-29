@@ -2,7 +2,7 @@
 
 Read this first. It records everything built so far for Shree's **Media.net APM case study** (Topic 2: "Summarize 1,000+ daily news articles for executives using GPT; define summarization logic, filters and delivery format"), where everything lives, and what is left.
 
-Last updated: Sun 29 Nov 2026, 16:10 IST.
+Last updated: Sun 29 Nov 2026, 16:40 IST.
 
 ---
 
@@ -85,7 +85,7 @@ Last updated: Sun 29 Nov 2026, 16:10 IST.
 - Each role is pinned to one model where possible. Every story records `models: {writer, critic}`, and `meta.json` holds eval counts (facts, facts rejected, sentences dropped by critic and by number check, stories dropped) plus model usage by role.
 - Models are discovered at runtime (lists from the Gemini and Groq APIs). Free-tier reality (Nov 2026): Pro models have no free quota; Flash models allow ~5 RPM / 20 RPD; Flash-Lite ~15 RPM / 500 RPD; Groq free has low tokens-per-minute, so the Critic spreads across Groq models (recorded per story).
 
-**Latest run (#5):** ~925 articles/day, 70 outlets; 103 stories written; 403 of 415 facts confirmed; market-PR spam removed. The filter was too broad in that run (story count fell from 433 to 124). **A tightened filter is committed but not yet run** (see §5).
+**Latest run (#6, 29 Nov):** ~930 articles/day read, 535 dropped by the code filter, ~124–147 stories/day, 103 written, 403 of 415 facts confirmed. The 535 drops are **openpr.com press releases**: the cached raw pull was made when NewsAPI.ai was still asked for `dataType: ['news','pr']`. The old "433 stories" count was inflated by that spam, so the filter is right. `pull.mjs` now asks for news only, but the cache still holds the old pull. **Fix:** run "Build replay" with the new `refetch` input set to `newsapi`, which pulls NewsAPI.ai again (news only, ~18 tokens) and should give ~800 real articles/day.
 
 ### App features (live)
 - **Home:** funnel numbers (articles → stories → written and fact-checked → 6), "Six agents, one brief" strip, CTA to AI-assisted setup, sample readers
@@ -119,8 +119,8 @@ Last updated: Sun 29 Nov 2026, 16:10 IST.
 
 ## 5. What's left (in order)
 
-1. **Push the latest commits** from `Desktop\precis` (`git push`). They include the MVP-gap work (open AI onboarding, learning from taps, own email/WhatsApp views, ✦ Précis AI badges, six-agents strip) and the **tightened market-PR filter**. Commit at the top of the local copy: `9d47d6c` and the CLAUDE.md commit after it.
-2. **Rerun "Build replay"** after the push, so the filter fix restores the story count to ~350–430/day while keeping press releases out. Check the run log and `data/replay/meta.json`.
+1. Done: MVP-gap work and filter pushed; run #6 succeeded (29 Nov).
+2. **Push the `refetch` commit**, then run "Build replay" with `refetch = newsapi` to replace the press-release-heavy cached pull with real news. Check `data/replay/meta.json` (articles per feed, filteredByCode should be small, stories/day). Run after 13:30 IST if possible, when Gemini's daily quota resets.
 3. **End-to-end test on the live site as a real user:** /onboarding → draft → adjust → create account → /me Thu → tap Useful / Not for me → /me Fri (updates + "From your taps") → story page Ask → /me/email "Send to my inbox" → /me/whatsapp.
 4. Put **https://precis-brief.vercel.app** into the deck's two `[prototype URL]` placeholders.
 5. Optional: add `GROQ_API_KEY` to Vercel (Ask and onboarding fallback when Gemini is busy).

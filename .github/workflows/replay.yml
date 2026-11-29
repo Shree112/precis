@@ -8,6 +8,10 @@ on:
         description: 'Brief dates, comma-separated (each covers news from the day before)'
         required: true
         default: '2026-11-26,2026-11-27'
+      refetch:
+        description: 'Feeds to pull again even if cached (comma-separated: newsapi, worldnews, guardian, primary). Leave empty to reuse the cache.'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -33,7 +37,7 @@ jobs:
           NEWSAPI_AI_KEY: ${{ secrets.NEWSAPI_AI_KEY }}
           WORLDNEWS_API_KEY: ${{ secrets.WORLDNEWS_API_KEY }}
           GUARDIAN_API_KEY: ${{ secrets.GUARDIAN_API_KEY }}
-        run: node scripts/pull.mjs --days "${{ inputs.days }}"
+        run: node scripts/pull.mjs --days "${{ inputs.days }}" --refetch "${{ inputs.refetch }}"
       - name: Triage, storyline, write, check, edit
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
