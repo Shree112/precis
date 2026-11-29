@@ -57,3 +57,22 @@ export function independentOutlets(story: Story): number {
   const primary = story.sources.some((s) => s.primary) ? 1 : 0;
   return keys.size + primary;
 }
+
+/**
+ * Incremental updates. A story is an UPDATE for a reader when the same storyline was in that
+ * reader's brief on an earlier day: they already have the gist, so we lead with what is new.
+ * (In production "seen" also counts opens and email clicks; the replay uses "was in your brief".)
+ */
+export function seenBefore(personaId: string | undefined, story: Story): Story | undefined {
+  if (!personaId || !story.thread) return undefined;
+  const earlier = briefs
+    .filter((b) => b.personaId === personaId && b.day < story.day)
+    .sort((a, b) => b.day.localeCompare(a.day));
+  for (const b of earlier) {
+    for (const it of b.items) {
+      const s = getStory(it.storyId);
+      if (s && s.thread === story.thread) return s;
+    }
+  }
+  return undefined;
+}

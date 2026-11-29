@@ -25,9 +25,9 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: .cache
-          key: replay-${{ inputs.days }}-${{ github.run_id }}
+          key: replay-cache-${{ github.run_id }}
           restore-keys: |
-            replay-${{ inputs.days }}-
+            replay-cache-
       - name: Pull articles (free developer tiers)
         env:
           NEWSAPI_AI_KEY: ${{ secrets.NEWSAPI_AI_KEY }}
@@ -44,7 +44,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: .cache
-          key: replay-${{ inputs.days }}-${{ github.run_id }}
+          key: replay-cache-${{ github.run_id }}
       - name: Commit the replay (summaries, headlines, snippets, links only)
         run: |
           git config user.name "precis-bot"

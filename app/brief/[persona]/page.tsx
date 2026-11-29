@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Feedback } from '@/components/client';
 import { Footer, SampleBanner, TopBar, TrustChip } from '@/components/ui';
-import { formatDay, getBrief, getPersona, getStory, independentOutlets, meta, personas, pickDay, storiesForBudget } from '@/lib/data';
+import { formatDay, getBrief, getPersona, getStory, independentOutlets, meta, personas, pickDay, seenBefore, storiesForBudget } from '@/lib/data';
 
 export function generateStaticParams() {
   return personas.map((p) => ({ persona: p.id }));
@@ -55,6 +55,7 @@ export default async function BriefPage({ params, searchParams }: { params: Prom
         {shown.map((item, i) => {
           const s = getStory(item.storyId);
           if (!s) return null;
+          const seen = seenBefore(persona.id, s);
           return (
             <div key={s.id} className="card stack" style={{ gap: 10 }}>
               <Link href={`/s/${s.id}?u=${persona.id}`} className="stack" style={{ gap: 10, textDecoration: 'none' }}>
@@ -62,11 +63,21 @@ export default async function BriefPage({ params, searchParams }: { params: Prom
                   <span className="num">{i + 1}</span>
                   <TrustChip trust={s.trust} count={independentOutlets(s)} />
                   <span className="chip tag">{item.tag}</span>
+                  {seen && <span className="chip update">Update · in your {formatDay(seen.day)} brief</span>}
                 </div>
                 <h2>{s.headline}</h2>
                 <p className="why">{item.why}</p>
-                {s.whatChanged && <p className="changed"><b>What changed:</b> {s.whatChanged}</p>}
-                <p>{s.summary.map((x) => x.text).join(' ')}</p>
+                {seen ? (
+                  <>
+                    <p className="changed"><b>New since {formatDay(seen.day)}:</b> {s.whatChanged ?? s.summary[0].text}</p>
+                    <p className="small muted">You already have the background, so this is just what’s new.</p>
+                  </>
+                ) : (
+                  <>
+                    {s.whatChanged && <p className="changed"><b>What changed:</b> {s.whatChanged}</p>}
+                    <p>{s.summary.map((x) => x.text).join(' ')}</p>
+                  </>
+                )}
                 <p className="small" style={{ color: 'var(--red)', fontWeight: 600 }}>Sources, backstory and Ask →</p>
               </Link>
               <Feedback storyId={s.id} personaId={persona.id} />

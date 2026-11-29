@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Ask, Feedback } from '@/components/client';
 import { Footer, SampleBanner, TopBar, TrustChip } from '@/components/ui';
-import { formatDay, getBrief, getPersona, getStory, independentOutlets, previousInThread, siteUrl, stories } from '@/lib/data';
+import { formatDay, getBrief, getPersona, getStory, independentOutlets, previousInThread, seenBefore, siteUrl, stories } from '@/lib/data';
 import { shareLink } from '@/lib/whatsapp';
 
 export function generateStaticParams() {
@@ -26,6 +26,7 @@ export default async function StoryPage({ params, searchParams }: { params: Prom
   const persona = getPersona(u);
   const item = persona ? getBrief(persona.id, story.day)?.items.find((i) => i.storyId === story.id) : undefined;
   const prev = previousInThread(story);
+  const seen = seenBefore(persona?.id, story);
   const srcIndex = new Map(story.sources.map((s, i) => [s.id, i + 1]));
   const factSources = new Map(story.facts.map((f) => [f.id, f.sourceIds]));
   const readable = story.sources.find((s) => !s.paywall && !s.primary) ?? story.sources[0];
@@ -42,13 +43,21 @@ export default async function StoryPage({ params, searchParams }: { params: Prom
           <div className="row">
             <TrustChip trust={story.trust} count={independent} />
             {item && <span className="chip tag">{item.tag}</span>}
+            {seen && <span className="chip update">Update · in your {formatDay(seen.day)} brief</span>}
             <span className="small muted">{formatDay(story.day)}</span>
           </div>
           <h1>{story.headline}</h1>
           {item && persona && <p className="why">{persona.name.split(' ')[0]}: {item.why}</p>}
           {story.whatChanged && (
-            <p className="changed"><b>What changed:</b> {story.whatChanged}{prev && <> · <Link href={`/s/${prev.id}${persona ? `?u=${persona.id}` : ''}`}>see {formatDay(prev.day)}</Link></>}</p>
+            <p className="changed"><b>{seen ? `New since you read it on ${formatDay(seen.day)}:` : 'What changed:'}</b> {story.whatChanged}{prev && <> · <Link href={`/s/${prev.id}${persona ? `?u=${persona.id}` : ''}`}>see {formatDay(prev.day)}</Link></>}</p>
           )}
+          {seen && (
+            <details>
+              <summary>What you already read on {formatDay(seen.day)}</summary>
+              <p style={{ marginTop: 8 }}><b className="ink">{seen.headline}.</b> {seen.summary.map((x) => x.text).join(' ')}</p>
+            </details>
+          )}
+          {seen && <p className="small muted" style={{ marginBottom: -6 }}>The full picture today:</p>}
           <div className="stack" style={{ gap: 6 }}>
             {story.summary.map((s, i) => {
               const refs = Array.from(new Set(s.factIds.flatMap((f) => factSources.get(f) ?? []).map((sid) => srcIndex.get(sid)).filter(Boolean))) as number[];

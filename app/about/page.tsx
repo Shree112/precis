@@ -60,6 +60,7 @@ export default function About() {
           <h2>Edge cases handled</h2>
           <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>
             <li>One wire story republished by many outlets counts as one source, so it cannot become “Confirmed” on its own.</li>
+            <li>Incremental updates: if a storyline was in your brief yesterday, today’s card leads with only what’s new, and the background is one tap away. A storyline you already have with nothing new is not repeated.</li>
             <li>Stories that move after 7:00 keep their “Developing” label, and the next day’s brief shows what changed.</li>
             <li>Paywalled sources are tagged “May need subscription” before you click.</li>
             <li>If the WhatsApp message would go over 1,024 characters, the lowest-ranked story is dropped, never cut mid-line.</li>

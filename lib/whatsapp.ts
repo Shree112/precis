@@ -1,5 +1,5 @@
 import type { Brief, Persona, Story } from './types';
-import { days, formatDay } from './data';
+import { days, formatDay, seenBefore } from './data';
 
 /** WhatsApp business-initiated template body limit. */
 export const WHATSAPP_BODY_LIMIT = 1024;
@@ -23,7 +23,8 @@ export function buildWhatsApp(persona: Persona, brief: Brief, getStory: (id: str
   const blocks = brief.items.map((item, i) => {
     const s = getStory(item.storyId);
     if (!s) return '';
-    return `${i + 1}) ${s.headline} · ${s.trust}\n${item.why} ${shortLink(persona, brief.day, i, base)}`;
+    const update = seenBefore(persona.id, s) ? 'Update: ' : '';
+    return `${i + 1}) ${update}${s.headline} · ${s.trust}\n${item.why} ${shortLink(persona, brief.day, i, base)}`;
   }).filter(Boolean);
 
   let shown = blocks.length;

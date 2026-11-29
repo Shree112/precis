@@ -55,6 +55,7 @@ button { font: inherit; cursor: pointer; }
 .chip.Reported { background: #e9edf3; color: #2d4466; }
 .chip.Developing { background: var(--amber-soft); color: var(--amber); }
 .chip.tag { background: var(--red-soft); color: var(--red); }
+.chip.update { background: #eef1ef; color: var(--green); }
 .chip.phase { background: #eef1ef; color: var(--green); }
 
 .num { font-family: var(--display); font-weight: 700; color: var(--red); font-size: 15px; min-width: 22px; }
