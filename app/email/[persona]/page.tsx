@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { SendBrief } from '@/components/client';
 import { Footer, SampleBanner, TopBar } from '@/components/ui';
 import { getBrief, getPersona, getStory, personas, pickDay, siteUrl } from '@/lib/data';
 import { renderEmail } from '@/lib/email';
@@ -24,6 +25,10 @@ export default async function EmailPage({ params, searchParams }: { params: Prom
         <div className="card stack" style={{ gap: 4 }}>
           <p className="small muted">From: Précis &lt;brief@precis&gt; · To: {persona.name} · 7:00</p>
           <p className="ink" style={{ fontWeight: 600 }}>Subject: {subject}</p>
+        </div>
+        <div className="card stack" style={{ gap: 8 }}>
+          <h3>See it in a real inbox</h3>
+          <SendBrief personaId={persona.id} day={day} />
         </div>
         <iframe title="Email preview" srcDoc={html} style={{ width: '100%', height: 2300, border: '1px solid var(--line)', borderRadius: 14, background: '#faf8f8' }} />
       </main>

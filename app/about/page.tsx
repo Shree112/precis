@@ -11,7 +11,7 @@ const rows: [string, 'Real' | 'Mocked' | 'Replay', string][] = [
   ['Onboarding draft', 'Real', 'Live model call drafts sectors, watchlist and news types from company + role.'],
   ['Forward on WhatsApp', 'Real', 'Opens WhatsApp with the text ready (wa.me link). Shown as a Phase 2 preview, matching the roadmap.'],
   ['7:00 WhatsApp message', 'Mocked', 'The exact text is built and checked against the 1,024-character template limit; sending through the WhatsApp Cloud API is not wired up.'],
-  ['7:00 email', 'Real', 'The email shown is the real HTML that gets sent.'],
+  ['7:00 email', 'Real', 'The email shown is the real HTML; “Send to my inbox” sends it through Gmail. The scheduled 7:00 send is not switched on.'],
   ['Useful / Not for me', 'Real', 'Saved (Supabase when configured); in the prototype it does not yet retrain tomorrow’s ranking.'],
   ['Ads, paid plans, Slack/Teams', 'Mocked', 'Not built; Phase 2 on the roadmap.'],
 ];

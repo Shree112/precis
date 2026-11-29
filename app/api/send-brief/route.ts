@@ -1,0 +1,51 @@
+import { NextResponse } from 'next/server';
+import nodemailer from 'nodemailer';
+import { getBrief, getPersona, getStory, pickDay, siteUrl } from '@/lib/data';
+import { renderEmail } from '@/lib/email';
+
+export const runtime = 'nodejs';
+
+// Simple abuse limits for a public demo: per address and per server instance, per day.
+const sent = new Map<string, number>();
+let total = 0;
+let day = new Date().toISOString().slice(0, 10);
+const PER_ADDRESS = 3;
+const PER_DAY = Number(process.env.EMAIL_DAILY_CAP || 40);
+
+export async function POST(req: Request) {
+  let body: { personaId?: string; day?: string; to?: string; website?: string };
+  try { body = await req.json(); } catch { return NextResponse.json({ error: 'Bad request' }, { status: 400 }); }
+  if (body.website) return NextResponse.json({ ok: true }); // honeypot field: bots fill it, people don't
+  const to = (body.to ?? '').trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(to) || to.length > 120) return NextResponse.json({ error: 'Enter a valid email address.' }, { status: 400 });
+  const persona = getPersona(body.personaId);
+  if (!persona) return NextResponse.json({ error: 'Pick a reader first.' }, { status: 400 });
+  const d = pickDay(body.day);
+  const brief = getBrief(persona.id, d);
+  if (!brief) return NextResponse.json({ error: 'No brief for that day.' }, { status: 404 });
+
+  const user = process.env.GMAIL_USER;
+  const pass = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s/g, '');
+  if (!user || !pass) return NextResponse.json({ error: 'Email sending isn’t switched on for this deployment yet.' }, { status: 503 });
+
+  const today = new Date().toISOString().slice(0, 10);
+  if (today !== day) { day = today; total = 0; sent.clear(); }
+  if (total >= PER_DAY || (sent.get(to) ?? 0) >= PER_ADDRESS) return NextResponse.json({ error: 'Daily sending limit reached for this demo. Try again tomorrow.' }, { status: 429 });
+
+  const { subject, html } = renderEmail(persona, brief, getStory, siteUrl());
+  try {
+    const transport = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user, pass } });
+    await transport.sendMail({
+      from: `Précis <${user}>`,
+      to,
+      subject: `[Précis demo] ${subject} (${persona.name.split(' ')[0]}’s brief)`,
+      html,
+      text: `${subject}\n\nOpen the brief: ${siteUrl()}/brief/${persona.id}?day=${d}`,
+    });
+    sent.set(to, (sent.get(to) ?? 0) + 1);
+    total += 1;
+    return NextResponse.json({ ok: true });
+  } catch {
+    return NextResponse.json({ error: 'Couldn’t send right now. Try again in a minute.' }, { status: 502 });
+  }
+}

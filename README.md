@@ -36,6 +36,7 @@ Until the action runs, `data/replay` holds clearly labelled **sample data** with
 
 - `GEMINI_API_KEY` (and optionally `GROQ_API_KEY`): live Ask Précis and onboarding drafts. Without them, both fall back to stored text.
 - `NEXT_PUBLIC_SITE_URL`: the deployed address, used in WhatsApp links.
+- `GMAIL_USER`, `GMAIL_APP_PASSWORD`: “Send to my inbox” on the email page (same Gmail app password as IPO Copilot).
 - `SUPABASE_URL`, `SUPABASE_ANON_KEY` (optional): store Useful / Not for me taps. Schema in `supabase/schema.sql`.
 
 ## Local
