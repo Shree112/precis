@@ -4,34 +4,34 @@
   "day": "2026-11-26",
   "items": [
    {
-    "storyId": "1-04",
-    "why": "Boosts EV adoption, raising demand for parts",
-    "tag": "Your sector"
-   },
-   {
-    "storyId": "1-23",
-    "why": "Higher PLI payouts improve order pipeline for EV parts",
-    "tag": "Your market"
-   },
-   {
-    "storyId": "1-17",
-    "why": "Green steel price trends may affect component costs",
-    "tag": "Your market"
-   },
-   {
-    "storyId": "1-43",
-    "why": "Transmission market growth signals more part orders",
+    "storyId": "1-09",
+    "why": "Boosts cash flow from govt EV incentives",
     "tag": "Your sector"
    },
    {
     "storyId": "1-05",
-    "why": "Port terminal cuts import delays, eases working capital",
+    "why": "More chargers raise EV demand, part orders",
+    "tag": "Your sector"
+   },
+   {
+    "storyId": "1-02",
+    "why": "Royal Enfield may source large EV component volumes",
     "tag": "Your market"
    },
    {
-    "storyId": "1-37",
-    "why": "Market dip may tighten financing, impact working capital",
+    "storyId": "1-41",
+    "why": "VinFast entry could pressure local parts pricing",
     "tag": "Your market"
+   },
+   {
+    "storyId": "1-10",
+    "why": "Auto sales surge, likely lifts parts orders",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "1-38",
+    "why": "Myanmar mining issues may tighten copper/lithium supply",
+    "tag": "Outside your bubble"
    }
   ],
   "editorModel": "openai/gpt-oss-120b"
@@ -42,104 +42,109 @@
   "items": [
    {
     "storyId": "1-01",
-    "why": "Direct risk to portfolio via US tariffs on China and India.",
+    "why": "Direct threat to India holdings and regional trade flows.",
     "tag": "Your market"
    },
    {
-    "storyId": "1-20",
-    "why": "Triggers open selloff in Taiwan/Korea TSMC & Samsung peer exposure.",
+    "storyId": "1-31",
+    "why": "Impacts TSMC, Samsung, and tech-heavy India portfolios.",
     "tag": "Watchlist"
    },
    {
-    "storyId": "1-22",
-    "why": "Major Indian fintech IPO resumption affects market liquidity.",
+    "storyId": "1-30",
+    "why": "Major India fintech IPO impacts sector valuations.",
     "tag": "Your market"
    },
    {
-    "storyId": "1-07",
-    "why": "Tech volatility impacts watchlist holdings like TSMC and Tencent.",
-    "tag": "Watchlist"
+    "storyId": "1-16",
+    "why": "Rising compliance costs for Indian export-heavy holdings.",
+    "tag": "Your market"
    },
    {
-    "storyId": "1-08",
-    "why": "Massive US megacap merger structure shift impacting global tech.",
+    "storyId": "1-18",
+    "why": "Higher US inflation pressures RBI and FII flows to India.",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "1-03",
+    "why": "Massive US merger could shift global tech capital flows.",
     "tag": "Outside your bubble"
    }
   ],
-  "editorModel": "gemini-3.5-flash"
+  "editorModel": "gemini-3-flash-preview"
  },
  {
   "personaId": "meera",
   "day": "2026-11-27",
   "items": [
    {
-    "storyId": "2-61",
-    "why": "Higher Indian BEV share signals growing demand for EV parts.",
-    "tag": "Your market"
-   },
-   {
-    "storyId": "2-96",
-    "why": "Competitor Uno Minda expanding auto component revenues.",
+    "storyId": "2-81",
+    "why": "Rival Uno Minda's new e-axle plant impacts your margins.",
     "tag": "Watchlist"
    },
    {
-    "storyId": "2-89",
-    "why": "Highlights production volume risks on component supplier contracts.",
-    "tag": "Your sector"
-   },
-   {
-    "storyId": "2-58",
-    "why": "Steel demand driving manganese market impacts raw material costs.",
-    "tag": "Your sector"
-   },
-   {
-    "storyId": "2-52",
-    "why": "Royal Enfield ₹1k cr EV expansion opens supplier opportunities.",
+    "storyId": "2-61",
+    "why": "Supply chain shifts may cut customer margins by 150 bps.",
     "tag": "Your market"
    },
    {
-    "storyId": "2-63",
-    "why": "US proposes 25% tariff on Indian imports impacting exports.",
+    "storyId": "2-46",
+    "why": "Retaliatory tariffs could hike costs for US-sourced parts.",
+    "tag": "Your sector"
+   },
+   {
+    "storyId": "2-49",
+    "why": "New home charging rules could boost 2W/4W EV adoption.",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "2-55",
+    "why": "Rising oil prices may accelerate the shift to EVs.",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "2-64",
+    "why": "Strict new labeling rules for consumer goods in India.",
     "tag": "Outside your bubble"
    }
   ],
-  "editorModel": "gemini-3.5-flash"
+  "editorModel": "gemini-3-flash-preview"
  },
  {
   "personaId": "james",
   "day": "2026-11-27",
   "items": [
    {
-    "storyId": "2-63",
-    "why": "Proposed 25% US tariff poses export risk to India holdings.",
+    "storyId": "2-56",
+    "why": "Specific 25% tariff threat impacts India fund allocation.",
     "tag": "Your market"
    },
    {
-    "storyId": "2-64",
-    "why": "7.6% Q2 GDP forecast signals continued strong Indian macro.",
-    "tag": "Your market"
-   },
-   {
-    "storyId": "2-97",
-    "why": "MAS fund code update directly affects local fund structures.",
-    "tag": "Your market"
-   },
-   {
-    "storyId": "2-69",
-    "why": "Proposed 20% US tariff threatens Singapore export exposure.",
-    "tag": "Your market"
-   },
-   {
-    "storyId": "2-55",
-    "why": "US tech curbs impacting Chinese AI affect TSMC/Alibaba.",
+    "storyId": "2-58",
+    "why": "Nvidia server halt impacts TSMC and regional tech flows.",
     "tag": "Watchlist"
    },
    {
-    "storyId": "2-60",
-    "why": "Argentina bans money printing to curb hyperinflation.",
+    "storyId": "2-46",
+    "why": "Retaliatory tariff calls signal rising India-US trade risk.",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "2-61",
+    "why": "Supply chain shifts to hit Indian automaker margins.",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "2-66",
+    "why": "Hawkish BOJ signal may tighten regional liquidity/carry.",
+    "tag": "Your sector"
+   },
+   {
+    "storyId": "2-50",
+    "why": "New ECB leadership impacts global rate environment.",
     "tag": "Outside your bubble"
    }
   ],
-  "editorModel": "gemini-3.5-flash"
+  "editorModel": "gemini-3-flash-preview"
  }
 ]
