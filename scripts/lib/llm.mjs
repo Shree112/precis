@@ -10,6 +10,7 @@ const DELAY = Number(process.env.LLM_DELAY_MS || 4500);
 export const used = new Set();
 let last = 0;
 const dead = new Set();
+const busyUntil = new Map(); // model -> time it can be tried again after a 503/429
 let catalog;
 
 const verOf = (id) => Number((/(\d+(?:\.\d+)?)/.exec(id) || [0, 0])[1]);
@@ -37,21 +38,21 @@ async function discover() {
 
 function pickGemini(list, tier) {
   const want = tier === 'fast' ? process.env.GEMINI_FAST_MODEL : process.env.GEMINI_MODEL;
-  if (want && !dead.has(want)) return want;
-  const live = list.filter((id) => !dead.has(id));
-  const alias = tier === 'fast' ? ['gemini-flash-lite-latest', 'gemini-flash-latest'] : ['gemini-flash-latest'];
-  for (const a of alias) if (live.includes(a)) return a;
-  const isLite = (id) => /flash-lite/.test(id);
-  const isFlash = (id) => /flash/.test(id) && !isLite(id);
-  const stable = (ids) => [...ids.filter((id) => !/preview/.test(id)), ...ids.filter((id) => /preview/.test(id))];
-  const byVer = (ids) => [...ids].sort((x, y) => verOf(y) - verOf(x));
-  const order = tier === 'fast' ? [...stable(byVer(live.filter(isLite))), ...stable(byVer(live.filter(isFlash)))] : [...stable(byVer(live.filter(isFlash))), ...stable(byVer(live.filter(isLite)))];
-  return order[0];
+  const ok = (id) => id && !dead.has(id) && (busyUntil.get(id) ?? 0) < Date.now();
+  if (ok(want)) return want;
+  const live = list.filter(ok);
+  // Non-thinking 2.5 models answer in seconds; "latest" aliases think first and are often overloaded.
+  const prefs = tier === 'fast'
+    ? [/^gemini-2\.5-flash-lite$/, /^gemini-3\.1-flash-lite$/, /^gemini-flash-lite-latest$/, /flash-lite/, /^gemini-2\.5-flash$/, /flash/]
+    : [/^gemini-2\.5-flash$/, /^gemini-3-flash/, /^gemini-flash-latest$/, /^gemini-3\.1-flash-lite$/, /flash/];
+  for (const re of prefs) { const hit = live.find((id) => re.test(id)); if (hit) return hit; }
+  return live[0];
 }
 function pickGroq(list) {
   const want = process.env.GROQ_MODEL;
-  if (want && !dead.has(want)) return want;
-  const live = list.filter((id) => !dead.has(id));
+  const ok = (id) => id && !dead.has(id) && (busyUntil.get(id) ?? 0) < Date.now();
+  if (ok(want)) return want;
+  const live = list.filter(ok);
   const prefs = [/gpt-oss-120b/, /llama-4-maverick/, /kimi-k2/, /qwen3-32b/, /llama.*70b/, /gpt-oss-20b/, /llama-4-scout/, /llama/];
   for (const re of prefs) { const hit = live.find((id) => re.test(id)); if (hit) return hit; }
   return live[0];
@@ -61,7 +62,7 @@ async function gemini(model, prompt) {
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
-    body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.2, responseMimeType: 'application/json' } }),
+    body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.2, responseMimeType: 'application/json', ...(/^gemini-2\.5-flash/.test(model) ? { thinkingConfig: { thinkingBudget: 0 } } : {}) } }),
   });
   if (!r.ok) throw new Error(`gemini ${model} ${r.status}: ${(await r.text()).slice(0, 200)}`);
   const j = await r.json();
@@ -89,11 +90,11 @@ export async function askJson(prompt, { tier = 'smart', label = '' } = {}) {
   if (process.env.MOCK_LLM) return mock(prompt, label);
   const cat = await discover();
   let err = new Error('Set GEMINI_API_KEY or GROQ_API_KEY');
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 8; i++) {
     const g = process.env.GEMINI_API_KEY ? pickGemini(cat.gemini, tier) : undefined;
     const q = process.env.GROQ_API_KEY ? pickGroq(cat.groq) : undefined;
-    const [provider, model] = i < 3 && g ? ['gemini', g] : q ? ['groq', q] : g ? ['gemini', g] : [];
-    if (!model) break;
+    const [provider, model] = (i % 4 < 3 && g) || !q ? (g ? ['gemini', g] : []) : ['groq', q];
+    if (!model) { busyUntil.clear(); await sleep(15000); continue; }
     const wait = last + DELAY - Date.now();
     if (wait > 0) await sleep(wait);
     last = Date.now();
@@ -107,7 +108,8 @@ export async function askJson(prompt, { tier = 'smart', label = '' } = {}) {
       const msg = String(e.message);
       log(`  ${label} ${provider}/${model} failed: ${msg.slice(0, 140)}`);
       if (/ 404|not found|no longer avail|does not exist|decommissioned/i.test(msg)) dead.add(model);
-      else if (/429|RESOURCE_EXHAUSTED|rate/i.test(msg)) await sleep(20000);
+      else if (/ 503| 429|RESOURCE_EXHAUSTED|UNAVAILABLE|overloaded|high demand|rate/i.test(msg)) busyUntil.set(model, Date.now() + 90000);
+      if (i === 7) await sleep(15000);
     }
   }
   throw err;
