@@ -264,8 +264,7 @@ footer.foot a { color: var(--text); text-decoration-color: var(--line2); text-un
   .stats .kpi { font-size: 40px; }
 }
 
-/* ---------- Design directions (preview with ?theme=paper | violet) ---------- */
-/* B · Paper: light, editorial, consultancy-briefing feel. */
+/* ---------- Themes: Paper (default, light) and Midnight (dark, the :root values above). ---------- */
 html[data-theme='paper'] {
   color-scheme: light;
   --bg: #f7f6fa; --card: #ffffff; --card2: #f3f1f8;
@@ -281,12 +280,8 @@ html[data-theme='paper'] .preview .pc, html[data-theme='paper'] .film, html[data
 html[data-theme='paper'] .phone { box-shadow: 0 30px 60px -30px rgba(40, 30, 80, 0.35); }
 html[data-theme='paper'] .card.feature { background: linear-gradient(135deg, #f1edfb, #ffffff 60%); }
 
-/* C · Violet: dark, but carried by Media.net's deep purple instead of black. */
-html[data-theme='violet'] {
-  --bg: #0e0b1a; --card: #161229; --card2: #1d1834;
-  --line: rgba(209, 202, 229, 0.09); --line2: rgba(209, 202, 229, 0.17); --line3: rgba(209, 202, 229, 0.34);
-  --ink: #f2effa; --text: #c9c3dd; --muted: #8f88a8; --on-ink: #120e22;
-  --rose: #ff6f9f; --violet: #b19cff; --grad: linear-gradient(90deg, #d51254, #9b7eff);
-  --topbg: rgba(14, 11, 26, 0.74); --glass: rgba(26, 21, 46, 0.88);
-  --glow1: rgba(213, 18, 84, 0.12); --glow2: rgba(66, 37, 166, 0.42);
-}
+
+.themeToggle { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line2); background: transparent; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; transition: color 0.2s, border-color 0.2s; }
+.themeToggle:hover { color: var(--ink); border-color: var(--line3); }
+.themeToggle svg { width: 16px; height: 16px; }
+@media (max-width: 760px) { .navlink { display: none; } }

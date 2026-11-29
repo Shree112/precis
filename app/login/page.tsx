@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useState } from 'react';
 import { GoogleButton } from '@/components/google';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { supabaseBrowser } from '@/lib/supabase/browser';
 
 const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
@@ -53,7 +54,7 @@ function Login() {
 
   return (
     <>
-      <header className="top"><div className="wrap wide"><Link href="/" className="logo">Précis<i /></Link></div></header>
+      <header className="top"><div className="wrap wide"><Link href="/" className="logo">Précis<i /></Link><ThemeToggle /></div></header>
       <main className="wrap stack" style={{ paddingTop: 72, maxWidth: 440, gap: 22 }}>
         <div className="stack rise" style={{ gap: 10 }}>
           <span className="eyebrow">{saving ? 'Your draft is ready' : mode === 'signup' ? 'Get started' : 'Welcome back'}</span>

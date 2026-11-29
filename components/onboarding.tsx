@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useEffect } from 'react';
 import { AiBadge } from '@/components/ai';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { NEWS_TYPES, TOPICS, type Profile } from '@/lib/topics';
 
 interface Draft { sectors: string[]; watchlist: string[]; newsTypes: string[]; budgetMin: number; note: string; model: string }
@@ -97,7 +98,7 @@ export function OnboardingForm({ existing, signedIn, canSave }: { existing: Prof
 
   return (
     <>
-      <header className="top"><div className="wrap"><Link href="/" className="logo"><i />Précis</Link>{existing ? <Link className="btn ghost" href="/me">Back to my brief</Link> : !signedIn && canSave ? <Link className="btn ghost" href="/login">Sign in</Link> : null}</div></header>
+      <header className="top"><div className="wrap wide"><Link href="/" className="logo"><i />Précis</Link><div className="row"><ThemeToggle />{existing ? <Link className="btn ghost" href="/me">Back to my brief</Link> : !signedIn && canSave ? <Link className="btn ghost" href="/login?mode=signin">Sign in</Link> : null}</div></div></header>
       <main className="wrap stack" style={{ paddingTop: 24, maxWidth: 640 }}>
         <p className="small muted">Step {step === 'who' ? 1 : 2} of 2</p>
         {step === 'who' ? (

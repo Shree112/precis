@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { days, formatDay } from '@/lib/data';
+import { ThemeToggle } from './theme-toggle';
 
 /** Header for a signed-in reader: day switch, views of their brief, profile, sign out. */
 export function MeNav({ day, view }: { day: string; view: 'brief' | 'email' | 'whatsapp' }) {
@@ -17,6 +18,7 @@ export function MeNav({ day, view }: { day: string; view: 'brief' | 'email' | 'w
             <Link href={`/me/email?day=${day}`} className={view === 'email' ? 'on' : ''}>Email</Link>
             <Link href={`/me/whatsapp?day=${day}`} className={view === 'whatsapp' ? 'on' : ''}>WhatsApp</Link>
           </nav>
+          <ThemeToggle />
           <Link className="btn ghost" href="/onboarding">Profile</Link>
           <form action="/auth/signout" method="post"><button className="btn ghost">Sign out</button></form>
         </div>

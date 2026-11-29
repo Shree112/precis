@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { days, formatDay, meta, personas } from '@/lib/data';
 import { AuthNav } from './auth-nav';
+import { ThemeToggle } from './theme-toggle';
 import type { Trust } from '@/lib/types';
 
 export function TrustChip({ trust, count }: { trust: Trust; count?: number }) {
@@ -24,6 +25,7 @@ export function TopBar({ persona, day, path, landing }: { persona?: string; day?
                 <Link key={d} href={path(persona, d)} className={d === day ? 'on' : ''}>{formatDay(d)}</Link>
               ))}
             </nav>
+            <ThemeToggle />
           </div>
         ) : (
           <nav className="nav">
@@ -37,6 +39,7 @@ export function TopBar({ persona, day, path, landing }: { persona?: string; day?
             ) : (
               <Link className="navlink" href="/about">About this prototype</Link>
             )}
+            <ThemeToggle />
             <AuthNav />
           </nav>
         )}
