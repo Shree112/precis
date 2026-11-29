@@ -93,6 +93,14 @@ Last updated: Sun 29 Nov 2026, 23:00 IST.
 - Email (`lib/email.ts`) is a light consultancy-briefing layout: dark masthead, "Good morning", short intro, Editor's choice, Also today, sign-off.
 - Signed-out landing `/`: hero + Continue with Google, live funnel, 30-second self-playing walkthrough (`components/walkthrough.tsx`), sample readers (`components/samples.tsx`), real email + WhatsApp previews, six agents, CTA. `/privacy` page.
 
+### 29 Nov late: onboarding, geography, USPs
+- Onboarding asks only designation + company; the agent infers company type (`/api/draft-profile` returns `companyType`). Location is detected from Vercel IP headers (`x-vercel-ip-country/city`) and shown on the review step with **News from: {country} first / Across Asia / Global** (`lib/geo.ts`). Profiles have `location`, `country`, `coverage` (columns added in Supabase).
+- Ranking: `geoScore` (story markets from text + outlet domains) and `SECTOR_WORDS` keyword matching so new sectors (Advertising, Media, Internet, AI, Startups, Retail, Real estate, Aviation) work before the pipeline re-tags. The pipeline's Triage topic list was extended too.
+- Google sign-in no longer saves stale onboarding drafts (`/auth/finish?save=1` only from "Save my brief"); new users without a profile go to onboarding with a "Welcome, {first name}".
+- Landing: "Why Précis" grid of S1–S7 + S11/S8 previews, Ask Précis showcase, "Never read the same story twice" (real James update), walkthrough now 7 chapters incl. Ask and next-morning update.
+- Logo: `components/logo.tsx` (lines narrowing to a pink dot), `app/icon.svg`, `app/apple-icon.png`, `public/mark-96.png` (email). WhatsApp: realistic iPhone mock-up `components/whatsapp-phone.tsx`.
+- Model names are no longer shown to users (kept in data and the deck).
+
 ### Google sign-in (29 Nov)
 - Code: `components/google.tsx` (Supabase `signInWithOAuth`), `app/auth/callback/route.ts` (code → session), `app/auth/finish/page.tsx` (saves an onboarding draft, then /me).
 - Google Cloud project **Precis** (`precis-516217`, Shree's Google account): Web OAuth client with redirect URI `https://tmknuklhcifzrcuvbstf.supabase.co/auth/v1/callback`; consent screen External, **In production**; home page, /privacy and authorized domains set.

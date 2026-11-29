@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Logo } from '@/components/logo';
 import { days, formatDay, meta, personas } from '@/lib/data';
 import { AuthNav } from './auth-nav';
 import { ThemeToggle } from './theme-toggle';
@@ -12,7 +13,7 @@ export function TopBar({ persona, day, path, landing }: { persona?: string; day?
   return (
     <header className="top">
       <div className="wrap wide">
-        <Link href="/" className="logo"><i />Précis</Link>
+        <Link href="/" className="logo"><Logo /></Link>
         {persona && day && path ? (
           <div className="row">
             <nav className="seg" aria-label="Reader">

@@ -1,6 +1,7 @@
 import { stories } from './data';
 import { complete, llmConfigured } from './llm';
-import type { Profile } from './topics';
+import { geoScore } from './geo';
+import { SECTOR_WORDS, type Profile } from './topics';
 import type { BriefItem, Story } from './types';
 
 const TAGS: BriefItem['tag'][] = ['Watchlist', 'Your sector', 'Your market', 'Outside your bubble'];
@@ -17,12 +18,13 @@ export const emptyLearned = (): Learned => ({ up: new Map(), down: new Map(), up
 /** Code score, as in the deck: watchlist and sector matches first, then trust and coverage, then what the reader's taps taught us. */
 export function scoreFor(profile: Profile, story: Story, learned: Learned = emptyLearned()): number {
   const watch = matches(story, profile.watchlist).length;
-  const sector = story.topics.filter((t) => profile.sectors.includes(t)).length;
+  const hay = ` ${story.headline} ${story.entities.join(' ')} ${story.summary.map((x) => x.text).join(' ')} `.toLowerCase();
+  const sector = profile.sectors.filter((t) => story.topics.includes(t) || (SECTOR_WORDS[t] ?? []).some((w) => hay.includes(w))).length;
   const types = matches(story, profile.news_types).length;
   const trust = story.trust === 'Confirmed' ? 1.5 : story.trust === 'Developing' ? 0.5 : 0;
   const up = story.topics.reduce((n, t) => n + (learned.up.get(t) ?? 0), 0);
   const down = story.topics.reduce((n, t) => n + (learned.down.get(t) ?? 0), 0);
-  return Math.min(watch, 2) * 6 + Math.min(sector, 2) * 3 + Math.min(types, 1) + trust + Math.min(story.sources.length, 4) * 0.5 + Math.min(up, 2) * 1.5 - Math.min(down, 3) * 3;
+  return Math.min(watch, 2) * 6 + Math.min(sector, 2) * 3 + Math.min(types, 1) + trust + Math.min(story.sources.length, 4) * 0.5 + Math.min(up, 2) * 1.5 - Math.min(down, 3) * 3 + geoScore(story, profile.country, profile.coverage ?? 'home');
 }
 
 export interface UserBrief { items: BriefItem[]; model: string }
@@ -55,7 +57,7 @@ export async function buildUserBrief(profile: Profile, day: string, seenThreads:
   const prompt = `You are the Editor of a personal 7:00 morning brief.
 Reader: ${profile.designation} at ${profile.company_name ? `${profile.company_name}, ` : ''}${profile.company_type}.
 Sectors: ${profile.sectors.join(', ') || 'none set'}. Watchlist: ${profile.watchlist.join(', ') || 'none set'}. News types: ${profile.news_types.join(', ') || 'any'}.
-Reading budget: ${profile.budget_min} minutes = up to ${want} stories.
+${profile.location ? `Based in ${profile.location}. Wants ${profile.coverage === 'global' ? 'global news' : profile.coverage === 'asia' ? 'news from across Asia' : `${profile.country || profile.location} news first`}.\n` : ''}Reading budget: ${profile.budget_min} minutes = up to ${want} stories.
 ${learned.downHeadlines.length ? `Earlier the reader marked these "Not for me" (avoid similar stories): ${learned.downHeadlines.slice(0, 5).join(' | ')}` : ''}
 ${learned.upHeadlines.length ? `Earlier the reader marked these "Useful" (more like these): ${learned.upHeadlines.slice(0, 5).join(' | ')}` : ''}
 Pick up to ${want} stories, most useful first: news that changes a decision for this reader. Pick fewer if fewer are genuinely useful; never pad.

@@ -1,35 +1,40 @@
 'use client';
 
 import Link from 'next/link';
+import { Logo } from '@/components/logo';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useEffect } from 'react';
 import { AiBadge } from '@/components/ai';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { countryOf, coverageLabel, type Coverage } from '@/lib/geo';
 import { NEWS_TYPES, TOPICS, type Profile } from '@/lib/topics';
 
-interface Draft { sectors: string[]; watchlist: string[]; newsTypes: string[]; budgetMin: number; note: string; model: string }
+interface Draft { companyType: string; sectors: string[]; watchlist: string[]; newsTypes: string[]; budgetMin: number; note: string; model: string }
 
 function Toggle({ on, label, onClick }: { on: boolean; label: string; onClick: () => void }) {
   return <button type="button" className={`chip pick ${on ? 'on' : ''}`} aria-pressed={on} onClick={onClick}>{on ? '✓ ' : ''}{label}</button>;
 }
 
 const EXAMPLES = [
-  { designation: 'COO', companyType: 'EV components manufacturer', companyName: '' },
-  { designation: 'Portfolio Manager', companyType: 'Asia equities fund', companyName: '' },
-  { designation: 'Head of Strategy', companyType: 'Fintech payments company', companyName: 'Razorpay' },
-  { designation: 'CFO', companyType: 'FMCG company', companyName: '' },
+  { designation: 'COO', companyType: '', companyName: 'Sona BLW', location: 'Bengaluru, India' },
+  { designation: 'Portfolio Manager', companyType: 'Asia equities fund', companyName: '', location: 'Singapore' },
+  { designation: 'Product Manager', companyType: '', companyName: 'Media.net', location: 'Mumbai, India' },
+  { designation: 'Head of Strategy', companyType: '', companyName: 'Razorpay', location: 'Bengaluru, India' },
 ];
-const AGENT_STEPS = ['Reading your role and company', 'Choosing sectors that move your business', 'Finding companies, rivals and regulators to watch', 'Setting how much you have time to read'];
+const AGENT_STEPS = ['Looking up your company and role', 'Choosing sectors that move your business', 'Finding companies, rivals and regulators in your market', 'Setting how much you have time to read'];
 
 export const DRAFT_KEY = 'precis:draft';
 
-export function OnboardingForm({ existing, signedIn, canSave }: { existing: Profile | null; signedIn: boolean; canSave: boolean }) {
+export function OnboardingForm({ existing, signedIn, canSave, detected, firstName }: { existing: Profile | null; signedIn: boolean; canSave: boolean; detected?: string; firstName?: string }) {
   const router = useRouter();
   const [step, setStep] = useState<'who' | 'review'>(existing ? 'review' : 'who');
   const [designation, setDesignation] = useState(existing?.designation ?? '');
   const [companyType, setCompanyType] = useState(existing?.company_type ?? '');
   const [companyName, setCompanyName] = useState(existing?.company_name ?? '');
+  const [location, setLocation] = useState(existing?.location ?? detected ?? '');
+  const [coverage, setCoverage] = useState<Coverage>(existing?.coverage ?? 'home');
+  const country = countryOf(location);
   const [sectors, setSectors] = useState<string[]>(existing?.sectors ?? []);
   const [watchlist, setWatchlist] = useState<string[]>(existing?.watchlist ?? []);
   const [newsTypes, setNewsTypes] = useState<string[]>(existing?.news_types ?? []);
@@ -55,13 +60,13 @@ export function OnboardingForm({ existing, signedIn, canSave }: { existing: Prof
 
   async function draft(e: React.FormEvent) {
     e.preventDefault();
-    if (!designation.trim() || !companyType.trim()) { setError('Enter your designation and the type of company.'); return; }
+    if (!designation.trim() || !(companyName.trim() || companyType.trim())) { setError('Enter your designation and your company.'); return; }
     setBusy(true); setError(null);
     try {
-      const r = await fetch('/api/draft-profile', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ designation, companyType, companyName }) });
+      const r = await fetch('/api/draft-profile', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ designation, companyType, companyName, location, country, coverage }) });
       const d = (await r.json()) as Draft & { error?: string };
       if (!r.ok) throw new Error(d.error || 'Something went wrong');
-      setSectors(d.sectors); setWatchlist(d.watchlist); setNewsTypes(d.newsTypes); setBudget(d.budgetMin); setNote(d.note); setModel(d.model);
+      if (d.companyType) setCompanyType(d.companyType); setSectors(d.sectors); setWatchlist(d.watchlist); setNewsTypes(d.newsTypes); setBudget(d.budgetMin); setNote(d.note); setModel(d.model);
       setDrafted({ sectors: d.sectors, watchlist: d.watchlist, newsTypes: d.newsTypes });
       setStep('review');
     } catch (err) { setError(err instanceof Error ? err.message : 'Something went wrong'); } finally { setBusy(false); }
@@ -69,7 +74,7 @@ export function OnboardingForm({ existing, signedIn, canSave }: { existing: Prof
 
   async function save() {
     if (!sectors.length) { setError('Keep at least one sector.'); return; }
-    const payload = { designation, companyType, companyName, sectors, watchlist, newsTypes, budgetMin: budget, whatsappOptIn: whatsapp, agentNote: note };
+    const payload = { name: firstName ?? '', designation, companyType, companyName, location, country, coverage, sectors, watchlist, newsTypes, budgetMin: budget, whatsappOptIn: whatsapp, agentNote: note };
     if (!signedIn) {
       if (!canSave) { setError('Saving isn’t switched on for this deployment yet.'); return; }
       try { localStorage.setItem(DRAFT_KEY, JSON.stringify(payload)); } catch { /* storage unavailable */ }
@@ -98,19 +103,19 @@ export function OnboardingForm({ existing, signedIn, canSave }: { existing: Prof
 
   return (
     <>
-      <header className="top"><div className="wrap wide"><Link href="/" className="logo"><i />Précis</Link><div className="row"><ThemeToggle />{existing ? <Link className="btn ghost" href="/me">Back to my brief</Link> : !signedIn && canSave ? <Link className="btn ghost" href="/login?mode=signin">Sign in</Link> : null}</div></div></header>
+      <header className="top"><div className="wrap wide"><Link href="/" className="logo"><Logo /></Link><div className="row"><ThemeToggle />{existing ? <Link className="btn ghost" href="/me">Back to my brief</Link> : !signedIn && canSave ? <Link className="btn ghost" href="/login?mode=signin">Sign in</Link> : null}</div></div></header>
       <main className="wrap stack" style={{ paddingTop: 24, maxWidth: 640 }}>
         <p className="small muted">Step {step === 'who' ? 1 : 2} of 2</p>
         {step === 'who' ? (
           <>
             <div className="row"><AiBadge label="AI-assisted setup" /><span className="small muted">about 30 seconds · no sign-up needed to try</span></div>
-            <h1>Tell us two things. Précis AI does the rest.</h1>
-            <p className="muted">Most news apps make you tick 40 boxes. Here an agent drafts your sectors, watchlist and reading time from your role, and you just fix what’s off.</p>
+            <h1>{firstName ? `Welcome, ${firstName}. ` : ''}Your role and company. <em>Précis AI</em> does the rest.</h1>
+            <p className="muted">Most news apps make you tick 40 boxes. Here an agent looks up your company, then drafts your sectors, watchlist, market and reading time. You just fix what’s off.</p>
             <div className="stack" style={{ gap: 6 }}>
               <span className="small muted">Try an example:</span>
               <div className="row">{EXAMPLES.map((ex) => (
-                <button type="button" key={ex.designation + ex.companyType} className="chip pick" onClick={() => { setDesignation(ex.designation); setCompanyType(ex.companyType); setCompanyName(ex.companyName); setError(null); }}>
-                  {ex.designation} · {ex.companyName ? `${ex.companyName}, ` : ''}{ex.companyType}
+                <button type="button" key={ex.designation + ex.companyType} className="chip pick" onClick={() => { setDesignation(ex.designation); setCompanyType(ex.companyType); setCompanyName(ex.companyName); setLocation(ex.location); setError(null); }}>
+                  {ex.designation} · {ex.companyName || ex.companyType}
                 </button>
               ))}</div>
             </div>
@@ -118,11 +123,11 @@ export function OnboardingForm({ existing, signedIn, canSave }: { existing: Prof
               <label className="stack" style={{ gap: 4 }}><span className="small muted">Your designation</span>
                 <input className="field" value={designation} onChange={(e) => { setDesignation(e.target.value); setError(null); }} placeholder="e.g. COO, Head of Strategy, Portfolio Manager" />
               </label>
-              <label className="stack" style={{ gap: 4 }}><span className="small muted">Type of company</span>
-                <input className="field" value={companyType} onChange={(e) => { setCompanyType(e.target.value); setError(null); }} placeholder="e.g. EV components maker, NBFC, Asia equities fund" />
+              <label className="stack" style={{ gap: 4 }}><span className="small muted">Company</span>
+                <input className="field" value={companyName} onChange={(e) => { setCompanyName(e.target.value); setError(null); }} placeholder="e.g. Media.net, Sona BLW, or your fund’s name" />
               </label>
-              <label className="stack" style={{ gap: 4 }}><span className="small muted">Company name (optional)</span>
-                <input className="field" value={companyName} onChange={(e) => setCompanyName(e.target.value)} placeholder="Helps the agent suggest rivals" />
+              <label className="stack" style={{ gap: 4 }}><span className="small muted">What it does <span className="tiny">(optional: Précis AI works this out)</span></span>
+                <input className="field" value={companyType} onChange={(e) => { setCompanyType(e.target.value); setError(null); }} placeholder="e.g. Ad tech company, EV components maker" />
               </label>
               {error && <p className="err">{error}</p>}
               <button className="btn primary" disabled={busy}>{busy ? 'Précis AI is drafting…' : '✦ Draft my brief with Précis AI'}</button>
@@ -138,11 +143,22 @@ export function OnboardingForm({ existing, signedIn, canSave }: { existing: Prof
           </>
         ) : (
           <>
-            <div className="row"><AiBadge label={`Drafted by Précis AI${model && model !== 'rules' ? ` · ${model}` : ''}`} /></div>
+            <div className="row"><AiBadge label="Drafted by Précis AI" /></div>
             <h1>Here’s what Précis AI drafted</h1>
             <p className="small muted">Everything is pre-ticked. Tap to remove, add what’s missing, and you’re done.</p>
             <p className="muted">{designation} · {companyName ? `${companyName}, ` : ''}{companyType} · <button type="button" className="linkbtn" onClick={() => setStep('who')}>change</button></p>
-            {note && <p className="changed"><b>Agent:</b> {note}</p>}
+            {note && <p className="changed"><b>✦ Précis AI</b>{note}</p>}
+
+            <section className="card stack" style={{ gap: 12 }}>
+              <h3>Your news map</h3>
+              <label className="stack" style={{ gap: 4 }}><span className="small muted">Based in{detected && location === detected ? ' · detected from your connection' : ''}</span>
+                <input className="field" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="e.g. Singapore, or Bengaluru, India" />
+              </label>
+              <div className="seg" role="radiogroup" aria-label="News from">
+                {(['home', 'asia', 'global'] as Coverage[]).map((c) => <button type="button" key={c} role="radio" aria-checked={coverage === c} className={coverage === c ? 'on' : ''} onClick={() => setCoverage(c)}>{coverageLabel(c, country)}</button>)}
+              </div>
+              <p className="small muted">{coverage === 'home' ? `Stories about ${country || 'your market'} rank first; big regional and global news still gets in.` : coverage === 'asia' ? 'Stories from across Asia rank first.' : 'No home bias: the biggest stories for your sectors, wherever they happen.'}</p>
+            </section>
 
             <section className="card stack" style={{ gap: 10 }}>
               <h3>Sectors <span className="small muted">(tap to add or remove)</span></h3>

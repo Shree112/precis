@@ -29,6 +29,9 @@ export async function POST(req: Request) {
     sectors, watchlist: clip(b.watchlist, undefined, 15), news_types: clip(b.newsTypes, NEWS_TYPES),
     budget_min: budget, whatsapp_opt_in: Boolean(b.whatsappOptIn),
     agent_note: String(b.agentNote ?? '').slice(0, 160) || null,
+    location: String(b.location ?? '').trim().slice(0, 80) || null,
+    country: String(b.country ?? '').trim().slice(0, 60) || null,
+    coverage: ['home', 'asia', 'global'].includes(String(b.coverage)) ? String(b.coverage) : 'home',
     updated_at: new Date().toISOString(),
   });
   if (error) return NextResponse.json({ error: 'Could not save your profile. Try again.' }, { status: 500 });

@@ -40,7 +40,7 @@ export function renderEmail(persona: Persona, brief: Brief, getStory: (id: strin
 ${meta(lead.s, lead.item.tag, leadSeen)}
 <a href="${url(lead.s)}" style="font-family:${SERIF};font-size:27px;line-height:1.18;letter-spacing:-0.6px;font-weight:600;color:${INK};text-decoration:none">${esc(lead.s.headline)}</a>
 <div style="font-family:${SANS};font-size:14.5px;line-height:1.55;color:${INK};font-weight:500;margin:12px 0 0"><span style="color:${PURPLE}">&#10022;</span>&nbsp;${esc(lead.item.why)}</div>
-${lead.s.whatChanged ? `<div style="font-family:${SANS};font-size:14.5px;line-height:1.6;color:${INK};border-left:2px solid ${ACCENT};padding:2px 0 2px 14px;margin:16px 0 0"><b>${leadSeen ? `New since ${formatDay(leadSeen.day)}.` : 'What changed.'}</b> ${esc(lead.s.whatChanged)}</div>` : ''}
+${lead.s.whatChanged ? `<div style="font-family:${SANS};font-size:14.5px;line-height:1.6;color:${INK};background:#f7f6fa;border:1px solid ${LINE};border-radius:8px;padding:10px 14px;margin:16px 0 0"><b>${leadSeen ? `New since ${formatDay(leadSeen.day)}.` : 'What changed.'}</b> ${esc(lead.s.whatChanged)}</div>` : ''}
 ${leadSeen ? '' : `<div style="font-family:${SANS};font-size:15px;line-height:1.7;color:${TEXT};margin:14px 0 0">${esc(lead.s.summary.map((x) => x.text).join(' '))}</div>`}
 <div style="margin:18px 0 0"><a href="${url(lead.s)}" style="font-family:${SANS};font-size:13px;font-weight:600;letter-spacing:0.3px;color:${INK};text-decoration:none;border-bottom:1px solid ${ACCENT};padding-bottom:2px">Read with sources&nbsp;&rarr;</a></div>
 </td></tr>` : '';
@@ -77,7 +77,7 @@ ${meta(s, item.tag, seen)}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;background:#ffffff;border:1px solid ${LINE}">
 <tr><td style="background:#0f0f10;padding:22px 40px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-<td style="font-family:${SERIF};font-size:24px;font-weight:700;letter-spacing:-1px;color:#f4f2f8;line-height:1">Précis<span style="color:#d51254">.</span></td>
+<td style="font-family:${SERIF};font-size:24px;font-weight:700;letter-spacing:-1px;color:#f4f2f8;line-height:1"><img src="${base}/mark-96.png" width="28" height="28" alt="" style="vertical-align:middle;margin-right:10px;border:1px solid #2a2a2e;border-radius:7px">Précis</td>
 <td align="right" style="font-family:${SANS};font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#9b98a3">${formatDay(brief.day)} · 7:00</td>
 </tr></table></td></tr>
 <tr><td style="height:3px;background:#d51254;line-height:3px;font-size:0">&nbsp;</td></tr>

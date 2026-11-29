@@ -11,13 +11,17 @@ export interface FilmProps {
   watchlist: string[];
   stories: FilmStory[];
   whatsapp: string;
+  update?: { prev: string; headline: string; changed: string; why: string };
+  ask?: { headline: string; q: string; a: string };
 }
 
 const CHAPTERS = [
-  { label: 'Two answers', ms: 6000 },
+  { label: 'Role + company', ms: 6000 },
   { label: 'AI drafts', ms: 7000 },
   { label: 'You adjust', ms: 5000 },
-  { label: 'Your 7:00 brief', ms: 7000 },
+  { label: '7:00 brief', ms: 7000 },
+  { label: 'Ask Précis', ms: 7500 },
+  { label: 'Only what’s new', ms: 6500 },
   { label: 'Delivered', ms: 6000 },
 ];
 const TOTAL = CHAPTERS.reduce((a, c) => a + c.ms, 0);
@@ -70,16 +74,16 @@ export function Walkthrough(f: FilmProps) {
 
   return (
     <div className="film" ref={ref} aria-label="Walkthrough: setting up Précis">
-      <div className="chrome"><i /><i /><i /><span className="url">precis-brief.vercel.app/{scene < 3 ? 'onboarding' : 'me'}</span></div>
+      <div className="chrome"><i /><i /><i /><span className="url">precis-brief.vercel.app/{scene < 3 ? 'onboarding' : scene === 4 ? 's/story' : 'me'}</span></div>
       <div className="stage">
         {/* 1 · Two answers */}
         <div className={`scene ${scene === 0 ? 'on' : ''}`}>
           <div className="stack" style={{ gap: 18, maxWidth: 520 }}>
-            <span className="eyebrow accent">Step 1 · Just two answers</span>
-            <h2>What do you do, and where?</h2>
+            <span className="eyebrow accent">Step 1 · Just your role and company</span>
+            <h2>Who are you reading for?</h2>
             <div className="stack" style={{ gap: 10 }}>
               <div className="field"><span className="muted tiny" style={{ display: 'block' }}>Designation</span><span className={`ink ${p0 < 0.45 ? 'typed' : ''}`}>{desig}</span></div>
-              <div className="field"><span className="muted tiny" style={{ display: 'block' }}>Type of company</span><span className={`ink ${p0 >= 0.45 && p0 < 0.95 ? 'typed' : ''}`}>{co}</span></div>
+              <div className="field"><span className="muted tiny" style={{ display: 'block' }}>Company</span><span className={`ink ${p0 >= 0.45 && p0 < 0.95 ? 'typed' : ''}`}>{co}</span></div>
             </div>
             <div><span className={`btn ${p0 > 0.85 ? 'primary' : ''}`}>✦ Draft my brief</span></div>
           </div>
@@ -128,15 +132,45 @@ export function Walkthrough(f: FilmProps) {
           </div>
         </div>
 
-        {/* 5 · Delivered */}
+        {/* 5 · Ask Précis */}
         <div className={`scene ${scene === 4 ? 'on' : ''}`}>
+          <div className="stack" style={{ gap: 12 }}>
+            <span className="eyebrow accent">Step 5 · Ask Précis AI on any story</span>
+            <h2>An analyst on every story.</h2>
+            {f.ask && (
+              <div className="chatmock" style={{ maxWidth: 640 }}>
+                <div className="cm-story"><span className="eyebrow">Story</span><p className="ink">{f.ask.headline}</p></div>
+                {scene === 4 && <div className="cm-q pop" style={{ animationDelay: '0.3s' }}>{typed(f.ask.q, local * 3)}</div>}
+                {scene === 4 && local > 0.4 && <div className="cm-a pop"><span className="ai"><span aria-hidden="true">✦</span> Précis AI</span><p>{typed(f.ask.a, (local - 0.4) * 2.4)} <span className="cite">[1]</span></p></div>}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* 6 · Only what's new */}
+        <div className={`scene ${scene === 5 ? 'on' : ''}`}>
+          <div className="stack" style={{ gap: 12 }}>
+            <span className="eyebrow accent">Step 6 · Next morning</span>
+            <h2>Only what’s new. Never the same story twice.</h2>
+            {f.update && (
+              <div className="upd" style={{ maxWidth: 640 }}>
+                <div className="updcard faded"><span className="eyebrow">Yesterday</span><p className="ink">{f.update.prev}</p></div>
+                <div className="updline" aria-hidden="true" />
+                {scene === 5 && local > 0.25 && <div className="updcard pop"><div className="row" style={{ gap: 6 }}><span className="chip update">Update</span><span className="eyebrow">Today</span></div><p className="ink">{f.update.headline}</p><div className="changed"><b>New since yesterday</b>{f.update.changed}</div></div>}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* 7 · Delivered */}
+        <div className={`scene ${scene === 6 ? 'on' : ''}`}>
           <div className="grid2" style={{ alignItems: 'start', gap: 22 }}>
             <div className="stack" style={{ gap: 12 }}>
-              <span className="eyebrow accent">Step 5 · Wherever you read</span>
+              <span className="eyebrow accent">Step 7 · Wherever you read</span>
               <h2>In your inbox and on WhatsApp.</h2>
               <p className="muted">One editorial email and one WhatsApp message at 7:00. Every story links to its sources, and the brief learns from what you mark useful.</p>
             </div>
-            <div className="bubble pop" style={{ fontSize: 12.5, maxHeight: 330, overflow: 'hidden', animationDelay: '0.3s' }}>{f.whatsapp}<div className="time">7:00</div></div>
+            <div className="wa-bubble pop" style={{ fontSize: 12.5, maxHeight: 330, overflow: 'hidden', animationDelay: '0.3s', marginLeft: 8 }}>{f.whatsapp}<span className="wa-time">7:00 am</span></div>
           </div>
         </div>
       </div>
@@ -149,7 +183,7 @@ export function Walkthrough(f: FilmProps) {
             </button>
           ))}
         </div>
-        {!seen && <span className="tiny muted">30 s</span>}
+        {!seen && <span className="tiny muted">45 s</span>}
       </div>
     </div>
   );

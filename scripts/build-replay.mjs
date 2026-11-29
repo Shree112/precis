@@ -21,7 +21,7 @@ const MAX_WRITE = Number(a['max-write'] || 30);
 const WRITER_BATCH = Number(a['writer-batch'] || 6);
 
 const PERSONAS = readJson(path.join(ROOT, 'scripts', 'personas.json'), []);
-const TOPICS = ['EV', 'Auto', 'Auto parts', 'Batteries', 'Policy', 'Commodities', 'Energy', 'Markets', 'Banks', 'Rates', 'Macro', 'Semiconductors', 'Tech', 'IPO', 'Deals', 'Earnings', 'Logistics', 'Jobs', 'Telecom', 'Pharma', 'Consumer', 'Infrastructure', 'Other'];
+const TOPICS = ['EV', 'Auto', 'Auto parts', 'Batteries', 'Policy', 'Commodities', 'Energy', 'Markets', 'Banks', 'Rates', 'Macro', 'Semiconductors', 'Tech', 'AI', 'Internet', 'Advertising', 'Media', 'Startups', 'IPO', 'Deals', 'Earnings', 'Logistics', 'Aviation', 'Jobs', 'Telecom', 'Pharma', 'Consumer', 'Retail', 'Real estate', 'Infrastructure', 'Other'];
 const TAGS = ['Watchlist', 'Your sector', 'Your market', 'Outside your bubble'];
 
 const step = (n, s) => log(`\n== ${n}. ${s} ==`);

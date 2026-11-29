@@ -71,12 +71,12 @@ export default async function BriefPage({ params, searchParams }: { params: Prom
                 <p className="why"><span aria-hidden="true" className="spark">✦ </span>{item.why}</p>
                 {seen ? (
                   <>
-                    <p className="changed"><b>New since {formatDay(seen.day)}:</b> {s.whatChanged ?? s.summary[0].text}</p>
+                    <p className="changed"><b>New since {formatDay(seen.day)}</b> {s.whatChanged ?? s.summary[0].text}</p>
                     <p className="small muted">You already have the background, so this is just what’s new.</p>
                   </>
                 ) : (
                   <>
-                    {s.whatChanged && <p className="changed"><b>What changed:</b> {s.whatChanged}</p>}
+                    {s.whatChanged && <p className="changed"><b>What changed</b> {s.whatChanged}</p>}
                     <p>{s.summary.map((x) => x.text).join(' ')}</p>
                   </>
                 )}

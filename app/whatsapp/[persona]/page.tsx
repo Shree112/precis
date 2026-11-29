@@ -1,26 +1,13 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CopyText } from '@/components/client';
+import { WhatsAppPhone } from '@/components/whatsapp-phone';
 import { Footer, SampleBanner, TopBar } from '@/components/ui';
 import { getBrief, getPersona, getStory, personas, pickDay, siteUrl } from '@/lib/data';
 import { buildWhatsApp, WHATSAPP_BODY_LIMIT } from '@/lib/whatsapp';
 
 export function generateStaticParams() {
   return personas.map((p) => ({ persona: p.id }));
-}
-
-/** Turns the message's absolute links into in-app links so the preview works on any deployment. */
-function Linkified({ text, base }: { text: string; base: string }) {
-  const parts = text.split(/(https?:\/\/\S+)/g);
-  return (
-    <>
-      {parts.map((p, i) => {
-        if (!/^https?:\/\//.test(p)) return <span key={i}>{p}</span>;
-        const local = p.startsWith(base) ? p.slice(base.length) : p;
-        return <a key={i} href={local}>{p.replace(/^https?:\/\//, '')}</a>;
-      })}
-    </>
-  );
 }
 
 export default async function WhatsAppPage({ params, searchParams }: { params: Promise<{ persona: string }>; searchParams: Promise<{ day?: string }> }) {
@@ -39,16 +26,7 @@ export default async function WhatsAppPage({ params, searchParams }: { params: P
       <main className="wrap wide stack" style={{ paddingTop: 18 }}>
         <SampleBanner />
         <div className="grid2" style={{ alignItems: 'start' }}>
-          <div className="phone" aria-label="WhatsApp message preview">
-            <div className="bar"><i>P</i>Précis<span className="tiny" style={{ opacity: 0.8, marginLeft: 'auto' }}>Business account</span></div>
-            <div className="chat">
-              <div className="bubble">
-                <Linkified text={msg.text} base={base} />
-                <div className="time">7:00</div>
-              </div>
-              <Link className="wabtn" href={`/brief/${persona.id}?day=${day}`}>Open full brief</Link>
-            </div>
-          </div>
+          <WhatsAppPhone text={msg.text} base={base} openHref={`/brief/${persona.id}?day=${day}`} />
 
           <div className="stack">
             <h1>The 7:00 WhatsApp message</h1>

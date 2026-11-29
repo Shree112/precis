@@ -66,7 +66,7 @@ export default async function StoryPage({ params, searchParams }: { params: Prom
           <h1>{story.headline}</h1>
           {item && readerName && <p className="why"><span aria-hidden="true" className="spark">✦ </span>{readerName === 'You' ? 'For you' : readerName}: {item.why}</p>}
           {story.whatChanged && (
-            <p className="changed"><b>{seen ? `New since you read it on ${formatDay(seen.day)}:` : 'What changed:'}</b> {story.whatChanged}{prev && <> · <Link href={`/s/${prev.id}${q}`}>see {formatDay(prev.day)}</Link></>}</p>
+            <p className="changed"><b>{seen ? `New since you read it on ${formatDay(seen.day)}` : 'What changed'}</b> {story.whatChanged}{prev && <> · <Link href={`/s/${prev.id}${q}`}>see {formatDay(prev.day)}</Link></>}</p>
           )}
           {seen && (
             <details>
@@ -95,7 +95,7 @@ export default async function StoryPage({ params, searchParams }: { params: Prom
             {story.trust === 'Confirmed' && `Confirmed: ${independent} independent sources agree. Copies of one wire story count once.`}
             {story.trust === 'Reported' && 'Reported: one source so far. We say so rather than guess.'}
             {story.trust === 'Developing' && 'Developing: details may change; check the latest before acting.'}
-            {story.models && ` Written by ${story.models.writer}; facts checked by ${story.models.critic}.`}
+            
           </p>
         </article>
 

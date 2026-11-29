@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { Logo } from '@/components/logo';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useState } from 'react';
 import { GoogleButton } from '@/components/google';
@@ -40,21 +41,21 @@ function Login() {
     if (!res.data.session) { setError('Check your inbox to confirm your email, then sign in.'); return; }
     // If they set up their brief before signing up, save that draft now.
     let draft: string | null = null;
-    try { draft = localStorage.getItem('precis:draft'); } catch { /* storage unavailable */ }
-    if (draft) {
+    try { draft = localStorage.getItem('precis:draft'); if (!saving) localStorage.removeItem('precis:draft'); } catch { /* storage unavailable */ }
+    if (saving && draft) {
       setBusy(true);
       const r = await fetch('/api/profile', { method: 'POST', headers: { 'content-type': 'application/json' }, body: draft });
       try { localStorage.removeItem('precis:draft'); } catch { /* ignore */ }
       setBusy(false);
       if (r.ok) { router.push('/me?fresh=1'); router.refresh(); return; }
     }
-    router.push(mode === 'signup' ? '/onboarding' : '/me');
+    router.push('/me'); // /me sends anyone without a profile to the AI-assisted setup
     router.refresh();
   }
 
   return (
     <>
-      <header className="top"><div className="wrap wide"><Link href="/" className="logo">Précis<i /></Link><ThemeToggle /></div></header>
+      <header className="top"><div className="wrap wide"><Link href="/" className="logo"><Logo /></Link><ThemeToggle /></div></header>
       <main className="wrap stack" style={{ paddingTop: 72, maxWidth: 440, gap: 22 }}>
         <div className="stack rise" style={{ gap: 10 }}>
           <span className="eyebrow">{saving ? 'Your draft is ready' : mode === 'signup' ? 'Get started' : 'Welcome back'}</span>
@@ -66,7 +67,7 @@ function Login() {
           <p className="banner">Sign-in isn’t switched on for this deployment yet. You can still open Meera’s or James’s brief from the home page.</p>
         ) : (
           <div className="card stack rise d1" style={{ gap: 18 }}>
-            <GoogleButton className="btn primary lg" label="Continue with Google" />
+            <GoogleButton className="btn primary lg" label="Continue with Google" next={saving ? '/auth/finish?save=1' : '/auth/finish'} />
             <div className="row" style={{ gap: 12 }}><hr className="rule" style={{ flex: 1 }} /><span className="eyebrow">or with email</span><hr className="rule" style={{ flex: 1 }} /></div>
             <form className="stack" style={{ gap: 12 }} onSubmit={submit}>
               <input className="field" type="email" aria-label="Work email" autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); setError(null); }} placeholder="Work email" />

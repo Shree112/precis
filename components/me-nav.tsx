@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Logo } from '@/components/logo';
 import { days, formatDay } from '@/lib/data';
 import { ThemeToggle } from './theme-toggle';
 
@@ -8,7 +9,7 @@ export function MeNav({ day, view }: { day: string; view: 'brief' | 'email' | 'w
   return (
     <header className="top">
       <div className="wrap">
-        <Link href="/" className="logo"><i />Précis</Link>
+        <Link href="/" className="logo"><Logo /></Link>
         <div className="row">
           <nav className="seg" aria-label="Day">
             {days.map((d) => <Link key={d} href={`${base}?day=${d}`} className={d === day ? 'on' : ''}>{formatDay(d)}</Link>)}

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { WhatsAppPhone } from '@/components/whatsapp-phone';
 import { redirect } from 'next/navigation';
 import { CopyText } from '@/components/client';
 import { MeNav } from '@/components/me-nav';
@@ -10,10 +11,6 @@ import { supabaseConfigured } from '@/lib/supabase/server';
 import { buildWhatsApp, WHATSAPP_BODY_LIMIT } from '@/lib/whatsapp';
 
 export const dynamic = 'force-dynamic';
-
-function Linkified({ text, base }: { text: string; base: string }) {
-  return <>{text.split(/(https?:\/\/\S+)/g).map((p, i) => (/^https?:\/\//.test(p) ? <a key={i} href={p.startsWith(base) ? p.slice(base.length) : p}>{p.replace(/^https?:\/\//, '')}</a> : <span key={i}>{p}</span>))}</>;
-}
 
 export default async function MyWhatsApp({ searchParams }: { searchParams: Promise<{ day?: string }> }) {
   if (!supabaseConfigured()) redirect('/login');
@@ -31,13 +28,8 @@ export default async function MyWhatsApp({ searchParams }: { searchParams: Promi
       <MeNav day={day} view="whatsapp" />
       <main className="wrap wide stack" style={{ paddingTop: 18 }}>
         <div className="grid2" style={{ alignItems: 'start' }}>
-          <div className="phone" aria-label="WhatsApp message preview">
-            <div className="bar"><i>P</i>Précis<span className="tiny" style={{ opacity: 0.8, marginLeft: 'auto' }}>Business account</span></div>
-            <div className="chat">
-              <div className="bubble"><Linkified text={msg.text} base={base} /><div className="time">7:00</div></div>
-              <Link className="wabtn" href={`/me?day=${day}`}>Open full brief</Link>
-            </div>
-          </div>
+          <WhatsAppPhone text={msg.text} base={base} openHref={`/me?day=${day}`} />
+
           <div className="stack">
             <h1>Your 7:00 WhatsApp message</h1>
             <p>{me.profile.whatsapp_opt_in ? 'You opted in, so this goes out with your email.' : 'You haven’t opted in to WhatsApp; this is what it would look like. Turn it on in your profile.'}</p>

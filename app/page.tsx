@@ -1,14 +1,27 @@
 import Link from 'next/link';
 import { GoogleButton } from '@/components/google';
+import { WhatsAppPhone } from '@/components/whatsapp-phone';
 import { Samples, type SampleReader } from '@/components/samples';
 import { Footer, TopBar } from '@/components/ui';
 import { Walkthrough } from '@/components/walkthrough';
-import { formatDay, getBrief, getStory, latestDay, meta, personas, siteUrl } from '@/lib/data';
+import { days, formatDay, getBrief, getStory, independentOutlets, latestDay, meta, personas, previousInThread, siteUrl } from '@/lib/data';
 import { renderEmail } from '@/lib/email';
 import { currentUser } from '@/lib/supabase/server';
 import { buildWhatsApp } from '@/lib/whatsapp';
 
 export const dynamic = 'force-dynamic';
+
+const FEATURES = [
+  { id: 'S1', title: 'Your reading time, respected', text: 'Pick 2, 5 or 10 minutes. The brief is 3, 6 or 10 stories, and shorter on slow days instead of padded.' },
+  { id: 'S2', title: 'One story, not twenty', text: 'Twenty articles on one event become one story, with every outlet that covered it underneath.', ai: true },
+  { id: 'S3', title: 'Set up in thirty seconds', text: 'Your role and company. The onboarding agent drafts sectors, watchlist and market; you just adjust.', ai: true },
+  { id: 'S4', title: 'Ranked for you, with a reason', text: 'An Editor agent picks your six in order and says in one line why each matters to you.', ai: true },
+  { id: 'S5', title: 'Every line cited, every number checked', text: 'Each sentence links to its sources. A second model checks every fact and code rejects any number not in a source.', ai: true },
+  { id: 'S6', title: 'What changed, and the backstory', text: 'Storylines carry over: you see what moved since yesterday, and the background is one tap away.', ai: true },
+  { id: 'S7', title: 'All six on WhatsApp at 7:00', text: 'One message with every story, its trust label and your why-line. Readable without a tap.' },
+  { id: 'S11', title: 'Ask Précis AI', text: 'Ask anything about a story; the agent answers from its sources with citations.', ai: true, preview: true },
+  { id: 'S8', title: 'Forward in one tap', text: 'Send a story to your team on WhatsApp with its headline, two lines and the source link.', preview: true },
+];
 
 const AGENTS = [
   ['Triage', 'Reads every headline overnight, keeps business news, tags topics and companies.'],
@@ -38,6 +51,26 @@ export default async function Landing() {
   const email = meera && brief ? renderEmail(meera, brief, getStory, base) : null;
   const wa = meera && brief ? buildWhatsApp(meera, brief, getStory, base) : null;
 
+  // A real storyline from the replay that a reader saw on day 1 and that moved on day 2.
+  const update = (() => {
+    for (const p of personas) {
+      for (const it of getBrief(p.id, latestDay)?.items ?? []) {
+        const s = getStory(it.storyId);
+        const prev = s ? previousInThread(s) : undefined;
+        if (s && prev && s.whatChanged && (getBrief(p.id, days[0])?.items ?? []).some((x) => x.storyId === prev.id)) return { reader: p, prev, s, why: it.why };
+      }
+    }
+    return null;
+  })();
+  // Ask Précis example built from a real story and its own cited lines.
+  const askStory = lead?.stories[0] ? getStory(lead.stories[0].id) : undefined;
+  const ask = askStory && meera ? {
+    headline: askStory.headline,
+    q: `What does this mean for a ${meera.role.split(',')[0]}?`,
+    a: [lead!.stories[0].why, ...askStory.summary.slice(0, 2).map((x) => x.text)].join(' '),
+    n: Math.max(1, independentOutlets(askStory)),
+  } : null;
+
   return (
     <>
       <TopBar landing />
@@ -48,7 +81,7 @@ export default async function Landing() {
             <div className="stack" style={{ gap: 26 }}>
               <span className="ai rise" style={{ alignSelf: 'flex-start' }}><span aria-hidden="true">✦</span> Précis AI · for leaders in India &amp; Asia</span>
               <h1 className="display rise d1">The morning,<br /><em>distilled.</em></h1>
-              <p className="lede rise d2">Précis reads 1,000+ business articles overnight, checks every line against its sources, and hands you the six stories that matter to your company, before your first meeting.</p>
+              <p className="lede rise d2">Précis AI reads 1,000+ business articles overnight, checks every line against its sources, and hands you the six stories that matter most to you and your company, before your first meeting.</p>
               <div className="row rise d3" style={{ gap: 12, alignItems: 'flex-start' }}>
                 {user ? <Link className="btn primary lg" href="/me">Open my brief</Link> : <GoogleButton />}
                 {!user && <Link className="btn lg" href="/onboarding">Try setup first</Link>}
@@ -82,15 +115,76 @@ export default async function Landing() {
           </div>
         )}
 
+
+        {/* Why Précis: the MVP, solution by solution */}
+        <section className="section" id="why" style={{ borderTop: 0 }}>
+          <div className="wrap wide" style={{ paddingBottom: 0 }}>
+            <div className="sectionHead">
+              <div className="stack" style={{ gap: 14 }}><span className="eyebrow accent">Why Précis</span><h2>Not another feed.<br />An <em>AI chief of staff</em> for the news.</h2></div>
+              <p className="muted">Executives don’t lack news; they lack the 20 minutes to find the six stories that change a decision. Every part of Précis is built around that.</p>
+            </div>
+            <div className="features">
+              {FEATURES.map((f) => (
+                <div key={f.id} className="feature">
+                  <div className="spread"><span className="eyebrow">{f.id}</span>{f.ai ? <span className="ai"><span aria-hidden="true">✦</span> Précis AI</span> : f.preview ? <span className="chip">Preview</span> : null}</div>
+                  <h3>{f.title}</h3>
+                  <p>{f.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Ask Précis AI */}
+        {ask && (
+          <section className="section" id="ask">
+            <div className="wrap wide showcase" style={{ paddingBottom: 0 }}>
+              <div className="stack" style={{ gap: 16 }}>
+                <span className="ai" style={{ alignSelf: 'flex-start' }}><span aria-hidden="true">✦</span> Ask Précis AI</span>
+                <h2 className="big">An analyst on <em>every story</em>.</h2>
+                <p className="muted">Ask what a story means for your company, who else is exposed, or what happened before. The agent answers from that story’s sources only, cites them, and knows what was already in your brief.</p>
+                <div className="row" style={{ gap: 8 }}>{['Who else is affected?', 'What happened before this?', 'What should I watch next?'].map((q) => <span key={q} className="chip">{q}</span>)}</div>
+              </div>
+              <div className="chatmock">
+                <div className="cm-story"><span className="eyebrow">Story</span><p className="ink">{ask.headline}</p></div>
+                <div className="cm-q">{ask.q}</div>
+                <div className="cm-a"><span className="ai"><span aria-hidden="true">✦</span> Précis AI</span><p>{ask.a} <span className="cite">[1]</span>{ask.n > 1 && <span className="cite">[2]</span>}</p><span className="tiny muted">Answered from {ask.n} source{ask.n > 1 ? 's' : ''} on this story</span></div>
+                <div className="cm-input"><span>Ask anything about this story…</span><span className="cm-send">↑</span></div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Only what's new */}
+        {update && (
+          <section className="section" id="updates">
+            <div className="wrap wide showcase rev" style={{ paddingBottom: 0 }}>
+              <div className="upd">
+                <div className="updcard faded"><div className="spread"><span className="eyebrow">{formatDay(update.prev.day)} · in {update.reader.name.split(' ')[0]}’s brief</span></div><p className="ink">{update.prev.headline}</p><p className="small muted">{update.prev.summary[0]?.text}</p></div>
+                <div className="updline" aria-hidden="true" />
+                <div className="updcard"><div className="row" style={{ gap: 6 }}><span className="chip update">Update</span><span className="eyebrow">{formatDay(update.s.day)}</span></div><p className="ink">{update.s.headline}</p><div className="changed"><b>New since {formatDay(update.prev.day)}</b>{update.s.whatChanged}</div><p className="why small"><span className="spark">✦</span> {update.why}</p></div>
+              </div>
+              <div className="stack" style={{ gap: 16 }}>
+                <span className="eyebrow accent">Incremental updates</span>
+                <h2 className="big">Never read the <em>same story twice</em>.</h2>
+                <p className="muted">Précis remembers what was in your brief. When a storyline moves, you get only what’s new, with yesterday one tap away. When nothing changed, it stays out of your brief.</p>
+                <p className="small muted">Real example from the replay: {update.reader.name}, {update.reader.role}.</p>
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* Walkthrough */}
         <section className="section" id="walkthrough" style={{ borderTop: 0 }}>
           <div className="wrap wide" style={{ paddingBottom: 0 }}>
             <div className="sectionHead">
-              <div className="stack" style={{ gap: 14 }}><span className="eyebrow accent">Walkthrough · 30 seconds</span><h2>Two answers in.<br />A brief that <em>knows your business</em> out.</h2></div>
-              <p className="muted">Tell Précis your role and the kind of company you run. Its AI drafts your sectors, the companies and regulators to watch, and how long you have to read. You adjust anything, and tomorrow’s brief is built for you.</p>
+              <div className="stack" style={{ gap: 14 }}><span className="eyebrow accent">Walkthrough · 45 seconds</span><h2>Your role and company in.<br />A brief that <em>knows your business</em> out.</h2></div>
+              <p className="muted">Tell Précis your role and company. Its AI looks the company up, drafts your sectors, the companies and regulators to watch, your market and your reading time. You adjust anything; then see the brief, Ask Précis on a story, and the next morning’s update.</p>
             </div>
             {meera && lead && wa && (
-              <Walkthrough designation="COO" companyType="EV components manufacturer" first={meera.name.split(' ')[0]} sectors={meera.sectors.slice(0, 5)} watchlist={meera.watchlist.slice(0, 5)} stories={lead.stories} whatsapp={wa.text} />
+              <Walkthrough designation="COO" companyType="Sona BLW" first={meera.name.split(' ')[0]} sectors={meera.sectors.slice(0, 5)} watchlist={meera.watchlist.slice(0, 5)} stories={lead.stories} whatsapp={wa.text}
+                update={update ? { prev: update.prev.headline, headline: update.s.headline, changed: update.s.whatChanged ?? '', why: update.why } : undefined}
+                ask={ask ? { headline: ask.headline, q: ask.q, a: ask.a } : undefined} />
             )}
             <div className="row" style={{ marginTop: 22, justifyContent: 'center', gap: 12 }}>
               <Link className="btn" href="/onboarding">✦ Try it with your own role</Link>
@@ -124,15 +218,7 @@ export default async function Landing() {
                   <iframe title="Email preview" srcDoc={email.html} loading="lazy" />
                 </div>
               )}
-              {wa && (
-                <div className="phone" aria-label="WhatsApp message preview" style={{ margin: 0, justifySelf: 'center' }}>
-                  <div className="bar"><i>P</i>Précis<span className="tiny" style={{ opacity: 0.8, marginLeft: 'auto' }}>Business</span></div>
-                  <div className="chat" style={{ minHeight: 0 }}>
-                    <div className="bubble" style={{ fontSize: 13.5 }}>{wa.text}<div className="time">7:00</div></div>
-                    <span className="wabtn">Open full brief</span>
-                  </div>
-                </div>
-              )}
+              {wa && meera && <WhatsAppPhone text={wa.text} base={base} openHref={`/brief/${meera.id}?day=${day}`} compact />}
             </div>
           </div>
         </section>

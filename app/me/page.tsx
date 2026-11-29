@@ -35,7 +35,7 @@ export default async function MyBrief({ searchParams }: { searchParams: Promise<
       <MeNav day={day} view="brief" />
       <main className="wrap stack" style={{ paddingTop: 18 }}>
         <SampleBanner />
-        {sp.fresh && <p className="changed"><b>Your brief is ready.</b> Précis AI picked these from today’s checked stories using the profile you just confirmed. Tap Useful or Not for me, and Friday’s brief will learn from it.</p>}
+        {sp.fresh && <div className="note"><span className="ic" aria-hidden="true">✓</span><p><b>Your brief is ready.</b> Précis AI picked these from today’s checked stories using the profile you just confirmed. Tap Useful or Not for me, and Friday’s brief will learn from it.</p></div>}
         <div className="stack" style={{ gap: 6 }}>
           <p className="small muted">{formatDay(day)} · 7:00 · {profile.designation}, {profile.company_name ? `${profile.company_name}, ` : ''}{profile.company_type}</p>
           <h1>Your {budget}-minute brief</h1>
@@ -43,7 +43,7 @@ export default async function MyBrief({ searchParams }: { searchParams: Promise<
             <p className="small muted">From <b className="ink">{intake.articles.toLocaleString('en-IN')}</b> articles → {intake.stories} stories → {intake.checked ?? intake.stories} written and fact-checked → your {items.length}.</p>
           )}
           <div className="row" style={{ gap: 8 }}>
-            <AiBadge label={`Picked by Précis AI Editor${row?.editor_model && row.editor_model !== 'code' ? ` · ${row.editor_model}` : ''}`} />
+            <AiBadge label="Picked by Précis AI Editor" />
             <span className="small muted">for {[...profile.sectors, ...profile.watchlist].slice(0, 6).join(' · ')}</span>
           </div>
           {learned && (
@@ -80,10 +80,10 @@ export default async function MyBrief({ searchParams }: { searchParams: Promise<
                 <h2>{s.headline}</h2>
                 <p className="why"><span aria-hidden="true" className="spark">✦ </span>{item.why}</p>
                 {seen ? (
-                  <p className="changed"><b>New since {formatDay(seen.day)}:</b> {s.whatChanged ?? s.summary[0]?.text}</p>
+                  <p className="changed"><b>New since {formatDay(seen.day)}</b> {s.whatChanged ?? s.summary[0]?.text}</p>
                 ) : (
                   <>
-                    {s.whatChanged && <p className="changed"><b>What changed:</b> {s.whatChanged}</p>}
+                    {s.whatChanged && <p className="changed"><b>What changed</b> {s.whatChanged}</p>}
                     <p>{s.summary.map((x) => x.text).join(' ')}</p>
                   </>
                 )}

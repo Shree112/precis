@@ -37,6 +37,11 @@ create table if not exists public.feedback (
 );
 alter table public.feedback add column if not exists user_id uuid references auth.users (id) on delete cascade;
 
+-- 4. Where the reader is and how wide they want to look (added 29 Nov).
+alter table public.profiles add column if not exists location text;
+alter table public.profiles add column if not exists country text;
+alter table public.profiles add column if not exists coverage text not null default 'home';
+
 alter table public.profiles enable row level security;
 alter table public.user_briefs enable row level security;
 alter table public.feedback enable row level security;

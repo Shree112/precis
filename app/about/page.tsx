@@ -70,7 +70,6 @@ export default function About() {
             <li>On a slow day the brief is shorter instead of padded.</li>
           </ul>
         </section>
-        {meta.models.length > 0 && <p className="tiny muted">Replay built {new Date(meta.generatedAt).toLocaleDateString('en-IN')}. Models by role: {meta.models.join(' · ')}. {meta.note}</p>}
         <p><Link className="btn primary" href="/">Back to the readers</Link></p>
       </main>
       <Footer />
