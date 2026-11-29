@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { AiBadge } from '@/components/ai';
 import { Ask, Feedback } from '@/components/client';
 import { Footer, SampleBanner, TopBar, TrustChip } from '@/components/ui';
 import { formatDay, getBrief, getPersona, getStory, independentOutlets, previousInThread, seenBefore, siteUrl, stories } from '@/lib/data';
@@ -33,7 +34,7 @@ export default async function StoryPage({ params, searchParams }: { params: Prom
   if (!persona && me && supabaseConfigured()) {
     const prof = await loadProfile();
     if (prof?.profile) {
-      const rows = await ensureUserBriefs(prof.profile);
+      const rows = await ensureUserBriefs(prof.profile, story.day);
       item = rows.find((r) => r.day === story.day)?.items.find((i) => i.storyId === story.id);
       mine = { seen: seenInRows(rows, story) };
     }
@@ -63,7 +64,7 @@ export default async function StoryPage({ params, searchParams }: { params: Prom
             <span className="small muted">{formatDay(story.day)}</span>
           </div>
           <h1>{story.headline}</h1>
-          {item && readerName && <p className="why">{readerName === 'You' ? 'For you' : readerName}: {item.why}</p>}
+          {item && readerName && <p className="why"><span aria-hidden="true" style={{ color: '#4b2fb3' }}>✦ </span>{readerName === 'You' ? 'For you' : readerName}: {item.why}</p>}
           {story.whatChanged && (
             <p className="changed"><b>{seen ? `New since you read it on ${formatDay(seen.day)}:` : 'What changed:'}</b> {story.whatChanged}{prev && <> · <Link href={`/s/${prev.id}${q}`}>see {formatDay(prev.day)}</Link></>}</p>
           )}
@@ -89,6 +90,7 @@ export default async function StoryPage({ params, searchParams }: { params: Prom
             <summary>Backstory</summary>
             <p style={{ marginTop: 8 }}>{story.backstory}</p>
           </details>
+          <div className="row" style={{ gap: 8 }}><AiBadge label="Written and fact-checked by Précis AI" /><span className="tiny muted">every line cited · numbers checked by code</span></div>
           <p className="tiny muted">
             {story.trust === 'Confirmed' && `Confirmed: ${independent} independent sources agree. Copies of one wire story count once.`}
             {story.trust === 'Reported' && 'Reported: one source so far. We say so rather than guess.'}
@@ -108,9 +110,10 @@ export default async function StoryPage({ params, searchParams }: { params: Prom
           <p className="tiny muted">Forward opens WhatsApp with the headline, two lines and a link to this page; you choose who gets it.</p>
         </section>
 
-        <section className="card stack">
-          <h2>Ask Précis</h2>
-          <p className="small muted">Answers come only from this story’s sources, with citations. If the sources don’t say, Précis says so.</p>
+        <section className="card stack agentbox">
+          <div className="row"><AiBadge label="Ask Précis AI" /><span className="chip phase">Phase 2 preview</span></div>
+          <h2>Ask anything about this story</h2>
+          <p className="small muted">An agent answers from this story’s sources only, with citations, and knows what was in your earlier brief. If the sources don’t say, it says so. “Catch me up” gives you the backstory in three lines.</p>
           <Ask storyId={story.id} personaId={persona?.id} />
         </section>
 

@@ -16,15 +16,15 @@ export interface WhatsAppMessage {
  * a one-line why-you note and its own short link. If the brief would exceed the
  * 1,024-character limit, the lowest-ranked stories are dropped (never truncated mid-line).
  */
-export function buildWhatsApp(persona: Persona, brief: Brief, getStory: (id: string) => Story | undefined, base: string): WhatsAppMessage {
+export function buildWhatsApp(persona: Persona, brief: Brief, getStory: (id: string) => Story | undefined, base: string, opts: { seen?: (s: Story) => Story | undefined; link?: (s: Story, i: number) => string } = {}): WhatsAppMessage {
   const first = persona.name.split(' ')[0];
-  const header = `Précis · ${formatDay(brief.day)} 7:00 · ${first}, your ${persona.budgetMin}-min brief`;
+  const header = `Précis · ${formatDay(brief.day)} 7:00 · ${first ? `${first}, your` : 'Your'} ${persona.budgetMin}-min brief`;
   const footer = 'Full brief: button below · Reply STOP to pause';
   const blocks = brief.items.map((item, i) => {
     const s = getStory(item.storyId);
     if (!s) return '';
-    const update = seenBefore(persona.id, s) ? 'Update: ' : '';
-    return `${i + 1}) ${update}${s.headline} · ${s.trust}\n${item.why} ${shortLink(persona, brief.day, i, base)}`;
+    const update = (opts.seen ? opts.seen(s) : seenBefore(persona.id, s)) ? 'Update: ' : '';
+    return `${i + 1}) ${update}${s.headline} · ${s.trust}\n${item.why} ${opts.link ? opts.link(s, i) : shortLink(persona, brief.day, i, base)}`;
   }).filter(Boolean);
 
   let shown = blocks.length;

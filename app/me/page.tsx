@@ -1,51 +1,66 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { AiBadge } from '@/components/ai';
 import { Feedback } from '@/components/client';
+import { MeNav } from '@/components/me-nav';
 import { Footer, SampleBanner, TrustChip } from '@/components/ui';
 import { days, formatDay, getStory, independentOutlets, meta, pickDay } from '@/lib/data';
-import { ensureUserBriefs, loadProfile, seenInRows } from '@/lib/reader';
+import { ensureUserBriefs, learnedNote, loadLearned, loadProfile, seenInRows } from '@/lib/reader';
 import { supabaseConfigured } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
 
-export default async function MyBrief({ searchParams }: { searchParams: Promise<{ day?: string }> }) {
+const BUDGETS = [2, 5, 10] as const;
+
+export default async function MyBrief({ searchParams }: { searchParams: Promise<{ day?: string; budget?: string; repicked?: string; fresh?: string }> }) {
   if (!supabaseConfigured()) redirect('/login');
   const me = await loadProfile();
   if (!me) redirect('/login');
   if (!me.profile) redirect('/onboarding');
   const profile = me.profile;
-  const day = pickDay((await searchParams).day);
-  const rows = await ensureUserBriefs(profile);
+  const sp = await searchParams;
+  const day = pickDay(sp.day);
+  const rows = await ensureUserBriefs(profile, day);
   const row = rows.find((r) => r.day === day);
-  const items = row?.items ?? [];
+  const all = row?.items ?? [];
+  const budget = BUDGETS.find((b) => String(b) === sp.budget) ?? profile.budget_min;
+  const want = budget <= 2 ? 3 : budget >= 10 ? 10 : 6;
+  const items = all.slice(0, want);
   const intake = meta.intake[day];
+  const learned = learnedNote(await loadLearned(profile.user_id));
+  const isLater = day !== days[0];
 
   return (
     <>
-      <header className="top">
-        <div className="wrap">
-          <Link href="/" className="logo"><i />Précis</Link>
-          <div className="row">
-            <nav className="seg" aria-label="Day">
-              {days.map((d) => <Link key={d} href={`/me?day=${d}`} className={d === day ? 'on' : ''}>{formatDay(d)}</Link>)}
-            </nav>
-            <Link className="btn ghost" href="/onboarding">Edit profile</Link>
-            <form action="/auth/signout" method="post"><button className="btn ghost">Sign out</button></form>
-          </div>
-        </div>
-      </header>
+      <MeNav day={day} view="brief" />
       <main className="wrap stack" style={{ paddingTop: 18 }}>
         <SampleBanner />
+        {sp.fresh && <p className="changed"><b>Your brief is ready.</b> Précis AI picked these from today’s checked stories using the profile you just confirmed. Tap Useful or Not for me, and Friday’s brief will learn from it.</p>}
         <div className="stack" style={{ gap: 6 }}>
           <p className="small muted">{formatDay(day)} · 7:00 · {profile.designation}, {profile.company_name ? `${profile.company_name}, ` : ''}{profile.company_type}</p>
-          <h1>Your {profile.budget_min}-minute brief</h1>
+          <h1>Your {budget}-minute brief</h1>
           {intake && (
             <p className="small muted">From <b className="ink">{intake.articles.toLocaleString('en-IN')}</b> articles → {intake.stories} stories → {intake.checked ?? intake.stories} written and fact-checked → your {items.length}.</p>
           )}
-          <p className="small muted">Picked for: {[...profile.sectors, ...profile.watchlist].slice(0, 10).join(' · ')}{row?.editor_model ? ` · Editor: ${row.editor_model}` : ''}</p>
+          <div className="row" style={{ gap: 8 }}>
+            <AiBadge label={`Picked by Précis AI Editor${row?.editor_model && row.editor_model !== 'code' ? ` · ${row.editor_model}` : ''}`} />
+            <span className="small muted">for {[...profile.sectors, ...profile.watchlist].slice(0, 6).join(' · ')}</span>
+          </div>
+          {learned && (
+            <p className="small"><AiBadge label="Learning" /> From your taps: {learned}. {sp.repicked ? 'This brief was re-picked with that.' : 'Applied to briefs built after your taps.'}</p>
+          )}
         </div>
 
-        {day !== days[0] && items.some((it) => { const s = getStory(it.storyId); return s && seenInRows(rows, s); }) && (
+        <div className="spread">
+          <nav className="seg" aria-label="Reading budget">
+            {BUDGETS.map((b) => <Link key={b} href={`/me?day=${day}&budget=${b}`} className={b === budget ? 'on' : ''}>{b} min</Link>)}
+          </nav>
+          {learned && (
+            <form action="/api/rebuild" method="post"><input type="hidden" name="day" value={day} /><button className="btn">Re-pick with my feedback</button></form>
+          )}
+        </div>
+
+        {isLater && items.some((it) => { const s = getStory(it.storyId); return s && seenInRows(rows, s); }) && (
           <p className="small"><span className="chip update">Update</span> = a story from your earlier brief; you only get what’s new.</p>
         )}
 
@@ -63,7 +78,7 @@ export default async function MyBrief({ searchParams }: { searchParams: Promise<
                   {seen && <span className="chip update">Update · in your {formatDay(seen.day)} brief</span>}
                 </div>
                 <h2>{s.headline}</h2>
-                <p className="why">{item.why}</p>
+                <p className="why"><span aria-hidden="true" style={{ color: '#4b2fb3' }}>✦ </span>{item.why}</p>
                 {seen ? (
                   <p className="changed"><b>New since {formatDay(seen.day)}:</b> {s.whatChanged ?? s.summary[0]?.text}</p>
                 ) : (
@@ -72,16 +87,17 @@ export default async function MyBrief({ searchParams }: { searchParams: Promise<
                     <p>{s.summary.map((x) => x.text).join(' ')}</p>
                   </>
                 )}
-                <p className="small" style={{ color: 'var(--red)', fontWeight: 600 }}>Sources, backstory and Ask →</p>
+                <p className="small" style={{ color: 'var(--red)', fontWeight: 600 }}>Sources, backstory and Ask Précis AI →</p>
               </Link>
               <Feedback storyId={s.id} />
             </div>
           );
         })}
         {!items.length && <p className="card">Nothing in today’s replay matched your profile closely. Try adding sectors or companies in <Link href="/onboarding">your profile</Link>.</p>}
-        {items.length > 0 && items.length < (profile.budget_min <= 2 ? 3 : profile.budget_min >= 10 ? 10 : 6) && (
-          <p className="small muted">Only {items.length} stories were worth your time today. On slow days the brief is shorter rather than padded.</p>
+        {items.length > 0 && all.length < want && (
+          <p className="small muted">Only {all.length} stories were worth your time today. On slow days the brief is shorter rather than padded.</p>
         )}
+        {isLater ? null : <p className="small muted">Next: open <Link href={`/me?day=${days[days.length - 1]}`}>{formatDay(days[days.length - 1])}</Link> to see updates on these stories and what your taps changed.</p>}
       </main>
       <Footer />
     </>

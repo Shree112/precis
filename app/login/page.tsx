@@ -30,6 +30,16 @@ export default function Login() {
       return;
     }
     if (!res.data.session) { setError('Check your inbox to confirm your email, then sign in.'); return; }
+    // If they set up their brief before signing up, save that draft now.
+    let draft: string | null = null;
+    try { draft = localStorage.getItem('precis:draft'); } catch { /* storage unavailable */ }
+    if (draft) {
+      setBusy(true);
+      const r = await fetch('/api/profile', { method: 'POST', headers: { 'content-type': 'application/json' }, body: draft });
+      try { localStorage.removeItem('precis:draft'); } catch { /* ignore */ }
+      setBusy(false);
+      if (r.ok) { router.push('/me?fresh=1'); router.refresh(); return; }
+    }
     router.push(mode === 'signup' ? '/onboarding' : '/me');
     router.refresh();
   }
@@ -38,8 +48,8 @@ export default function Login() {
     <>
       <header className="top"><div className="wrap"><Link href="/" className="logo"><i />Précis</Link></div></header>
       <main className="wrap stack" style={{ paddingTop: 28, maxWidth: 460 }}>
-        <h1>{mode === 'signup' ? 'Get your 7:00 brief' : 'Welcome back'}</h1>
-        <p className="muted">{mode === 'signup' ? 'Create an account, tell us your role, and an agent sets up the rest.' : 'Sign in to see your brief.'}</p>
+        <h1>{mode === 'signup' ? 'Save your brief' : 'Welcome back'}</h1>
+        <p className="muted">{mode === 'signup' ? 'One email and password, so your profile, briefs and feedback are kept.' : 'Sign in to see your brief.'}</p>
         {!configured ? (
           <p className="banner">Sign-in isn’t switched on for this deployment yet. You can still open Meera’s or James’s brief from the home page.</p>
         ) : (
@@ -58,6 +68,7 @@ export default function Login() {
             </p>
           </form>
         )}
+        <p className="small">New here? <Link href="/onboarding">Try the AI-assisted setup first</Link>; no account needed until you save.</p>
         <p className="tiny muted">Prototype: your profile and briefs are stored in Supabase and used only to build your brief.</p>
       </main>
     </>

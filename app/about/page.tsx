@@ -2,17 +2,20 @@ import Link from 'next/link';
 import { Footer, SampleBanner, TopBar } from '@/components/ui';
 import { formatDay, meta } from '@/lib/data';
 
-const rows: [string, 'Real' | 'Mocked' | 'Replay', string][] = [
+const rows: [string, string, string][] = [
   ['News articles', 'Replay', 'Real articles from two past days, pulled once from free developer APIs (NewsAPI.ai, World News API, Guardian) plus regulator and company releases. Production would run nightly on a paid feed.'],
   ['Summaries, trust labels, “What changed”', 'Real', 'Written by the same agent pipeline the deck describes (Triage → Storyline → Writer → Critic → Editor), run once on the replay days.'],
   ['Six picks per reader, why-you lines', 'Real', 'Editor agent ranks the day’s stories for Meera and James separately.'],
   ['Story page, sources, Read original', 'Real', 'Every summary line links to the sources it came from; Read original opens the publisher’s page.'],
-  ['Ask Précis / Catch me up', 'Real', 'Live model call (Gemini free tier, Groq fallback), answering only from the story’s sources.'],
-  ['Onboarding draft', 'Real', 'Live model call drafts sectors, watchlist and news types from company + role.'],
+  ['Ask Précis AI / Catch me up', 'Real (Phase 2 preview)', 'Live model call (Gemini free tier, Groq fallback), answering only from the story’s sources.'],
+  ['Sign-in and saved profile', 'Real', 'Supabase Auth and Postgres with row-level security: each reader sees only their own profile, briefs and taps.'],
+  ['AI-assisted onboarding', 'Real', 'An agent drafts sectors, watchlist, news types and reading time from designation + company type; you can try it before signing up.'],
+  ['Your own brief', 'Real', 'The Editor agent picks your stories from the same checked pool, day by day, with incremental updates against your own earlier brief.'],
+  ['Learning from Useful / Not for me', 'Real', 'Taps shift topic weights for briefs built afterwards, and the Editor is told what you liked and skipped.'],
   ['Forward on WhatsApp', 'Real', 'Opens WhatsApp with the text ready (wa.me link). Shown as a Phase 2 preview, matching the roadmap.'],
   ['7:00 WhatsApp message', 'Mocked', 'The exact text is built and checked against the 1,024-character template limit; sending through the WhatsApp Cloud API is not wired up.'],
   ['7:00 email', 'Real', 'The email shown is the real HTML; “Send to my inbox” sends it through Gmail. The scheduled 7:00 send is not switched on.'],
-  ['Useful / Not for me', 'Real', 'Saved (Supabase when configured); in the prototype it does not yet retrain tomorrow’s ranking.'],
+
   ['Ads, paid plans, Slack/Teams', 'Mocked', 'Not built; Phase 2 on the roadmap.'],
 ];
 

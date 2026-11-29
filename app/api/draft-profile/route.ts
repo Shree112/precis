@@ -11,18 +11,19 @@ function fallback(designation: string, companyType: string): Draft {
   const t = `${designation} ${companyType}`.toLowerCase();
   const pick = (...xs: string[]) => xs.filter((x) => (TOPICS as readonly string[]).includes(x));
   let sectors: string[];
-  if (/fund|invest|capital|asset|equit|portfolio|analyst|wealth|pe\b|vc\b/.test(t)) sectors = pick('Markets', 'Banks', 'Rates', 'Earnings', 'IPO');
-  else if (/ev|electric|auto|vehicle|motor|component|parts/.test(t)) sectors = pick('EV', 'Auto', 'Auto parts', 'Batteries', 'Policy', 'Commodities');
-  else if (/bank|nbfc|fintech|lending|payment|insur/.test(t)) sectors = pick('Banks', 'Rates', 'Policy', 'Tech', 'Deals');
-  else if (/pharma|health|hospital|biotech/.test(t)) sectors = pick('Pharma', 'Policy', 'Deals', 'Earnings');
-  else if (/software|saas|tech|it services|ai\b/.test(t)) sectors = pick('Tech', 'Deals', 'Jobs', 'Earnings');
-  else if (/retail|fmcg|consumer|d2c|food/.test(t)) sectors = pick('Consumer', 'Commodities', 'Policy', 'Deals');
-  else sectors = pick('Macro', 'Markets', 'Policy', 'Deals');
+  let watchlist: string[];
+  if (/fund|invest|capital|asset|equit|portfolio|analyst|wealth|pe\b|vc\b/.test(t)) { sectors = pick('Markets', 'Banks', 'Rates', 'Earnings', 'IPO'); watchlist = ['RBI', 'SEBI', 'HDFC Bank', 'Reliance', 'Infosys', 'TSMC']; }
+  else if (/ev|electric|auto|vehicle|motor|component|parts/.test(t)) { sectors = pick('EV', 'Auto', 'Auto parts', 'Batteries', 'Policy', 'Commodities'); watchlist = ['Tata Motors', 'Mahindra', 'Maruti Suzuki', 'Ola Electric', 'Sona BLW', 'Uno Minda']; }
+  else if (/bank|nbfc|fintech|lending|payment|insur/.test(t)) { sectors = pick('Banks', 'Rates', 'Policy', 'Tech', 'Deals'); watchlist = ['RBI', 'NPCI', 'Paytm', 'PhonePe', 'HDFC Bank', 'Bajaj Finance']; }
+  else if (/pharma|health|hospital|biotech/.test(t)) { sectors = pick('Pharma', 'Policy', 'Deals', 'Earnings'); watchlist = ['Sun Pharma', 'Cipla', "Dr Reddy's", 'Apollo Hospitals', 'USFDA']; }
+  else if (/software|saas|tech|it services|ai\b/.test(t)) { sectors = pick('Tech', 'Deals', 'Jobs', 'Earnings'); watchlist = ['TCS', 'Infosys', 'Wipro', 'HCLTech', 'Nvidia']; }
+  else if (/retail|fmcg|consumer|d2c|food/.test(t)) { sectors = pick('Consumer', 'Commodities', 'Policy', 'Deals'); watchlist = ['Hindustan Unilever', 'ITC', 'Nestle India', 'Dabur', 'Zomato']; }
+  else { sectors = pick('Macro', 'Markets', 'Policy', 'Deals'); watchlist = ['RBI', 'SEBI']; }
   const finance = /cfo|finance|treasur|invest|fund/.test(t);
   return {
-    sectors, watchlist: [], newsTypes: finance ? ['Earnings', 'Rates', 'Filings'] : ['Deals', 'Policy', 'Prices'],
+    sectors, watchlist, newsTypes: finance ? ['Earnings', 'Rates', 'Filings'] : ['Deals', 'Policy', 'Prices'],
     budgetMin: /ceo|founder|md\b|managing/.test(t) ? 2 : 5,
-    note: 'Drafted from your role and company type. Add the companies you track to your watchlist.', model: 'rules',
+    note: 'Drafted from your role and company type. Swap in the exact companies you track.', model: 'rules',
   };
 }
 

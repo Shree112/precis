@@ -10,15 +10,17 @@ const trustStyle: Record<string, string> = {
 };
 
 /** Email HTML with inline styles only, so it renders in Gmail and Outlook. */
-export function renderEmail(persona: Persona, brief: Brief, getStory: (id: string) => Story | undefined, base: string) {
+export interface RenderOpts { seen?: (s: Story) => Story | undefined; link?: (s: Story) => string; openUrl?: string }
+
+export function renderEmail(persona: Persona, brief: Brief, getStory: (id: string) => Story | undefined, base: string, opts: RenderOpts = {}) {
   const first = persona.name.split(' ')[0];
   const subject = `Your ${persona.budgetMin}-min brief · ${formatDay(brief.day)} · ${brief.items.length} stories`;
   const cards = brief.items.map((item, i) => {
     const s = getStory(item.storyId);
     if (!s) return '';
     const n = independentOutlets(s);
-    const seen = seenBefore(persona.id, s);
-    const url = `${base}/s/${s.id}?u=${persona.id}`;
+    const seen = opts.seen ? opts.seen(s) : seenBefore(persona.id, s);
+    const url = opts.link ? opts.link(s) : `${base}/s/${s.id}?u=${persona.id}`;
     return `
 <tr><td style="padding:0 0 14px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;border:1px solid #e6e1e1;border-radius:12px">
@@ -39,11 +41,11 @@ ${seen ? '<div style="color:#6b717b;font-size:13px">You already have the backgro
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
 <tr><td style="padding:0 0 18px;font-family:Poppins,Arial,sans-serif">
 <div style="font-size:20px;font-weight:700;color:#1f2329"><span style="display:inline-block;width:10px;height:10px;background:#d2010d;border-radius:3px;margin-right:8px"></span>Précis</div>
-<div style="font-family:Inter,Arial,sans-serif;color:#6b717b;font-size:13px;margin-top:10px">${formatDay(brief.day)} · 7:00 · for ${esc(persona.name)}, ${esc(persona.role)}, ${esc(persona.company)}</div>
-<div style="font-size:22px;font-weight:600;color:#1f2329;margin-top:4px">Good morning, ${esc(first)}. Your ${brief.items.length} stories.</div>
+<div style="font-family:Inter,Arial,sans-serif;color:#6b717b;font-size:13px;margin-top:10px">${formatDay(brief.day)} · 7:00 · for ${persona.name ? `${esc(persona.name)}, ` : ''}${esc(persona.role)}, ${esc(persona.company)}</div>
+<div style="font-size:22px;font-weight:600;color:#1f2329;margin-top:4px">Good morning${first ? `, ${esc(first)}` : ''}. Your ${brief.items.length} stories.</div>
 </td></tr>
 ${cards}
-<tr><td style="font-family:Inter,Arial,sans-serif;color:#6b717b;font-size:12px;padding-top:6px">Confirmed = 2+ independent sources · Reported = one source · Developing = may change.<br>Every line links to its sources. <a href="${base}/brief/${persona.id}?day=${brief.day}" style="color:#6b717b">Open in browser</a> · Change topics or time · Unsubscribe</td></tr>
+<tr><td style="font-family:Inter,Arial,sans-serif;color:#6b717b;font-size:12px;padding-top:6px">Confirmed = 2+ independent sources · Reported = one source · Developing = may change.<br>Every line links to its sources. <a href="${opts.openUrl ?? `${base}/brief/${persona.id}?day=${brief.day}`}" style="color:#6b717b">Open in browser</a> · Change topics or time · Unsubscribe</td></tr>
 </table></td></tr></table></body></html>`;
   return { subject, html };
 }

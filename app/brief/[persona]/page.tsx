@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { AiBadge } from '@/components/ai';
 import { Feedback } from '@/components/client';
 import { Footer, SampleBanner, TopBar, TrustChip } from '@/components/ui';
 import { formatDay, getBrief, getPersona, getStory, independentOutlets, meta, personas, pickDay, seenBefore, storiesForBudget } from '@/lib/data';
@@ -40,6 +41,7 @@ export default async function BriefPage({ params, searchParams }: { params: Prom
           )}
         </div>
 
+        <div className="row"><AiBadge label="Picked by Précis AI Editor" /><span className="small muted">for {persona.watchlist.slice(0, 5).join(' · ')}</span></div>
         <div className="spread">
           <nav className="seg" aria-label="Reading budget">
             {BUDGETS.map((b) => (
@@ -66,7 +68,7 @@ export default async function BriefPage({ params, searchParams }: { params: Prom
                   {seen && <span className="chip update">Update · in your {formatDay(seen.day)} brief</span>}
                 </div>
                 <h2>{s.headline}</h2>
-                <p className="why">{item.why}</p>
+                <p className="why"><span aria-hidden="true" style={{ color: '#4b2fb3' }}>✦ </span>{item.why}</p>
                 {seen ? (
                   <>
                     <p className="changed"><b>New since {formatDay(seen.day)}:</b> {s.whatChanged ?? s.summary[0].text}</p>
@@ -78,7 +80,7 @@ export default async function BriefPage({ params, searchParams }: { params: Prom
                     <p>{s.summary.map((x) => x.text).join(' ')}</p>
                   </>
                 )}
-                <p className="small" style={{ color: 'var(--red)', fontWeight: 600 }}>Sources, backstory and Ask →</p>
+                <p className="small" style={{ color: 'var(--red)', fontWeight: 600 }}>Sources, backstory and Ask Précis AI →</p>
               </Link>
               <Feedback storyId={s.id} personaId={persona.id} />
             </div>

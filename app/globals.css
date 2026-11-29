@@ -109,3 +109,17 @@ footer.foot { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 
 .chip.pick.on { background: var(--ink); color: #fff; border-color: var(--ink); }
 .seg button { padding: 5px 12px; border-radius: 999px; border: 0; background: transparent; font-size: 14px; color: var(--muted); font-weight: 500; }
 .seg button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+.ai { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; white-space: nowrap; color: #4b2fb3; background: linear-gradient(90deg, #efe9ff, #fbecec); border: 1px solid #ddd2ff; }
+.ai span { color: var(--red); }
+.agentbox { border: 1px solid #ddd2ff; background: linear-gradient(180deg, #faf7ff, #ffffff); border-radius: var(--radius); padding: 16px 18px; }
+.steps { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.steps li { display: flex; gap: 8px; align-items: center; font-size: 14.5px; color: var(--muted); }
+.steps li.done { color: var(--ink); }
+.steps li .dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #ddd2ff; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; flex: 0 0 18px; }
+.steps li.done .dot { background: #4b2fb3; border-color: #4b2fb3; color: #fff; }
+.steps li.now .dot { border-color: #4b2fb3; animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.35; } }
+.agents { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.agents .a { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.agents .a b { display: block; color: var(--ink); font-size: 14.5px; }
+.agents .a p { font-size: 13px; color: var(--muted); margin-top: 2px; }

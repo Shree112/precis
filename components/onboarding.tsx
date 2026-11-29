@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { useEffect } from 'react';
+import { AiBadge } from '@/components/ai';
 import { NEWS_TYPES, TOPICS, type Profile } from '@/lib/topics';
 
 interface Draft { sectors: string[]; watchlist: string[]; newsTypes: string[]; budgetMin: number; note: string; model: string }
@@ -11,7 +13,17 @@ function Toggle({ on, label, onClick }: { on: boolean; label: string; onClick: (
   return <button type="button" className={`chip pick ${on ? 'on' : ''}`} aria-pressed={on} onClick={onClick}>{on ? '✓ ' : ''}{label}</button>;
 }
 
-export function OnboardingForm({ existing }: { existing: Profile | null }) {
+const EXAMPLES = [
+  { designation: 'COO', companyType: 'EV components manufacturer', companyName: '' },
+  { designation: 'Portfolio Manager', companyType: 'Asia equities fund', companyName: '' },
+  { designation: 'Head of Strategy', companyType: 'Fintech payments company', companyName: 'Razorpay' },
+  { designation: 'CFO', companyType: 'FMCG company', companyName: '' },
+];
+const AGENT_STEPS = ['Reading your role and company', 'Choosing sectors that move your business', 'Finding companies, rivals and regulators to watch', 'Setting how much you have time to read'];
+
+export const DRAFT_KEY = 'precis:draft';
+
+export function OnboardingForm({ existing, signedIn, canSave }: { existing: Profile | null; signedIn: boolean; canSave: boolean }) {
   const router = useRouter();
   const [step, setStep] = useState<'who' | 'review'>(existing ? 'review' : 'who');
   const [designation, setDesignation] = useState(existing?.designation ?? '');
@@ -27,6 +39,16 @@ export function OnboardingForm({ existing }: { existing: Profile | null }) {
   const [newCo, setNewCo] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [stepNow, setStepNow] = useState(0);
+  const [model, setModel] = useState<string>('');
+
+  // Animate the agent's steps while it drafts, so the reader sees what it is doing.
+  useEffect(() => {
+    if (!busy || step !== 'who') return;
+    setStepNow(0);
+    const t = setInterval(() => setStepNow((n) => Math.min(n + 1, AGENT_STEPS.length - 1)), 900);
+    return () => clearInterval(t);
+  }, [busy, step]);
 
   const flip = (list: string[], set: (x: string[]) => void, v: string) => set(list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
@@ -38,7 +60,7 @@ export function OnboardingForm({ existing }: { existing: Profile | null }) {
       const r = await fetch('/api/draft-profile', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ designation, companyType, companyName }) });
       const d = (await r.json()) as Draft & { error?: string };
       if (!r.ok) throw new Error(d.error || 'Something went wrong');
-      setSectors(d.sectors); setWatchlist(d.watchlist); setNewsTypes(d.newsTypes); setBudget(d.budgetMin); setNote(d.note);
+      setSectors(d.sectors); setWatchlist(d.watchlist); setNewsTypes(d.newsTypes); setBudget(d.budgetMin); setNote(d.note); setModel(d.model);
       setDrafted({ sectors: d.sectors, watchlist: d.watchlist, newsTypes: d.newsTypes });
       setStep('review');
     } catch (err) { setError(err instanceof Error ? err.message : 'Something went wrong'); } finally { setBusy(false); }
@@ -46,9 +68,16 @@ export function OnboardingForm({ existing }: { existing: Profile | null }) {
 
   async function save() {
     if (!sectors.length) { setError('Keep at least one sector.'); return; }
+    const payload = { designation, companyType, companyName, sectors, watchlist, newsTypes, budgetMin: budget, whatsappOptIn: whatsapp, agentNote: note };
+    if (!signedIn) {
+      if (!canSave) { setError('Saving isn’t switched on for this deployment yet.'); return; }
+      try { localStorage.setItem(DRAFT_KEY, JSON.stringify(payload)); } catch { /* storage unavailable */ }
+      router.push('/login?next=save');
+      return;
+    }
     setBusy(true); setError(null);
     try {
-      const r = await fetch('/api/profile', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ designation, companyType, companyName, sectors, watchlist, newsTypes, budgetMin: budget, whatsappOptIn: whatsapp, agentNote: note }) });
+      const r = await fetch('/api/profile', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || 'Something went wrong');
       router.push('/me?fresh=1');
@@ -68,13 +97,22 @@ export function OnboardingForm({ existing }: { existing: Profile | null }) {
 
   return (
     <>
-      <header className="top"><div className="wrap"><Link href="/" className="logo"><i />Précis</Link>{existing && <Link className="btn ghost" href="/me">Back to my brief</Link>}</div></header>
+      <header className="top"><div className="wrap"><Link href="/" className="logo"><i />Précis</Link>{existing ? <Link className="btn ghost" href="/me">Back to my brief</Link> : !signedIn && canSave ? <Link className="btn ghost" href="/login">Sign in</Link> : null}</div></header>
       <main className="wrap stack" style={{ paddingTop: 24, maxWidth: 640 }}>
         <p className="small muted">Step {step === 'who' ? 1 : 2} of 2</p>
         {step === 'who' ? (
           <>
-            <h1>Tell us two things</h1>
-            <p className="muted">An agent drafts your sectors, watchlist and reading time from these. You fix anything that’s off on the next screen.</p>
+            <div className="row"><AiBadge label="AI-assisted setup" /><span className="small muted">about 30 seconds · no sign-up needed to try</span></div>
+            <h1>Tell us two things. Précis AI does the rest.</h1>
+            <p className="muted">Most news apps make you tick 40 boxes. Here an agent drafts your sectors, watchlist and reading time from your role, and you just fix what’s off.</p>
+            <div className="stack" style={{ gap: 6 }}>
+              <span className="small muted">Try an example:</span>
+              <div className="row">{EXAMPLES.map((ex) => (
+                <button type="button" key={ex.designation + ex.companyType} className="chip pick" onClick={() => { setDesignation(ex.designation); setCompanyType(ex.companyType); setCompanyName(ex.companyName); setError(null); }}>
+                  {ex.designation} · {ex.companyName ? `${ex.companyName}, ` : ''}{ex.companyType}
+                </button>
+              ))}</div>
+            </div>
             <form className="card stack" onSubmit={draft}>
               <label className="stack" style={{ gap: 4 }}><span className="small muted">Your designation</span>
                 <input className="field" value={designation} onChange={(e) => { setDesignation(e.target.value); setError(null); }} placeholder="e.g. COO, Head of Strategy, Portfolio Manager" />
@@ -86,12 +124,22 @@ export function OnboardingForm({ existing }: { existing: Profile | null }) {
                 <input className="field" value={companyName} onChange={(e) => setCompanyName(e.target.value)} placeholder="Helps the agent suggest rivals" />
               </label>
               {error && <p className="err">{error}</p>}
-              <button className="btn primary" disabled={busy}>{busy ? 'The agent is drafting your brief…' : 'Draft my brief'}</button>
+              <button className="btn primary" disabled={busy}>{busy ? 'Précis AI is drafting…' : '✦ Draft my brief with Précis AI'}</button>
             </form>
+            {busy && (
+              <div className="agentbox stack" style={{ gap: 10 }} aria-live="polite">
+                <AiBadge label="Onboarding agent at work" />
+                <ul className="steps">
+                  {AGENT_STEPS.map((t, i) => <li key={t} className={i < stepNow ? 'done' : i === stepNow ? 'now' : ''}><span className="dot">{i < stepNow ? '✓' : ''}</span>{t}</li>)}
+                </ul>
+              </div>
+            )}
           </>
         ) : (
           <>
-            <h1>Here’s what the agent drafted</h1>
+            <div className="row"><AiBadge label={`Drafted by Précis AI${model && model !== 'rules' ? ` · ${model}` : ''}`} /></div>
+            <h1>Here’s what Précis AI drafted</h1>
+            <p className="small muted">Everything is pre-ticked. Tap to remove, add what’s missing, and you’re done.</p>
             <p className="muted">{designation} · {companyName ? `${companyName}, ` : ''}{companyType} · <button type="button" className="linkbtn" onClick={() => setStep('who')}>change</button></p>
             {note && <p className="changed"><b>Agent:</b> {note}</p>}
 
@@ -127,7 +175,8 @@ export function OnboardingForm({ existing }: { existing: Profile | null }) {
             </section>
 
             {error && <p className="err">{error}</p>}
-            <button className="btn primary" onClick={save} disabled={busy}>{busy ? 'Building your brief…' : 'Looks right: build my brief'}</button>
+            <button className="btn primary" onClick={save} disabled={busy}>{busy ? 'Précis AI is building your brief…' : signedIn ? 'Looks right: build my brief' : 'Looks right: create my account and build my brief'}</button>
+            {!signedIn && <p className="small muted">Next you’ll set an email and password, so your brief and feedback are saved.</p>}
           </>
         )}
       </main>

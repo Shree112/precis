@@ -24,10 +24,23 @@ export default function Home() {
         )}
 
         <div className="card stack" style={{ background: 'var(--ink)', borderColor: 'var(--ink)', gap: 10 }}>
-          <h2 style={{ color: '#fff' }}>Get your own brief</h2>
-          <p style={{ color: '#d9dbe0' }}>Sign up, enter your designation and type of company, and an agent drafts your sectors and watchlist. Fix anything that’s off, and your brief is built from the same real news.</p>
-          <div><Link className="btn primary" href="/login">Create my brief</Link></div>
+          <span className="ai" style={{ alignSelf: 'flex-start' }}><span aria-hidden="true">✦</span> AI-assisted setup</span>
+          <h2 style={{ color: '#fff' }}>Get your own brief in 30 seconds</h2>
+          <p style={{ color: '#d9dbe0' }}>Enter your designation and type of company. Précis AI drafts your sectors, watchlist and reading time; you fix what’s off, and your brief is built from the same real news. No sign-up until you want to save it.</p>
+          <div className="row"><Link className="btn primary" href="/onboarding">✦ Set up my brief</Link><Link className="btn" href="/login" style={{ background: 'transparent', color: '#fff', borderColor: '#4a4f57' }}>Sign in</Link></div>
         </div>
+
+        <section className="stack" style={{ gap: 10 }}>
+          <div className="row"><span className="ai"><span aria-hidden="true">✦</span> Précis AI</span><h2>Six agents, one brief</h2></div>
+          <div className="agents">
+            <div className="a"><b>1 · Triage</b><p>Reads ~1,000 headlines, keeps business news, tags topics</p></div>
+            <div className="a"><b>2 · Storyline</b><p>Groups 20 articles on one event into one story</p></div>
+            <div className="a"><b>3 · Writer</b><p>Summarises from sources only, every line cited</p></div>
+            <div className="a"><b>4 · Critic</b><p>A different model checks every fact; code checks every number</p></div>
+            <div className="a"><b>5 · Editor</b><p>Picks your 6 and says why each matters to you</p></div>
+            <div className="a"><b>6 · Ask Précis</b><p>Answers your questions on a story, from its sources</p></div>
+          </div>
+        </section>
 
         <h2>Or open a sample reader’s morning</h2>
         <div className="grid2">
@@ -48,7 +61,7 @@ export default function Home() {
         </div>
 
         <div className="grid2">
-          <Link href="/login" className="card link stack" style={{ gap: 6 }}>
+          <Link href="/onboarding" className="card link stack" style={{ gap: 6 }}>
             <h3>Try onboarding</h3>
             <p className="small">Two fields: your designation and type of company. An agent drafts the rest for you to confirm.</p>
           </Link>

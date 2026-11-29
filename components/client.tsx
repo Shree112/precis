@@ -74,17 +74,17 @@ export function CopyText({ text, label = 'Copy text' }: { text: string; label?: 
   );
 }
 
-export function SendBrief({ personaId, day }: { personaId: string; day: string }) {
+export function SendBrief({ personaId, day, myEmail }: { personaId?: string; day: string; myEmail?: string }) {
   const [to, setTo] = useState('');
   const [hp, setHp] = useState('');
   const [state, setState] = useState<'idle' | 'busy' | 'done'>('idle');
   const [error, setError] = useState<string | null>(null);
   async function send(e: React.FormEvent) {
     e.preventDefault();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(to.trim())) { setError('Enter a valid email address.'); return; }
+    if (!myEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(to.trim())) { setError('Enter a valid email address.'); return; }
     setState('busy'); setError(null);
     try {
-      const r = await fetch('/api/send-brief', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ personaId, day, to, website: hp }) });
+      const r = await fetch('/api/send-brief', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(myEmail ? { mode: 'me', day, website: hp } : { personaId, day, to, website: hp }) });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || 'Something went wrong');
       setState('done');
@@ -94,7 +94,7 @@ export function SendBrief({ personaId, day }: { personaId: string; day: string }
   return (
     <form className="stack" style={{ gap: 8 }} onSubmit={send}>
       <div className="ask">
-        <input type="email" value={to} onChange={(e) => { setTo(e.target.value); setError(null); }} placeholder="you@company.com" aria-label="Your email address" />
+        {myEmail ? <span className="small" style={{ alignSelf: 'center', flex: 1 }}>To: <b className="ink">{myEmail}</b></span> : <input type="email" value={to} onChange={(e) => { setTo(e.target.value); setError(null); }} placeholder="you@company.com" aria-label="Your email address" />}
         <input tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} name="website" style={{ position: 'absolute', left: -9999 }} aria-hidden="true" />
         <button className="btn primary" disabled={state === 'busy'}>{state === 'busy' ? 'Sending…' : 'Send to my inbox'}</button>
       </div>

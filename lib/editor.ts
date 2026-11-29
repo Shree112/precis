@@ -10,13 +10,19 @@ function matches(story: Story, words: string[]): string[] {
   return words.filter((w) => w.trim() && hay.includes(w.toLowerCase().trim()));
 }
 
-/** Code score, as in the deck: watchlist and sector matches first, then trust and coverage. */
-export function scoreFor(profile: Profile, story: Story): number {
+/** What the reader taught us with Useful / Not for me taps: topic -> weight. */
+export interface Learned { up: Map<string, number>; down: Map<string, number>; upHeadlines: string[]; downHeadlines: string[] }
+export const emptyLearned = (): Learned => ({ up: new Map(), down: new Map(), upHeadlines: [], downHeadlines: [] });
+
+/** Code score, as in the deck: watchlist and sector matches first, then trust and coverage, then what the reader's taps taught us. */
+export function scoreFor(profile: Profile, story: Story, learned: Learned = emptyLearned()): number {
   const watch = matches(story, profile.watchlist).length;
   const sector = story.topics.filter((t) => profile.sectors.includes(t)).length;
   const types = matches(story, profile.news_types).length;
   const trust = story.trust === 'Confirmed' ? 1.5 : story.trust === 'Developing' ? 0.5 : 0;
-  return Math.min(watch, 2) * 6 + Math.min(sector, 2) * 3 + Math.min(types, 1) + trust + Math.min(story.sources.length, 4) * 0.5;
+  const up = story.topics.reduce((n, t) => n + (learned.up.get(t) ?? 0), 0);
+  const down = story.topics.reduce((n, t) => n + (learned.down.get(t) ?? 0), 0);
+  return Math.min(watch, 2) * 6 + Math.min(sector, 2) * 3 + Math.min(types, 1) + trust + Math.min(story.sources.length, 4) * 0.5 + Math.min(up, 2) * 1.5 - Math.min(down, 3) * 3;
 }
 
 export interface UserBrief { items: BriefItem[]; model: string }
@@ -26,11 +32,11 @@ export interface UserBrief { items: BriefItem[]; model: string }
  * top 20 and picks up to 6 with a why-you line. Storylines the reader already got with nothing new
  * are left out; ones with news are marked as updates in the prompt.
  */
-export async function buildUserBrief(profile: Profile, day: string, seenThreads: Set<string>): Promise<UserBrief> {
+export async function buildUserBrief(profile: Profile, day: string, seenThreads: Set<string>, learned: Learned = emptyLearned()): Promise<UserBrief> {
   const want = profile.budget_min <= 2 ? 3 : profile.budget_min >= 10 ? 10 : 6;
   const pool = stories
     .filter((s) => s.day === day && !(s.thread && seenThreads.has(s.thread) && !s.whatChanged))
-    .map((s) => ({ s, score: scoreFor(profile, s) }))
+    .map((s) => ({ s, score: scoreFor(profile, s, learned) }))
     .sort((a, b) => b.score - a.score)
     .slice(0, 20);
   if (!pool.length) return { items: [], model: 'none' };
@@ -50,6 +56,8 @@ export async function buildUserBrief(profile: Profile, day: string, seenThreads:
 Reader: ${profile.designation} at ${profile.company_name ? `${profile.company_name}, ` : ''}${profile.company_type}.
 Sectors: ${profile.sectors.join(', ') || 'none set'}. Watchlist: ${profile.watchlist.join(', ') || 'none set'}. News types: ${profile.news_types.join(', ') || 'any'}.
 Reading budget: ${profile.budget_min} minutes = up to ${want} stories.
+${learned.downHeadlines.length ? `Earlier the reader marked these "Not for me" (avoid similar stories): ${learned.downHeadlines.slice(0, 5).join(' | ')}` : ''}
+${learned.upHeadlines.length ? `Earlier the reader marked these "Useful" (more like these): ${learned.upHeadlines.slice(0, 5).join(' | ')}` : ''}
 Pick up to ${want} stories, most useful first: news that changes a decision for this reader. Pick fewer if fewer are genuinely useful; never pad.
 At most one "Outside your bubble" pick. Stories marked SEEN are updates: pick one only if its CHANGED line matters, and make "why" about the change.
 For each: "why" = max 60 characters on what it means for THIS reader, no facts beyond the headline and summary. "tag" = one of ${JSON.stringify(TAGS)}.
