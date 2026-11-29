@@ -52,10 +52,10 @@ function pickGroq(list: string[]): string | undefined {
   return live[0];
 }
 
-async function gemini(model: string, prompt: string, json: boolean): Promise<string> {
+async function gemini(model: string, prompt: string, json: boolean, ms = 20000): Promise<string> {
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: 'POST',
-    signal: AbortSignal.timeout(25000),
+    signal: AbortSignal.timeout(ms),
     headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY ?? '' },
     body: JSON.stringify({
       contents: [{ role: 'user', parts: [{ text: prompt }] }],
@@ -69,10 +69,10 @@ async function gemini(model: string, prompt: string, json: boolean): Promise<str
   return text;
 }
 
-async function groq(model: string, prompt: string, json: boolean): Promise<string> {
+async function groq(model: string, prompt: string, json: boolean, ms = 20000): Promise<string> {
   const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
-    signal: AbortSignal.timeout(25000),
+    signal: AbortSignal.timeout(ms),
     headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.GROQ_API_KEY}` },
     body: JSON.stringify({ model, temperature: 0.2, messages: [{ role: 'user', content: prompt }], ...(json ? { response_format: { type: 'json_object' } } : {}) }),
   });
@@ -87,8 +87,13 @@ export function llmConfigured(): boolean {
   return Boolean(process.env.GEMINI_API_KEY || process.env.GROQ_API_KEY);
 }
 
-export async function complete(prompt: string, opts: { json?: boolean } = {}): Promise<LlmResult> {
+/**
+ * One answer from the first model that responds. `timeoutMs` caps each call and `budgetMs` caps
+ * the whole attempt, so a busy free tier can't leave a page waiting: callers fall back instead.
+ */
+export async function complete(prompt: string, opts: { json?: boolean; timeoutMs?: number; budgetMs?: number } = {}): Promise<LlmResult> {
   const json = Boolean(opts.json);
+  const deadline = Date.now() + (opts.budgetMs ?? 30000);
   const cat = await discover();
   let err: unknown = new Error('No model key configured');
   for (let i = 0; i < 3; i++) {
@@ -97,8 +102,11 @@ export async function complete(prompt: string, opts: { json?: boolean } = {}): P
     const tries: [string, string | undefined][] = [['gemini', g], ['groq', q]];
     for (const [provider, model] of tries) {
       if (!model) continue;
+      const left = deadline - Date.now();
+      if (left < 1500) throw err;
+      const ms = Math.min(opts.timeoutMs ?? 20000, left);
       try {
-        const text = provider === 'gemini' ? await gemini(model, prompt, json) : await groq(model, prompt, json);
+        const text = provider === 'gemini' ? await gemini(model, prompt, json, ms) : await groq(model, prompt, json, ms);
         return { text, model };
       } catch (e) {
         err = e;

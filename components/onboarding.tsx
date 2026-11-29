@@ -3,8 +3,7 @@
 import Link from 'next/link';
 import { Logo } from '@/components/logo';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AiBadge } from '@/components/ai';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { countryOf, coverageLabel, type Coverage } from '@/lib/geo';
@@ -40,6 +39,7 @@ export function OnboardingForm({ existing, signedIn, canSave, detected, firstNam
   const [newsTypes, setNewsTypes] = useState<string[]>(existing?.news_types ?? []);
   const [budget, setBudget] = useState<number>(existing?.budget_min ?? 5);
   const [whatsapp, setWhatsapp] = useState(existing?.whatsapp_opt_in ?? false);
+  const [phone, setPhone] = useState(existing?.whatsapp_number ?? '');
   const [note, setNote] = useState<string>(existing?.agent_note ?? '');
   const [drafted, setDrafted] = useState<{ sectors: string[]; watchlist: string[]; newsTypes: string[] } | null>(existing ? { sectors: existing.sectors, watchlist: existing.watchlist, newsTypes: existing.news_types } : null);
   const [newCo, setNewCo] = useState('');
@@ -47,6 +47,23 @@ export function OnboardingForm({ existing, signedIn, canSave, detected, firstNam
   const [busy, setBusy] = useState(false);
   const [stepNow, setStepNow] = useState(0);
   const [model, setModel] = useState<string>('');
+
+  // A visitor coming back from a trial brief gets their trial profile back, ready to adjust.
+  useEffect(() => {
+    if (existing || signedIn) return;
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      if (!Array.isArray(d.sectors) || !d.sectors.length) return;
+      setDesignation(d.designation ?? ''); setCompanyType(d.companyType ?? ''); setCompanyName(d.companyName ?? '');
+      if (d.location) setLocation(d.location);
+      if (d.coverage) setCoverage(d.coverage);
+      setSectors(d.sectors); setWatchlist(d.watchlist ?? []); setNewsTypes(d.newsTypes ?? []); setBudget(d.budgetMin ?? 5);
+      setDrafted({ sectors: d.sectors, watchlist: d.watchlist ?? [], newsTypes: d.newsTypes ?? [] });
+      setStep('review');
+    } catch { /* ignore a broken draft */ }
+  }, [existing, signedIn]);
 
   // Animate the agent's steps while it drafts, so the reader sees what it is doing.
   useEffect(() => {
@@ -74,7 +91,8 @@ export function OnboardingForm({ existing, signedIn, canSave, detected, firstNam
 
   async function save() {
     if (!sectors.length) { setError('Keep at least one sector.'); return; }
-    const payload = { name: firstName ?? '', designation, companyType, companyName, location, country, coverage, sectors, watchlist, newsTypes, budgetMin: budget, whatsappOptIn: whatsapp, agentNote: note };
+    const payload = { name: firstName ?? '', designation, companyType, companyName, location, country, coverage, sectors, watchlist, newsTypes, budgetMin: budget, whatsappOptIn: whatsapp, whatsappNumber: phone, agentNote: note };
+    if (whatsapp && phone.replace(/\D/g, '').length < 10) { setError('Add the WhatsApp number to send the brief to, or turn WhatsApp off.'); return; }
     if (!signedIn) {
       if (!canSave) { setError('Saving isn’t switched on for this deployment yet.'); return; }
       try { localStorage.setItem(DRAFT_KEY, JSON.stringify(payload)); } catch { /* storage unavailable */ }
@@ -89,6 +107,16 @@ export function OnboardingForm({ existing, signedIn, canSave, detected, firstNam
       router.push('/me?fresh=1');
       router.refresh();
     } catch (err) { setError(err instanceof Error ? err.message : 'Something went wrong'); setBusy(false); }
+  }
+
+  /** Try it without an account: keep the profile in this browser only and open a trial brief. */
+  function tryNow() {
+    if (!sectors.length) { setError('Keep at least one sector.'); return; }
+    const payload = { designation, companyType, companyName, location, country, coverage, sectors, watchlist, newsTypes, budgetMin: budget };
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ ...payload, name: firstName ?? '', whatsappOptIn: whatsapp, agentNote: note })); } catch { /* storage unavailable */ }
+    document.cookie = `precis_guest=${encodeURIComponent(JSON.stringify(payload))}; path=/; max-age=${60 * 60 * 24 * 7}; samesite=lax`;
+    setBusy(true);
+    router.push('/try');
   }
 
   function addCompany(e: React.FormEvent) {
@@ -187,13 +215,21 @@ export function OnboardingForm({ existing, signedIn, canSave, detected, firstNam
               <div className="seg" role="radiogroup" aria-label="Reading budget">
                 {[2, 5, 10].map((b) => <button type="button" key={b} role="radio" aria-checked={budget === b} className={budget === b ? 'on' : ''} onClick={() => setBudget(b)}>{b} min · {b === 2 ? 3 : b === 5 ? 6 : 10} stories</button>)}
               </div>
-              <label className="row small" style={{ gap: 8 }}><input type="checkbox" checked={whatsapp} onChange={(e) => setWhatsapp(e.target.checked)} /> Also send the 7:00 headlines on WhatsApp (prototype: shown, not sent)</label>
+              <label className="row small" style={{ gap: 8 }}><input type="checkbox" checked={whatsapp} onChange={(e) => setWhatsapp(e.target.checked)} /> Also send my 7:00 brief on WhatsApp</label>
+              {whatsapp && <input className="field" type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => { setPhone(e.target.value); setError(null); }} placeholder="WhatsApp number, e.g. +91 98765 43210" aria-label="WhatsApp number" />}
               <p className="small muted">Email is always on.</p>
             </section>
 
             {error && <p className="err">{error}</p>}
-            <button className="btn primary" onClick={save} disabled={busy}>{busy ? 'Précis AI is building your brief…' : signedIn ? 'Looks right: build my brief' : 'Looks right: create my account and build my brief'}</button>
-            {!signedIn && <p className="small muted">Next you’ll set an email and password, so your brief and feedback are saved.</p>}
+            {signedIn ? (
+              <button className="btn primary" onClick={save} disabled={busy}>{busy ? 'Précis AI is building your brief…' : 'Looks right: build my brief'}</button>
+            ) : (
+              <div className="stack" style={{ gap: 10 }}>
+                <button className="btn primary lg" onClick={tryNow} disabled={busy}>{busy ? 'Précis AI is building your brief…' : 'Looks right: show my brief now'}</button>
+                <button className="btn" onClick={save} disabled={busy}>Save it and get it daily by email and WhatsApp</button>
+                <p className="small muted">No account needed to look. Sign in only when you want it saved and delivered every morning.</p>
+              </div>
+            )}
           </>
         )}
       </main>

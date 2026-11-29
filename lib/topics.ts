@@ -32,4 +32,5 @@ export interface Profile {
   location?: string | null;
   country?: string | null;
   coverage?: 'home' | 'asia' | 'global' | null;
+  whatsapp_number?: string | null;
 }

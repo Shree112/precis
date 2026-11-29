@@ -28,6 +28,7 @@ export async function POST(req: Request) {
     company_name: String(b.companyName ?? '').trim().slice(0, 80) || null,
     sectors, watchlist: clip(b.watchlist, undefined, 15), news_types: clip(b.newsTypes, NEWS_TYPES),
     budget_min: budget, whatsapp_opt_in: Boolean(b.whatsappOptIn),
+    whatsapp_number: String(b.whatsappNumber ?? '').replace(/[^\d+ ]/g, '').trim().slice(0, 20) || null,
     agent_note: String(b.agentNote ?? '').slice(0, 160) || null,
     location: String(b.location ?? '').trim().slice(0, 80) || null,
     country: String(b.country ?? '').trim().slice(0, 60) || null,

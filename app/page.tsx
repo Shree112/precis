@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { GoogleButton } from '@/components/google';
 import { WhatsAppPhone } from '@/components/whatsapp-phone';
+import { BackToTop } from '@/components/landing-nav';
 import { Samples, type SampleReader } from '@/components/samples';
 import { Footer, TopBar } from '@/components/ui';
 import { Walkthrough } from '@/components/walkthrough';
@@ -126,7 +127,7 @@ export default async function Landing() {
             <div className="features">
               {FEATURES.map((f) => (
                 <div key={f.id} className="feature">
-                  <div className="spread"><span className="eyebrow">{f.id}</span>{f.ai ? <span className="ai"><span aria-hidden="true">✦</span> Précis AI</span> : f.preview ? <span className="chip">Preview</span> : null}</div>
+                  {(f.ai || f.preview) && <div className="row" style={{ gap: 6 }}>{f.ai && <span className="ai"><span aria-hidden="true">✦</span> Précis AI</span>}{f.preview && <span className="chip">Early preview</span>}</div>}
                   <h3>{f.title}</h3>
                   <p>{f.text}</p>
                 </div>
@@ -255,6 +256,7 @@ export default async function Landing() {
         </section>
       </main>
       <Footer />
+      <BackToTop />
     </>
   );
 }

@@ -41,6 +41,7 @@ alter table public.feedback add column if not exists user_id uuid references aut
 alter table public.profiles add column if not exists location text;
 alter table public.profiles add column if not exists country text;
 alter table public.profiles add column if not exists coverage text not null default 'home';
+alter table public.profiles add column if not exists whatsapp_number text;
 
 alter table public.profiles enable row level security;
 alter table public.user_briefs enable row level security;

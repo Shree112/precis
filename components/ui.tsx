@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Logo } from '@/components/logo';
 import { days, formatDay, meta, personas } from '@/lib/data';
 import { AuthNav } from './auth-nav';
+import { LandingNav } from './landing-nav';
 import { ThemeToggle } from './theme-toggle';
 import type { Trust } from '@/lib/types';
 
@@ -31,12 +32,7 @@ export function TopBar({ persona, day, path, landing }: { persona?: string; day?
         ) : (
           <nav className="nav">
             {landing ? (
-              <>
-                <a className="navlink" href="#walkthrough">Walkthrough</a>
-                <a className="navlink" href="#samples">Sample briefs</a>
-                <a className="navlink" href="#delivery">Email &amp; WhatsApp</a>
-                <a className="navlink" href="#how">How it works</a>
-              </>
+              <LandingNav />
             ) : (
               <Link className="navlink" href="/about">About this prototype</Link>
             )}

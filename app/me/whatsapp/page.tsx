@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { WhatsAppPhone } from '@/components/whatsapp-phone';
 import { redirect } from 'next/navigation';
-import { CopyText } from '@/components/client';
+import { CopyText, SendWhatsApp } from '@/components/client';
+import { whatsappConfigured } from '@/lib/whatsapp-send';
 import { MeNav } from '@/components/me-nav';
 import { Footer } from '@/components/ui';
 import { getStory, pickDay, siteUrl } from '@/lib/data';
@@ -32,11 +33,12 @@ export default async function MyWhatsApp({ searchParams }: { searchParams: Promi
 
           <div className="stack">
             <h1>Your 7:00 WhatsApp message</h1>
-            <p>{me.profile.whatsapp_opt_in ? 'You opted in, so this goes out with your email.' : 'You haven’t opted in to WhatsApp; this is what it would look like. Turn it on in your profile.'}</p>
+            <p>{me.profile.whatsapp_opt_in ? 'You opted in, so this goes out with your email at 7:00.' : 'You haven’t opted in to WhatsApp; this is what it would look like. Turn it on in your profile.'}</p>
+            <SendWhatsApp day={day} enabled={whatsappConfigured()} hasNumber={Boolean(me.profile.whatsapp_number)} />
             <div className="card stack" style={{ gap: 8 }}>
               <div className="spread"><span className="small muted">Template body</span><span className={msg.fits ? 'ok' : 'err'}>{msg.chars.toLocaleString('en-IN')} / {WHATSAPP_BODY_LIMIT.toLocaleString('en-IN')} characters</span></div>
               <p className="small">One message, readable without a tap: each story with its trust label and why it matters to you. Full summaries stay on the web.</p>
-              <p className="small"><span className="mock">Mocked:</span> sending through the WhatsApp Cloud API.</p>
+              <p className="small">{whatsappConfigured() ? <><span className="ok">Real:</span> sent through the WhatsApp Cloud API to your number.</> : <><span className="mock">Not yet switched on:</span> sending through the WhatsApp Cloud API.</>}</p>
             </div>
             <div className="row"><CopyText text={msg.text} label="Copy message text" /></div>
           </div>

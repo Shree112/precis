@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
+import { cache } from 'react';
 
 export function supabaseConfigured(): boolean {
   return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
@@ -18,9 +19,10 @@ export async function supabaseServer() {
   });
 }
 
-export async function currentUser() {
+/** The signed-in user, looked up once per request however many components ask. */
+export const currentUser = cache(async () => {
   if (!supabaseConfigured()) return null;
   const sb = await supabaseServer();
   const { data } = await sb.auth.getUser();
   return data.user ?? null;
-}
+});

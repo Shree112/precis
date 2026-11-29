@@ -2,7 +2,7 @@
 
 Read this first. It records everything built so far for Shree's **Media.net APM case study** (Topic 2: "Summarize 1,000+ daily news articles for executives using GPT; define summarization logic, filters and delivery format"), where everything lives, and what is left.
 
-Last updated: Sun 29 Nov 2026, 23:00 IST.
+Last updated: Mon 30 Nov 2026, 01:30 IST.
 
 ---
 
@@ -101,6 +101,13 @@ Last updated: Sun 29 Nov 2026, 23:00 IST.
 - Logo: `components/logo.tsx` (lines narrowing to a pink dot), `app/icon.svg`, `app/apple-icon.png`, `public/mark-96.png` (email). WhatsApp: realistic iPhone mock-up `components/whatsapp-phone.tsx`.
 - Model names are no longer shown to users (kept in data and the deck).
 
+### 30 Nov: speed, Ask agent, trial brief, WhatsApp sending
+- **Loading screens** on every route (`app/loading.tsx`, `app/me/loading.tsx`, `app/try/loading.tsx`, brief and story) so a click never lands on a blank page. LLM calls are capped (`complete(..., { timeoutMs, budgetMs })`; Editor 7s/10s) and fall back to code ranking. `currentUser` is cached per request. The Editor now stores 10 picks so 2/5/10 views all work.
+- **Ask Précis is an agent with RAG** (`app/api/ask/route.ts`, `lib/retrieve.ts`): plan (LLM writes 2-3 search queries + decides if general background is needed) → BM25 retrieval over every story and source in the replay + this story's sources + earlier storyline → cited JSON answer with follow-ups. Streams NDJSON steps; the UI shows the steps, clickable [n] citations, a sources list and follow-up chips, and keeps a short conversation.
+- **Trial brief without sign-in** (`/try`, `lib/guest.ts`): onboarding's "show my brief now" stores the profile in a `precis_guest` cookie + localStorage only; briefs are built and cached in memory; "Save with Google / Use email" saves it via `/auth/finish?save=1`.
+- **WhatsApp sending** (`lib/whatsapp-send.ts`, `/api/send-whatsapp`, button on `/me/whatsapp`): WhatsApp Cloud API. Env `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID`, optional `WHATSAPP_TEMPLATE` (+`WHATSAPP_TEMPLATE_LANG`). Profiles have `whatsapp_number` (column added). Needs Meta setup (see §5).
+- Landing: plain feature names (no S-numbers), nav highlights the section you're in and flashes the one you jump to, back-to-top button; primary button no longer turns white on hover/press in Paper.
+
 ### Google sign-in (29 Nov)
 - Code: `components/google.tsx` (Supabase `signInWithOAuth`), `app/auth/callback/route.ts` (code → session), `app/auth/finish/page.tsx` (saves an onboarding draft, then /me).
 - Google Cloud project **Precis** (`precis-516217`, Shree's Google account): Web OAuth client with redirect URI `https://tmknuklhcifzrcuvbstf.supabase.co/auth/v1/callback`; consent screen External, **In production**; home page, /privacy and authorized domains set.
@@ -143,7 +150,8 @@ Last updated: Sun 29 Nov 2026, 23:00 IST.
 2. **Push the `refetch` commit**, then run "Build replay" with `refetch = newsapi` to replace the press-release-heavy cached pull with real news. Check `data/replay/meta.json` (articles per feed, filteredByCode should be small, stories/day). Run after 13:30 IST if possible, when Gemini's daily quota resets.
 3. **End-to-end test on the live site as a real user** (now also via Continue with Google): /onboarding → draft → adjust → create account → /me Thu → tap Useful / Not for me → /me Fri (updates + "From your taps") → story page Ask → /me/email "Send to my inbox" → /me/whatsapp.
 4. Put **https://precis-brief.vercel.app** into the deck's two `[prototype URL]` placeholders.
-5. Optional: add `GROQ_API_KEY` to Vercel (Ask and onboarding fallback when Gemini is busy).
+5. **WhatsApp Cloud API setup (Meta):** developer app with WhatsApp, test number, add Shree's number as a recipient, token + phone number ID into Vercel env, optional approved template `precis_brief` (body: {{1}} name, {{2}} date, {{3}}-{{8}} one line per story).
+6. Optional: add `GROQ_API_KEY` to Vercel (Ask and onboarding fallback when Gemini is busy).
 6. Optional polish: geography filter in onboarding; North Star event logging (opens, forwards, asks) to show the metric; outlet block (S9, Phase 2).
 
 ### Interview talking points already prepared
