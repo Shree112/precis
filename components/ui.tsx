@@ -56,7 +56,7 @@ export function SampleBanner() {
 export function Footer() {
   return (
     <footer className="foot wrap wide">
-      Précis prototype · replay of {days.map(formatDay).join(' and ')} · <Link href="/about">what’s real and what’s mocked</Link>
+      Précis prototype · replay of {days.map(formatDay).join(' and ')} · <Link href="/about">what’s real and what’s mocked</Link> · <Link href="/privacy">privacy</Link>
     </footer>
   );
 }
