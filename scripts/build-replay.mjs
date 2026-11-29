@@ -16,6 +16,10 @@ import { CACHE, DATA, ROOT, args, clean, jaccard, log, maybePaywalled, readJson,
 const a = args();
 const DAYS = String(a.days || '2026-11-26,2026-11-27').split(',').map((s) => s.trim());
 const MAX_WRITE = Number(a['max-write'] || 30);
+// 6 stories per call keeps a ~60-a-day pool (~120 stories) inside one Flash model's 20 calls a day,
+// so the Writer stays on one model for the whole run.
+const WRITER_BATCH = Number(a['writer-batch'] || 6);
+
 const PERSONAS = readJson(path.join(ROOT, 'scripts', 'personas.json'), []);
 const TOPICS = ['EV', 'Auto', 'Auto parts', 'Batteries', 'Policy', 'Commodities', 'Energy', 'Markets', 'Banks', 'Rates', 'Macro', 'Semiconductors', 'Tech', 'IPO', 'Deals', 'Earnings', 'Logistics', 'Jobs', 'Telecom', 'Pharma', 'Consumer', 'Infrastructure', 'Other'];
 const TAGS = ['Watchlist', 'Your sector', 'Your market', 'Outside your bubble'];
@@ -182,9 +186,6 @@ const byKey = new Map();
 const evals = { storiesWritten: 0, storiesDropped: 0, facts: 0, factsRejected: 0, sentences: 0, sentencesDroppedCritic: 0, sentencesDroppedNumbers: 0, whatChangedRejected: 0 };
 const numbersIn = (t) => (t.match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map((n) => n.replace(/,/g, ''));
 const SRC_CHARS = Number(a['source-chars'] || 1500);
-// 6 stories per call keeps a ~60-a-day pool (~120 stories) inside one Flash model's 20 calls a day,
-// so the Writer stays on one model for the whole run.
-const WRITER_BATCH = Number(a['writer-batch'] || 6);
 let sn = 0;
 
 function sourcesFor(c) {
