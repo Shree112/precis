@@ -61,6 +61,7 @@ function pickGroq(list) {
 async function gemini(model, prompt) {
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: 'POST',
+    signal: AbortSignal.timeout(60000),
     headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
     body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.2, responseMimeType: 'application/json', ...(/^gemini-2\.5-flash/.test(model) ? { thinkingConfig: { thinkingBudget: 0 } } : {}) } }),
   });
@@ -72,6 +73,7 @@ async function gemini(model, prompt) {
 async function groq(model, prompt) {
   const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
+    signal: AbortSignal.timeout(60000),
     headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.GROQ_API_KEY}` },
     body: JSON.stringify({ model, temperature: 0.2, response_format: { type: 'json_object' }, messages: [{ role: 'user', content: prompt }] }),
   });
@@ -108,7 +110,7 @@ export async function askJson(prompt, { tier = 'smart', label = '' } = {}) {
       const msg = String(e.message);
       log(`  ${label} ${provider}/${model} failed: ${msg.slice(0, 140)}`);
       if (/ 404|not found|no longer avail|does not exist|decommissioned/i.test(msg)) dead.add(model);
-      else if (/ 503| 429|RESOURCE_EXHAUSTED|UNAVAILABLE|overloaded|high demand|rate/i.test(msg)) busyUntil.set(model, Date.now() + 90000);
+      else if (/ 503| 429|RESOURCE_EXHAUSTED|UNAVAILABLE|overloaded|high demand|rate|timeout|aborted/i.test(msg)) busyUntil.set(model, Date.now() + 90000);
       if (i === 7) await sleep(15000);
     }
   }
