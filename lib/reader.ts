@@ -1,3 +1,4 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { buildUserBrief, emptyLearned, type Learned } from './editor';
 import { days, getStory } from './data';
 import { currentUser, supabaseServer } from './supabase/server';
@@ -15,8 +16,8 @@ export async function loadProfile(): Promise<{ userId: string; email: string | n
 }
 
 /** Turns the reader's Useful / Not for me taps into topic weights the Editor uses for later briefs. */
-export async function loadLearned(userId: string): Promise<Learned> {
-  const sb = await supabaseServer();
+export async function loadLearned(userId: string, client?: SupabaseClient): Promise<Learned> {
+  const sb = client ?? await supabaseServer();
   const { data } = await sb.from('feedback').select('story_id, vote, created_at').eq('user_id', userId).order('created_at', { ascending: true });
   const learned = emptyLearned();
   const last = new Map<string, string>();
@@ -36,8 +37,8 @@ export async function loadLearned(userId: string): Promise<Learned> {
  * day, means feedback given on Thursday's brief shapes Friday's, and "seen yesterday" uses the reader's
  * own earlier brief (incremental updates).
  */
-export async function ensureUserBriefs(profile: Profile, uptoDay: string = days[days.length - 1]): Promise<UserBriefRow[]> {
-  const sb = await supabaseServer();
+export async function ensureUserBriefs(profile: Profile, uptoDay: string = days[days.length - 1], client?: SupabaseClient): Promise<UserBriefRow[]> {
+  const sb = client ?? await supabaseServer();
   const { data } = await sb.from('user_briefs').select('day, items, editor_model').eq('user_id', profile.user_id);
   const rows = new Map<string, UserBriefRow>((data ?? []).map((r) => [String(r.day), r as UserBriefRow]));
   const out: UserBriefRow[] = [];
@@ -51,7 +52,7 @@ export async function ensureUserBriefs(profile: Profile, uptoDay: string = days[
     }
     let row = rows.get(day);
     if (!row) {
-      learned ??= await loadLearned(profile.user_id);
+      learned ??= await loadLearned(profile.user_id, client);
       const b = await buildUserBrief(profile, day, seenThreads, learned);
       row = { day, items: b.items, editor_model: b.model };
       await sb.from('user_briefs').upsert({ user_id: profile.user_id, day, items: b.items, editor_model: b.model });

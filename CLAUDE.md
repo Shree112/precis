@@ -106,6 +106,8 @@ Last updated: Mon 30 Nov 2026, 01:30 IST.
 - **Ask Précis is an agent with RAG** (`app/api/ask/route.ts`, `lib/retrieve.ts`): plan (LLM writes 2-3 search queries + decides if general background is needed) → BM25 retrieval over every story and source in the replay + this story's sources + earlier storyline → cited JSON answer with follow-ups. Streams NDJSON steps; the UI shows the steps, clickable [n] citations, a sources list and follow-up chips, and keeps a short conversation.
 - **Trial brief without sign-in** (`/try`, `lib/guest.ts`): onboarding's "show my brief now" stores the profile in a `precis_guest` cookie + localStorage only; briefs are built and cached in memory; "Save with Google / Use email" saves it via `/auth/finish?save=1`.
 - **WhatsApp sending** (`lib/whatsapp-send.ts`, `/api/send-whatsapp`, button on `/me/whatsapp`): WhatsApp Cloud API. Env `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID`, optional `WHATSAPP_TEMPLATE` (+`WHATSAPP_TEMPLATE_LANG`). Profiles have `whatsapp_number` (column added). Needs Meta setup (see §5).
+- **Daily 7:00 IST delivery** (`app/api/cron/daily`, `vercel.json` cron `30 1 * * *`): emails every reader and WhatsApps opted-in readers with a number. Needs Vercel env `CRON_SECRET` and `SUPABASE_SERVICE_ROLE_KEY` (service client in `lib/supabase/admin.ts`, used only by the job). Replays the latest day.
+- Meta: Shree's own Facebook account has a 5-year-old advertising restriction (can't create a business portfolio), so WhatsApp is being set up on a second, unrestricted account.
 - Landing: plain feature names (no S-numbers), nav highlights the section you're in and flashes the one you jump to, back-to-top button; primary button no longer turns white on hover/press in Paper.
 
 ### Google sign-in (29 Nov)
