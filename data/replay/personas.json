@@ -1,0 +1,51 @@
+[
+ {
+  "id": "meera",
+  "name": "Meera Iyer",
+  "role": "COO",
+  "company": "Acme EV Parts",
+  "city": "Bengaluru",
+  "budgetMin": 5,
+  "sectors": [
+   "EV",
+   "Auto parts",
+   "Batteries"
+  ],
+  "watchlist": [
+   "Northstar Auto",
+   "Voltline Motors",
+   "Kavach Batteries"
+  ],
+  "newsTypes": [
+   "Deals",
+   "Policy",
+   "Prices"
+  ],
+  "blockedOutlets": [],
+  "phone": "+91 98xxx xxx12"
+ },
+ {
+  "id": "james",
+  "name": "James Tan",
+  "role": "Portfolio manager",
+  "company": "Asia equities fund",
+  "city": "Singapore",
+  "budgetMin": 5,
+  "sectors": [
+   "Semiconductors",
+   "Banks",
+   "Markets"
+  ],
+  "watchlist": [
+   "Sunda Semiconductor",
+   "Harbour Bank"
+  ],
+  "newsTypes": [
+   "Earnings",
+   "Rates",
+   "Filings"
+  ],
+  "blockedOutlets": [],
+  "phone": "+65 9xxx xx34"
+ }
+]

@@ -1,0 +1,62 @@
+import Link from 'next/link';
+import { Footer, SampleBanner, TopBar } from '@/components/ui';
+import { formatDay, meta } from '@/lib/data';
+
+const rows: [string, 'Real' | 'Mocked' | 'Replay', string][] = [
+  ['News articles', 'Replay', 'Real articles from two past days, pulled once from free developer APIs (NewsAPI.ai, World News API, Guardian) plus regulator and company releases. Production would run nightly on a paid feed.'],
+  ['Summaries, trust labels, “What changed”', 'Real', 'Written by the same agent pipeline the deck describes (Triage → Storyline → Writer → Critic → Editor), run once on the replay days.'],
+  ['Six picks per reader, why-you lines', 'Real', 'Editor agent ranks the day’s stories for Meera and James separately.'],
+  ['Story page, sources, Read original', 'Real', 'Every summary line links to the sources it came from; Read original opens the publisher’s page.'],
+  ['Ask Précis / Catch me up', 'Real', 'Live model call (Gemini free tier, Groq fallback), answering only from the story’s sources.'],
+  ['Onboarding draft', 'Real', 'Live model call drafts sectors, watchlist and news types from company + role.'],
+  ['Forward on WhatsApp', 'Real', 'Opens WhatsApp with the text ready (wa.me link). Shown as a Phase 2 preview, matching the roadmap.'],
+  ['7:00 WhatsApp message', 'Mocked', 'The exact text is built and checked against the 1,024-character template limit; sending through the WhatsApp Cloud API is not wired up.'],
+  ['7:00 email', 'Real', 'The email shown is the real HTML that gets sent.'],
+  ['Useful / Not for me', 'Real', 'Saved (Supabase when configured); in the prototype it does not yet retrain tomorrow’s ranking.'],
+  ['Ads, paid plans, Slack/Teams', 'Mocked', 'Not built; Phase 2 on the roadmap.'],
+];
+
+export default function About() {
+  return (
+    <>
+      <TopBar />
+      <main className="wrap stack" style={{ paddingTop: 24 }}>
+        <SampleBanner />
+        <h1>About this prototype</h1>
+        <p>Précis is a morning brief for executives: ~1,000 articles a day become ~150 checked stories, and each reader gets the six that matter to them. This prototype replays {meta.days.map(formatDay).join(' and ')} so you can see a full morning, including how a story changes from one day to the next.</p>
+
+        <section className="card">
+          <h2 style={{ marginBottom: 8 }}>What’s real and what’s mocked</h2>
+          <table className="table">
+            <thead><tr><th style={{ width: '32%' }}>Part</th><th style={{ width: '12%' }}>Status</th><th>How</th></tr></thead>
+            <tbody>
+              {rows.map(([a, b, c]) => (
+                <tr key={a}><td className="ink">{a}</td><td className={b === 'Mocked' ? 'mock' : 'ok'}>{b}</td><td className="small">{c}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+
+        <section className="card stack">
+          <h2>Why a replay, not a live feed</h2>
+          <p className="small">Free news APIs either delay articles by about 12 hours, return only snippets, or allow a handful of calls a day. That is enough to build two real days, not to run every night. In production, a licensed feed (priced in the deck’s cost model) replaces the free tiers and the same pipeline runs nightly.</p>
+          <p className="small">Full article text is used only while summarising. What’s stored and shown is our own summary plus each source’s headline, snippet and link, so readers go to the publisher for the full piece.</p>
+        </section>
+
+        <section className="card stack">
+          <h2>Edge cases handled</h2>
+          <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>
+            <li>One wire story republished by many outlets counts as one source, so it cannot become “Confirmed” on its own.</li>
+            <li>Stories that move after 7:00 keep their “Developing” label, and the next day’s brief shows what changed.</li>
+            <li>Paywalled sources are tagged “May need subscription” before you click.</li>
+            <li>If the WhatsApp message would go over 1,024 characters, the lowest-ranked story is dropped, never cut mid-line.</li>
+            <li>On a slow day the brief is shorter instead of padded.</li>
+          </ul>
+        </section>
+        {meta.models.length > 0 && <p className="tiny muted">Replay built {new Date(meta.generatedAt).toLocaleDateString('en-IN')} with: {meta.models.join(', ')}. {meta.note}</p>}
+        <p><Link className="btn primary" href="/">Back to the readers</Link></p>
+      </main>
+      <Footer />
+    </>
+  );
+}

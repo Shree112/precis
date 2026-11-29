@@ -1,0 +1,30 @@
+[
+  {
+    "id": "meera",
+    "name": "Meera Iyer",
+    "role": "COO",
+    "company": "an EV parts maker",
+    "city": "Bengaluru",
+    "budgetMin": 5,
+    "sectors": ["EV", "Auto", "Auto parts", "Batteries", "Policy", "Commodities"],
+    "watchlist": ["Tata Motors", "Mahindra", "Maruti Suzuki", "Ola Electric", "Ather Energy", "TVS Motor", "Bajaj Auto", "Sona BLW", "Uno Minda", "Bosch", "Exide", "Amara Raja"],
+    "newsTypes": ["Deals", "Policy", "Prices"],
+    "blockedOutlets": [],
+    "phone": "+91 98xxx xxx12",
+    "about": "COO of a Bengaluru EV parts maker. Customers are Indian carmakers and two-wheeler makers; rivals are other component makers. Cares about orders, EV policy and subsidies, input costs (steel, lithium, copper), supply chain, rates that affect working capital."
+  },
+  {
+    "id": "james",
+    "name": "James Tan",
+    "role": "Portfolio manager",
+    "company": "an Asia equities fund",
+    "city": "Singapore",
+    "budgetMin": 5,
+    "sectors": ["Markets", "Banks", "Semiconductors", "Tech", "Rates", "Macro", "IPO"],
+    "watchlist": ["HDFC Bank", "ICICI Bank", "Reliance", "Infosys", "TCS", "Adani", "TSMC", "DBS", "Samsung", "Alibaba", "Tencent"],
+    "newsTypes": ["Earnings", "Rates", "Filings"],
+    "blockedOutlets": [],
+    "phone": "+65 9xxx xx34",
+    "about": "Runs an Asia equities fund in Singapore with a large India allocation. Cares about anything that moves his holdings before the open: earnings, guidance, regulator actions (RBI, SEBI, MAS), rates, flows, large deals and IPOs."
+  }
+]

@@ -1,0 +1,146 @@
+[
+ {
+  "personaId": "meera",
+  "day": "2026-11-26",
+  "items": [
+   {
+    "storyId": "d1-oem",
+    "why": "Northstar is your top customer; Voltline is a rival.",
+    "tag": "Watchlist"
+   },
+   {
+    "storyId": "d1-subsidy",
+    "why": "Protects EV demand for your 2027 volumes.",
+    "tag": "Your sector"
+   },
+   {
+    "storyId": "d1-lithium",
+    "why": "Could lower your pack costs if approved.",
+    "tag": "Your sector"
+   },
+   {
+    "storyId": "d1-steel",
+    "why": "Raises cost of your motor housings.",
+    "tag": "Your sector"
+   },
+   {
+    "storyId": "d1-rbi",
+    "why": "Affects your working-capital loan rate.",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "d1-ports",
+    "why": "Your imports land at these ports.",
+    "tag": "Outside your bubble"
+   }
+  ]
+ },
+ {
+  "personaId": "meera",
+  "day": "2026-11-27",
+  "items": [
+   {
+    "storyId": "d2-oem",
+    "why": "Top account at risk: Northstar picks your rival.",
+    "tag": "Watchlist"
+   },
+   {
+    "storyId": "d2-lithium",
+    "why": "Cuts your cell costs from 1 Jan.",
+    "tag": "Your sector"
+   },
+   {
+    "storyId": "d2-kavach",
+    "why": "A rival on your watchlist raises money.",
+    "tag": "Watchlist"
+   },
+   {
+    "storyId": "d2-steel",
+    "why": "Second rise; check your supplier contracts.",
+    "tag": "Your sector"
+   },
+   {
+    "storyId": "d2-talent",
+    "why": "Competition for your software hires.",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "d2-markets",
+    "why": "Market mood ahead of your supplier talks.",
+    "tag": "Outside your bubble"
+   }
+  ]
+ },
+ {
+  "personaId": "james",
+  "day": "2026-11-26",
+  "items": [
+   {
+    "storyId": "d1-sunda",
+    "why": "A top holding; guidance up.",
+    "tag": "Watchlist"
+   },
+   {
+    "storyId": "d1-harbour",
+    "why": "On your watchlist; credit risk rising.",
+    "tag": "Watchlist"
+   },
+   {
+    "storyId": "d1-rbi",
+    "why": "Rates outlook for your India banks.",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "d1-subsidy",
+    "why": "EV names in your universe benefit.",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "d1-oem",
+    "why": "Voltline is in your mid-cap screen.",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "d1-steel",
+    "why": "Input-cost pressure for autos.",
+    "tag": "Outside your bubble"
+   }
+  ]
+ },
+ {
+  "personaId": "james",
+  "day": "2026-11-27",
+  "items": [
+   {
+    "storyId": "d2-harbour",
+    "why": "Moves your top holding: shares down ~6%.",
+    "tag": "Watchlist"
+   },
+   {
+    "storyId": "d2-markets",
+    "why": "Sets the tone before your open.",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "d2-sunda",
+    "why": "A top holding adds capacity.",
+    "tag": "Watchlist"
+   },
+   {
+    "storyId": "d2-oem",
+    "why": "Voltline wins a large order.",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "d2-kavach",
+    "why": "New listing in your sector to track.",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "d2-lithium",
+    "why": "Tailwind for battery names.",
+    "tag": "Outside your bubble"
+   }
+  ]
+ }
+]

@@ -1,0 +1,940 @@
+[
+ {
+  "id": "d1-oem",
+  "day": "2026-11-26",
+  "headline": "Voltline in talks for Northstar Auto’s EV motor order",
+  "trust": "Developing",
+  "topics": [
+   "EV",
+   "Auto parts"
+  ],
+  "entities": [
+   "Voltline Motors",
+   "Northstar Auto"
+  ],
+  "summary": [
+   {
+    "text": "Voltline Motors is in talks to supply traction motors for Northstar Auto’s 2027 compact EV.",
+    "factIds": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "text": "Neither company has confirmed a signed deal.",
+    "factIds": [
+     "f1"
+    ]
+   }
+  ],
+  "backstory": "Northstar has bought motors from two suppliers since 2023. A single-supplier deal would be its largest EV parts order so far.",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "Voltline Motors is in talks to supply EV traction motors to Northstar Auto.",
+    "sourceIds": [
+     "a1",
+     "a2"
+    ]
+   },
+   {
+    "id": "f2",
+    "text": "The order would cover Northstar’s 2027 compact EV.",
+    "sourceIds": [
+     "a2"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "a1",
+    "outlet": "Sample Daily",
+    "title": "Voltline in talks with Northstar on EV motors",
+    "url": "https://example.com/a1",
+    "snippet": "Voltline in talks with Northstar on EV motors. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-26T06:10:00+05:30",
+    "via": "sample"
+   },
+   {
+    "id": "a2",
+    "outlet": "Sample Business",
+    "title": "Northstar weighs single motor supplier for 2027 EV",
+    "url": "https://example.com/a2",
+    "snippet": "Northstar weighs single motor supplier for 2027 EV. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-26T05:40:00+05:30",
+    "via": "sample",
+    "paywall": true
+   }
+  ],
+  "thread": "oem"
+ },
+ {
+  "id": "d1-subsidy",
+  "day": "2026-11-26",
+  "headline": "EV purchase subsidy extended by one year",
+  "trust": "Confirmed",
+  "topics": [
+   "EV",
+   "Policy"
+  ],
+  "entities": [
+   "Ministry of Heavy Industries"
+  ],
+  "summary": [
+   {
+    "text": "The government extended the EV purchase subsidy scheme by a year, to March 2028.",
+    "factIds": [
+     "f1"
+    ]
+   },
+   {
+    "text": "The notification is published; the per-vehicle amount is unchanged.",
+    "factIds": [
+     "f1"
+    ]
+   }
+  ],
+  "backstory": "The scheme was due to end in March 2027. Makers had asked for an extension to protect demand for two- and three-wheelers.",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The EV purchase subsidy scheme is extended to March 2028.",
+    "sourceIds": [
+     "b1",
+     "b2",
+     "b3"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "b1",
+    "outlet": "Sample Gazette",
+    "title": "Notification: EV subsidy scheme extended",
+    "url": "https://example.com/b1",
+    "snippet": "Notification: EV subsidy scheme extended. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-26T04:30:00+05:30",
+    "via": "sample",
+    "primary": true
+   },
+   {
+    "id": "b2",
+    "outlet": "Sample Wire",
+    "title": "EV subsidy extended to 2028",
+    "url": "https://example.com/b2",
+    "snippet": "EV subsidy extended to 2028. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-26T05:00:00+05:30",
+    "via": "sample",
+    "wire": "Sample Wire"
+   },
+   {
+    "id": "b3",
+    "outlet": "Sample Daily",
+    "title": "EV subsidy extended to 2028",
+    "url": "https://example.com/b3",
+    "snippet": "EV subsidy extended to 2028. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-26T05:20:00+05:30",
+    "via": "sample",
+    "wire": "Sample Wire"
+   }
+  ]
+ },
+ {
+  "id": "d1-steel",
+  "day": "2026-11-26",
+  "headline": "Hot-rolled steel prices up about 4% in a week",
+  "trust": "Reported",
+  "topics": [
+   "Commodities",
+   "Auto parts"
+  ],
+  "entities": [
+   "Steel"
+  ],
+  "summary": [
+   {
+    "text": "Hot-rolled coil prices rose about 4% this week, according to one trade report.",
+    "factIds": [
+     "f1"
+    ]
+   },
+   {
+    "text": "No second independent source yet.",
+    "factIds": [
+     "f1"
+    ]
+   }
+  ],
+  "backstory": "Steel is the largest raw material for motor housings and chassis parts.",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "Hot-rolled coil prices rose about 4% week on week.",
+    "sourceIds": [
+     "c1"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "c1",
+    "outlet": "Sample Markets",
+    "title": "HRC prices climb 4% on week",
+    "url": "https://example.com/c1",
+    "snippet": "HRC prices climb 4% on week. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-26T06:30:00+05:30",
+    "via": "sample"
+   }
+  ],
+  "thread": "steel"
+ },
+ {
+  "id": "d1-rbi",
+  "day": "2026-11-26",
+  "headline": "RBI holds repo rate and signals room for one more cut",
+  "trust": "Confirmed",
+  "topics": [
+   "Macro",
+   "Rates"
+  ],
+  "entities": [
+   "RBI"
+  ],
+  "summary": [
+   {
+    "text": "The RBI kept the repo rate unchanged.",
+    "factIds": [
+     "f1"
+    ]
+   },
+   {
+    "text": "The governor said there is room for one more cut if inflation stays low.",
+    "factIds": [
+     "f2"
+    ]
+   }
+  ],
+  "backstory": "The RBI has cut rates twice this year.",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The RBI kept the repo rate unchanged.",
+    "sourceIds": [
+     "d1",
+     "d2"
+    ]
+   },
+   {
+    "id": "f2",
+    "text": "The governor said there is room for one more cut if inflation stays low.",
+    "sourceIds": [
+     "d1"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "d1",
+    "outlet": "Sample Central Bank",
+    "title": "Monetary policy statement",
+    "url": "https://example.com/d1",
+    "snippet": "Monetary policy statement. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-26T10:00:00+05:30",
+    "via": "sample",
+    "primary": true
+   },
+   {
+    "id": "d2",
+    "outlet": "Sample Business",
+    "title": "RBI holds, keeps door open to a cut",
+    "url": "https://example.com/d2",
+    "snippet": "RBI holds, keeps door open to a cut. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-26T10:20:00+05:30",
+    "via": "sample"
+   }
+  ]
+ },
+ {
+  "id": "d1-sunda",
+  "day": "2026-11-26",
+  "headline": "Sunda Semiconductor raises full-year guidance on AI demand",
+  "trust": "Confirmed",
+  "topics": [
+   "Semiconductors",
+   "Asia equities"
+  ],
+  "entities": [
+   "Sunda Semiconductor"
+  ],
+  "summary": [
+   {
+    "text": "Sunda Semiconductor raised its full-year revenue guidance.",
+    "factIds": [
+     "f1"
+    ]
+   },
+   {
+    "text": "It cited demand for AI server chips.",
+    "factIds": [
+     "f2"
+    ]
+   }
+  ],
+  "backstory": "Sunda cut guidance in the first quarter, so this reverses that call.",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "Sunda Semiconductor raised full-year revenue guidance.",
+    "sourceIds": [
+     "e1",
+     "e2"
+    ]
+   },
+   {
+    "id": "f2",
+    "text": "The company cited demand for AI server chips.",
+    "sourceIds": [
+     "e1"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "e1",
+    "outlet": "Sunda Semiconductor",
+    "title": "Exchange filing: guidance update",
+    "url": "https://example.com/e1",
+    "snippet": "Exchange filing: guidance update. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-26T05:30:00+05:30",
+    "via": "sample",
+    "primary": true
+   },
+   {
+    "id": "e2",
+    "outlet": "Sample Asia",
+    "title": "Sunda lifts outlook on AI chips",
+    "url": "https://example.com/e2",
+    "snippet": "Sunda lifts outlook on AI chips. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-26T05:50:00+05:30",
+    "via": "sample"
+   }
+  ],
+  "thread": "sunda"
+ },
+ {
+  "id": "d1-harbour",
+  "day": "2026-11-26",
+  "headline": "Harbour Bank flags a rise in small-business bad loans",
+  "trust": "Reported",
+  "topics": [
+   "Banks",
+   "Asia equities"
+  ],
+  "entities": [
+   "Harbour Bank"
+  ],
+  "summary": [
+   {
+    "text": "Harbour Bank said bad loans in its small-business book rose this quarter.",
+    "factIds": [
+     "f1"
+    ]
+   },
+   {
+    "text": "It has not said how much it will set aside.",
+    "factIds": [
+     "f1"
+    ]
+   }
+  ],
+  "backstory": "Small-business lending is Harbour’s fastest-growing book.",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "Harbour Bank said bad loans in small-business lending rose this quarter.",
+    "sourceIds": [
+     "g1"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "g1",
+    "outlet": "Sample Asia",
+    "title": "Harbour Bank warns on SME loans",
+    "url": "https://example.com/g1",
+    "snippet": "Harbour Bank warns on SME loans. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-26T06:00:00+05:30",
+    "via": "sample"
+   }
+  ],
+  "thread": "harbour"
+ },
+ {
+  "id": "d1-lithium",
+  "day": "2026-11-26",
+  "headline": "Cut in lithium cell import duty proposed",
+  "trust": "Developing",
+  "topics": [
+   "EV",
+   "Policy",
+   "Batteries"
+  ],
+  "entities": [
+   "Lithium cells"
+  ],
+  "summary": [
+   {
+    "text": "A cut in import duty on lithium cells has been proposed.",
+    "factIds": [
+     "f1"
+    ]
+   },
+   {
+    "text": "No decision or date yet.",
+    "factIds": [
+     "f1"
+    ]
+   }
+  ],
+  "backstory": "Battery cells are about 40% of an EV pack’s cost (sample figure).",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "A cut in import duty on lithium cells has been proposed.",
+    "sourceIds": [
+     "h1"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "h1",
+    "outlet": "Sample Daily",
+    "title": "Panel suggests cutting lithium cell duty",
+    "url": "https://example.com/h1",
+    "snippet": "Panel suggests cutting lithium cell duty. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-26T07:00:00+05:30",
+    "via": "sample"
+   }
+  ],
+  "thread": "lithium"
+ },
+ {
+  "id": "d1-ports",
+  "day": "2026-11-26",
+  "headline": "Shipping delays at two western ports ease",
+  "trust": "Reported",
+  "topics": [
+   "Logistics"
+  ],
+  "entities": [
+   "Ports"
+  ],
+  "summary": [
+   {
+    "text": "Waiting times at two western ports fell this week.",
+    "factIds": [
+     "f1"
+    ]
+   }
+  ],
+  "backstory": "Delays had built up after a customs software change.",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "Waiting times at two western ports fell this week.",
+    "sourceIds": [
+     "i1"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "i1",
+    "outlet": "Sample Logistics",
+    "title": "Port wait times fall",
+    "url": "https://example.com/i1",
+    "snippet": "Port wait times fall. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-26T06:45:00+05:30",
+    "via": "sample"
+   }
+  ]
+ },
+ {
+  "id": "d2-oem",
+  "day": "2026-11-27",
+  "headline": "Voltline signs Northstar Auto’s EV motor order",
+  "trust": "Confirmed",
+  "topics": [
+   "EV",
+   "Auto parts"
+  ],
+  "entities": [
+   "Voltline Motors",
+   "Northstar Auto"
+  ],
+  "summary": [
+   {
+    "text": "Voltline Motors signed a deal to supply traction motors to Northstar Auto.",
+    "factIds": [
+     "f1"
+    ]
+   },
+   {
+    "text": "Supply starts with Northstar’s 2027 compact EV.",
+    "factIds": [
+     "f2"
+    ]
+   }
+  ],
+  "backstory": "Northstar has bought motors from two suppliers since 2023; this is its largest EV parts order so far.",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "Voltline Motors signed a deal to supply EV traction motors to Northstar Auto.",
+    "sourceIds": [
+     "j1",
+     "j2",
+     "j3"
+    ]
+   },
+   {
+    "id": "f2",
+    "text": "Supply starts with Northstar’s 2027 compact EV.",
+    "sourceIds": [
+     "j1"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "j1",
+    "outlet": "Voltline Motors",
+    "title": "Exchange filing: supply agreement",
+    "url": "https://example.com/j1",
+    "snippet": "Exchange filing: supply agreement. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-27T05:15:00+05:30",
+    "via": "sample",
+    "primary": true
+   },
+   {
+    "id": "j2",
+    "outlet": "Sample Daily",
+    "title": "Voltline bags Northstar EV motor deal",
+    "url": "https://example.com/j2",
+    "snippet": "Voltline bags Northstar EV motor deal. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-27T05:40:00+05:30",
+    "via": "sample"
+   },
+   {
+    "id": "j3",
+    "outlet": "Sample Business",
+    "title": "Northstar picks Voltline for motors",
+    "url": "https://example.com/j3",
+    "snippet": "Northstar picks Voltline for motors. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-27T06:00:00+05:30",
+    "via": "sample",
+    "paywall": true
+   }
+  ],
+  "thread": "oem",
+  "whatChanged": "Deal signed; yesterday it was only “in talks”."
+ },
+ {
+  "id": "d2-kavach",
+  "day": "2026-11-27",
+  "headline": "Kavach Batteries files for an IPO",
+  "trust": "Reported",
+  "topics": [
+   "Batteries",
+   "IPO"
+  ],
+  "entities": [
+   "Kavach Batteries"
+  ],
+  "summary": [
+   {
+    "text": "Kavach Batteries filed draft papers for an IPO.",
+    "factIds": [
+     "f1"
+    ]
+   },
+   {
+    "text": "Size and timing are not public yet.",
+    "factIds": [
+     "f1"
+    ]
+   }
+  ],
+  "backstory": "Kavach supplies battery packs to three two-wheeler makers.",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "Kavach Batteries filed draft papers for an IPO.",
+    "sourceIds": [
+     "k1"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "k1",
+    "outlet": "Sample Markets",
+    "title": "Kavach Batteries files DRHP",
+    "url": "https://example.com/k1",
+    "snippet": "Kavach Batteries files DRHP. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-27T07:10:00+05:30",
+    "via": "sample"
+   }
+  ]
+ },
+ {
+  "id": "d2-lithium",
+  "day": "2026-11-27",
+  "headline": "Lithium cell import duty cut approved",
+  "trust": "Confirmed",
+  "topics": [
+   "EV",
+   "Policy",
+   "Batteries"
+  ],
+  "entities": [
+   "Lithium cells"
+  ],
+  "summary": [
+   {
+    "text": "The cut in lithium cell import duty was approved.",
+    "factIds": [
+     "f1"
+    ]
+   },
+   {
+    "text": "It takes effect on 1 January.",
+    "factIds": [
+     "f2"
+    ]
+   }
+  ],
+  "backstory": "A panel proposed the cut earlier this week.",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The cut in lithium cell import duty was approved.",
+    "sourceIds": [
+     "l1",
+     "l2"
+    ]
+   },
+   {
+    "id": "f2",
+    "text": "It takes effect on 1 January.",
+    "sourceIds": [
+     "l1"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "l1",
+    "outlet": "Sample Gazette",
+    "title": "Customs notification",
+    "url": "https://example.com/l1",
+    "snippet": "Customs notification. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-27T04:00:00+05:30",
+    "via": "sample",
+    "primary": true
+   },
+   {
+    "id": "l2",
+    "outlet": "Sample Daily",
+    "title": "Lithium duty cut cleared",
+    "url": "https://example.com/l2",
+    "snippet": "Lithium duty cut cleared. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-27T05:30:00+05:30",
+    "via": "sample"
+   }
+  ],
+  "thread": "lithium",
+  "whatChanged": "Approved, with a 1 January start; on Thursday it was only a proposal."
+ },
+ {
+  "id": "d2-markets",
+  "day": "2026-11-27",
+  "headline": "Asian markets open higher after US jobs data",
+  "trust": "Confirmed",
+  "topics": [
+   "Markets",
+   "Asia equities"
+  ],
+  "entities": [
+   "Asian markets"
+  ],
+  "summary": [
+   {
+    "text": "Major Asian indices opened higher.",
+    "factIds": [
+     "f1"
+    ]
+   },
+   {
+    "text": "US jobs data came in below forecasts, raising hopes of rate cuts.",
+    "factIds": [
+     "f2"
+    ]
+   }
+  ],
+  "backstory": "Markets have swung on each US data release this month.",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "Major Asian indices opened higher.",
+    "sourceIds": [
+     "m1",
+     "m2"
+    ]
+   },
+   {
+    "id": "f2",
+    "text": "US jobs data came in below forecasts.",
+    "sourceIds": [
+     "m1"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "m1",
+    "outlet": "Sample Asia",
+    "title": "Asia opens up after soft US jobs print",
+    "url": "https://example.com/m1",
+    "snippet": "Asia opens up after soft US jobs print. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-27T06:05:00+05:30",
+    "via": "sample"
+   },
+   {
+    "id": "m2",
+    "outlet": "Sample Wire",
+    "title": "Asian shares rise at open",
+    "url": "https://example.com/m2",
+    "snippet": "Asian shares rise at open. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-27T06:10:00+05:30",
+    "via": "sample",
+    "wire": "Sample Wire"
+   }
+  ]
+ },
+ {
+  "id": "d2-harbour",
+  "day": "2026-11-27",
+  "headline": "Harbour Bank shares fall after it raises provisions",
+  "trust": "Confirmed",
+  "topics": [
+   "Banks",
+   "Asia equities"
+  ],
+  "entities": [
+   "Harbour Bank"
+  ],
+  "summary": [
+   {
+    "text": "Harbour Bank raised provisions for small-business loans.",
+    "factIds": [
+     "f1"
+    ]
+   },
+   {
+    "text": "Its shares fell about 6% at the open.",
+    "factIds": [
+     "f2"
+    ]
+   }
+  ],
+  "backstory": "On Thursday it flagged rising bad loans in this book.",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "Harbour Bank raised provisions for small-business loans.",
+    "sourceIds": [
+     "n1",
+     "n2"
+    ]
+   },
+   {
+    "id": "f2",
+    "text": "Its shares fell about 6% at the open.",
+    "sourceIds": [
+     "n2"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "n1",
+    "outlet": "Harbour Bank",
+    "title": "Exchange filing: provisioning",
+    "url": "https://example.com/n1",
+    "snippet": "Exchange filing: provisioning. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-27T05:00:00+05:30",
+    "via": "sample",
+    "primary": true
+   },
+   {
+    "id": "n2",
+    "outlet": "Sample Asia",
+    "title": "Harbour slides on provisions",
+    "url": "https://example.com/n2",
+    "snippet": "Harbour slides on provisions. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-27T06:20:00+05:30",
+    "via": "sample"
+   }
+  ],
+  "thread": "harbour",
+  "whatChanged": "Now quantified as higher provisions; shares down about 6%."
+ },
+ {
+  "id": "d2-sunda",
+  "day": "2026-11-27",
+  "headline": "Sunda Semiconductor picks Penang for a second plant",
+  "trust": "Reported",
+  "topics": [
+   "Semiconductors",
+   "Asia equities"
+  ],
+  "entities": [
+   "Sunda Semiconductor"
+  ],
+  "summary": [
+   {
+    "text": "Sunda Semiconductor chose Penang for a second plant.",
+    "factIds": [
+     "f1"
+    ]
+   },
+   {
+    "text": "Cost and timing are not public yet.",
+    "factIds": [
+     "f1"
+    ]
+   }
+  ],
+  "backstory": "It raised guidance on Thursday on AI chip demand.",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "Sunda Semiconductor chose Penang for a second plant.",
+    "sourceIds": [
+     "o1"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "o1",
+    "outlet": "Sample Asia",
+    "title": "Sunda to build in Penang",
+    "url": "https://example.com/o1",
+    "snippet": "Sunda to build in Penang. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-27T07:00:00+05:30",
+    "via": "sample"
+   }
+  ],
+  "thread": "sunda"
+ },
+ {
+  "id": "d2-steel",
+  "day": "2026-11-27",
+  "headline": "Steel makers announce a second price rise",
+  "trust": "Confirmed",
+  "topics": [
+   "Commodities",
+   "Auto parts"
+  ],
+  "entities": [
+   "Steel"
+  ],
+  "summary": [
+   {
+    "text": "Two steel makers announced a second price rise this month.",
+    "factIds": [
+     "f1"
+    ]
+   }
+  ],
+  "backstory": "Prices rose about 4% last week.",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "Two steel makers announced a second price rise this month.",
+    "sourceIds": [
+     "p1",
+     "p2"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "p1",
+    "outlet": "Sample Markets",
+    "title": "Steel makers lift prices again",
+    "url": "https://example.com/p1",
+    "snippet": "Steel makers lift prices again. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-27T06:30:00+05:30",
+    "via": "sample"
+   },
+   {
+    "id": "p2",
+    "outlet": "Sample Business",
+    "title": "Second steel hike of the month",
+    "url": "https://example.com/p2",
+    "snippet": "Second steel hike of the month. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-27T06:50:00+05:30",
+    "via": "sample"
+   }
+  ],
+  "thread": "steel",
+  "whatChanged": "Now confirmed by two makers; last week it was one trade report."
+ },
+ {
+  "id": "d2-talent",
+  "day": "2026-11-27",
+  "headline": "Auto firms step up hiring for software roles",
+  "trust": "Reported",
+  "topics": [
+   "Jobs",
+   "Auto"
+  ],
+  "entities": [
+   "Auto sector"
+  ],
+  "summary": [
+   {
+    "text": "Auto companies increased hiring for software roles, according to a staffing firm report.",
+    "factIds": [
+     "f1"
+    ]
+   }
+  ],
+  "backstory": "Software now drives many features in new EVs.",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "Auto companies increased hiring for software roles.",
+    "sourceIds": [
+     "q1"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "q1",
+    "outlet": "Sample Daily",
+    "title": "Auto sector hires more coders",
+    "url": "https://example.com/q1",
+    "snippet": "Auto sector hires more coders. (Sample snippet: replaced by the real headline and snippet after the pull.)",
+    "publishedAt": "2026-11-27T07:20:00+05:30",
+    "via": "sample"
+   }
+  ]
+ }
+]

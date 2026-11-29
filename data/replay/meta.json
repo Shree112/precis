@@ -1,0 +1,30 @@
+{
+ "sample": true,
+ "days": [
+  "2026-11-26",
+  "2026-11-27"
+ ],
+ "generatedAt": "2026-11-29T08:30:00Z",
+ "intake": {
+  "2026-11-26": {
+   "articles": 1184,
+   "outlets": 61,
+   "stories": 152,
+   "byFeed": {
+    "sample": 1184
+   }
+  },
+  "2026-11-27": {
+   "articles": 1097,
+   "outlets": 58,
+   "stories": 147,
+   "byFeed": {
+    "sample": 1097
+   }
+  }
+ },
+ "models": [
+  "sample (hand-written)"
+ ],
+ "note": "Sample data with made-up companies, so the app works before the real pull. Replaced by running the \"Build replay\" GitHub Action."
+}
