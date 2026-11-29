@@ -5,36 +5,36 @@
   "items": [
    {
     "storyId": "1-09",
-    "why": "Boosts cash flow from govt EV incentives",
+    "why": "Direct impact on cash flow from auto PLI payouts.",
     "tag": "Your sector"
    },
    {
-    "storyId": "1-05",
-    "why": "More chargers raise EV demand, part orders",
-    "tag": "Your sector"
-   },
-   {
-    "storyId": "1-02",
-    "why": "Royal Enfield may source large EV component volumes",
-    "tag": "Your market"
-   },
-   {
-    "storyId": "1-41",
-    "why": "VinFast entry could pressure local parts pricing",
+    "storyId": "1-01",
+    "why": "Proposed US tariffs signal macro export/supply disruption.",
     "tag": "Your market"
    },
    {
     "storyId": "1-10",
-    "why": "Auto sales surge, likely lifts parts orders",
+    "why": "Strong auto retail growth signals higher OEM component demand.",
     "tag": "Your market"
    },
    {
-    "storyId": "1-38",
-    "why": "Myanmar mining issues may tighten copper/lithium supply",
+    "storyId": "1-02",
+    "why": "New 2W EV competitor investment in local supply chain.",
+    "tag": "Your sector"
+   },
+   {
+    "storyId": "1-41",
+    "why": "New entrant in Indian 2W EV space increases target OEM base.",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "1-04",
+    "why": "New Big Tech duty of care law passed in Australia.",
     "tag": "Outside your bubble"
    }
   ],
-  "editorModel": "openai/gpt-oss-120b"
+  "editorModel": "gemini-3.6-flash"
  },
  {
   "personaId": "james",
@@ -42,36 +42,31 @@
   "items": [
    {
     "storyId": "1-01",
-    "why": "Direct threat to India holdings and regional trade flows.",
+    "why": "Proposed US tariffs on China and India impact key fund markets.",
     "tag": "Your market"
-   },
-   {
-    "storyId": "1-31",
-    "why": "Impacts TSMC, Samsung, and tech-heavy India portfolios.",
-    "tag": "Watchlist"
    },
    {
     "storyId": "1-30",
-    "why": "Major India fintech IPO impacts sector valuations.",
-    "tag": "Your market"
+    "why": "AI stock plunge directly affects TSMC and Samsung holdings.",
+    "tag": "Watchlist"
    },
    {
-    "storyId": "1-16",
-    "why": "Rising compliance costs for Indian export-heavy holdings.",
+    "storyId": "1-29",
+    "why": "Major Indian fintech IPO renewal signals sentiment for India tech.",
     "tag": "Your market"
    },
    {
     "storyId": "1-18",
-    "why": "Higher US inflation pressures RBI and FII flows to India.",
+    "why": "Rising compliance costs and tariffs threaten $72B Indian exports.",
     "tag": "Your market"
    },
    {
-    "storyId": "1-03",
-    "why": "Massive US merger could shift global tech capital flows.",
+    "storyId": "1-17",
+    "why": "US inflation jump could delay Fed cuts, impacting Asia capital flows.",
     "tag": "Outside your bubble"
    }
   ],
-  "editorModel": "gemini-3-flash-preview"
+  "editorModel": "gemini-3.6-flash"
  },
  {
   "personaId": "meera",
@@ -79,72 +74,57 @@
   "items": [
    {
     "storyId": "2-81",
-    "why": "Rival Uno Minda's new e-axle plant impacts your margins.",
+    "why": "Competitor Uno Minda expands e-axle capacity this fiscal.",
     "tag": "Watchlist"
    },
    {
-    "storyId": "2-61",
-    "why": "Supply chain shifts may cut customer margins by 150 bps.",
-    "tag": "Your market"
-   },
-   {
-    "storyId": "2-46",
-    "why": "Retaliatory tariffs could hike costs for US-sourced parts.",
+    "storyId": "2-63",
+    "why": "Supply chain shifts expected to squeeze customer margins.",
     "tag": "Your sector"
    },
    {
-    "storyId": "2-49",
-    "why": "New home charging rules could boost 2W/4W EV adoption.",
-    "tag": "Your market"
-   },
-   {
-    "storyId": "2-55",
-    "why": "Rising oil prices may accelerate the shift to EVs.",
-    "tag": "Your market"
-   },
-   {
-    "storyId": "2-64",
-    "why": "Strict new labeling rules for consumer goods in India.",
+    "storyId": "2-58",
+    "why": "Strait of Hormuz mines and refinery strike push oil higher.",
     "tag": "Outside your bubble"
    }
   ],
-  "editorModel": "gemini-3-flash-preview"
+  "editorModel": "gemini-3.5-flash"
  },
  {
   "personaId": "james",
   "day": "2026-11-27",
   "items": [
    {
-    "storyId": "2-56",
-    "why": "Specific 25% tariff threat impacts India fund allocation.",
+    "storyId": "2-59",
+    "why": "US tariffs raise risk for Indian exporters, hit Reliance",
     "tag": "Your market"
-   },
-   {
-    "storyId": "2-58",
-    "why": "Nvidia server halt impacts TSMC and regional tech flows.",
-    "tag": "Watchlist"
    },
    {
     "storyId": "2-46",
-    "why": "Retaliatory tariff calls signal rising India-US trade risk.",
+    "why": "Retaliatory tariffs may pressure Indian import‑heavy firms",
     "tag": "Your market"
    },
    {
-    "storyId": "2-61",
-    "why": "Supply chain shifts to hit Indian automaker margins.",
-    "tag": "Your market"
+    "storyId": "2-57",
+    "why": "Higher rates increase financing costs for Samsung",
+    "tag": "Watchlist"
    },
    {
-    "storyId": "2-66",
-    "why": "Hawkish BOJ signal may tighten regional liquidity/carry.",
+    "storyId": "2-86",
+    "why": "Tech rally may lift TSMC, Alibaba, Tencent",
+    "tag": "Watchlist"
+   },
+   {
+    "storyId": "2-55",
+    "why": "Supply cut could tighten TSMC's component flow",
     "tag": "Your sector"
    },
    {
-    "storyId": "2-50",
-    "why": "New ECB leadership impacts global rate environment.",
-    "tag": "Outside your bubble"
+    "storyId": "2-87",
+    "why": "AI‑driven demand may boost regional semiconductor orders",
+    "tag": "Your sector"
    }
   ],
-  "editorModel": "gemini-3-flash-preview"
+  "editorModel": "openai/gpt-oss-120b"
  }
 ]

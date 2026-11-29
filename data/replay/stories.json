@@ -1427,64 +1427,6 @@
  {
   "id": "1-16",
   "day": "2026-11-26",
-  "thread": "c550",
-  "headline": "Indian exporters prepare for US tariff uncertainty and new EU regulations",
-  "trust": "Developing",
-  "topics": [
-   "Policy",
-   "Macro",
-   "Markets"
-  ],
-  "entities": [
-   "EU",
-   "Trump"
-  ],
-  "summary": [
-   {
-    "text": "Simultaneously, firms face rising compliance costs from new EU sustainability and deforestation rules affecting $72 billion in annual exports. f2, f3",
-    "factIds": [
-     "f2",
-     "f3"
-    ]
-   }
-  ],
-  "backstory": "The US previously designated April 2, 2025, as 'Liberation Day,' initiating a series of sweeping tariff increases on various trading partners including India.",
-  "facts": [
-   {
-    "id": "f2",
-    "text": "India exported $72 billion worth of goods to the European Union in the 2025-26 financial year.",
-    "sourceIds": [
-     "1-16-s1"
-    ]
-   },
-   {
-    "id": "f3",
-    "text": "The EU Deforestation Regulation will apply to large firms starting December 30, 2026.",
-    "sourceIds": [
-     "1-16-s1"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "id": "1-16-s1",
-    "outlet": "Business Standard",
-    "title": "EU rules may offset tariff gains for Indian exporters under new trade deal",
-    "url": "https://www.business-standard.com/opinion/columns/eu-rules-may-offset-tariff-gains-for-indian-exporters-under-new-trade-deal-126112501264_1.html",
-    "snippet": "India exported $72 billion worth of goods to the European Union (EU) in the last financial year (2025-26). The India-EU trade deal could push that figure higher by cutting tariffs. Yet even as duties fall at the border,…",
-    "publishedAt": "2026-11-25T17:05:07Z",
-    "via": "NewsAPI.ai",
-    "paywall": true
-   }
-  ],
-  "models": {
-   "writer": "gemini-3-flash-preview",
-   "critic": "openai/gpt-oss-20b"
-  }
- },
- {
-  "id": "1-17",
-  "day": "2026-11-26",
   "thread": "c113",
   "headline": "Shein settles FTC claims for $100M as European sales drop",
   "trust": "Confirmed",
@@ -1523,34 +1465,34 @@
     "id": "f1",
     "text": "Shein agreed to pay US$100 million to settle FTC claims regarding shipping times, reviews, and supply chain claims on Nov 24.",
     "sourceIds": [
-     "1-17-s1"
+     "1-16-s1"
     ]
    },
    {
     "id": "f2",
     "text": "Shein's third-quarter revenue in Europe fell 27.6 per cent to $2.98 billion.",
     "sourceIds": [
-     "1-17-s2"
+     "1-16-s2"
     ]
    },
    {
     "id": "f3",
     "text": "Shein's group revenue fell 6 per cent to $10.27 billion in the third quarter.",
     "sourceIds": [
-     "1-17-s2"
+     "1-16-s2"
     ]
    },
    {
     "id": "f4",
     "text": "Shein's third-quarter operating income rose 17 per cent to $743 million.",
     "sourceIds": [
-     "1-17-s2"
+     "1-16-s2"
     ]
    }
   ],
   "sources": [
    {
-    "id": "1-17-s1",
+    "id": "1-16-s1",
     "outlet": "CNA",
     "title": "Shein to pay US$100 million to settle US shipping, customer service claims",
     "url": "https://www.channelnewsasia.com/world/shein-100-million-settle-us-shipping-customer-service-claims-6579131",
@@ -1559,7 +1501,7 @@
     "via": "NewsAPI.ai"
    },
    {
-    "id": "1-17-s2",
+    "id": "1-16-s2",
     "outlet": "CNA",
     "title": "Shein's sales slide as Europe e-commerce fees bite",
     "url": "https://www.channelnewsasia.com/business/sheins-sales-slide-europe-e-commerce-fees-bite-6581411",
@@ -1575,7 +1517,7 @@
   }
  },
  {
-  "id": "1-18",
+  "id": "1-17",
   "day": "2026-11-26",
   "thread": "c125",
   "headline": "US inflation reaches 3.8% in October ahead of Federal Reserve meeting",
@@ -1607,34 +1549,34 @@
     "id": "f1",
     "text": "US consumer prices rose at an annualized rate of 3.8% in October, the highest level since May.",
     "sourceIds": [
-     "1-18-s2"
+     "1-17-s2"
     ]
    },
    {
     "id": "f2",
     "text": "The personal consumption expenditure index, the Fed's preferred measure, rose 0.3% from September to October.",
     "sourceIds": [
-     "1-18-s2"
+     "1-17-s2"
     ]
    },
    {
     "id": "f3",
     "text": "Traders are pricing in a 96% probability of a Federal Reserve interest rate hike in December.",
     "sourceIds": [
-     "1-18-s1"
+     "1-17-s1"
     ]
    },
    {
     "id": "f4",
     "text": "The US dollar index rose 0.2% to 104.06 on Wednesday and is poised for a nearly 2% gain for the month.",
     "sourceIds": [
-     "1-18-s1"
+     "1-17-s1"
     ]
    }
   ],
   "sources": [
    {
-    "id": "1-18-s1",
+    "id": "1-17-s1",
     "outlet": "CNA",
     "title": "Dollar rallies before key inflation reading; Aussie and sterling slump",
     "url": "https://www.channelnewsasia.com/business/dollar-rallies-key-inflation-reading-aussie-and-sterling-slump-6580096",
@@ -1643,7 +1585,7 @@
     "via": "NewsAPI.ai"
    },
    {
-    "id": "1-18-s2",
+    "id": "1-17-s2",
     "outlet": "The Guardian",
     "title": "US inflation hits highest since May after prices climb 3.8% over the last year",
     "url": "https://www.theguardian.com/business/2026/nov/25/consumer-prices-september-october-energy-inflation",
@@ -1658,7 +1600,215 @@
   }
  },
  {
+  "id": "1-18",
+  "day": "2026-11-26",
+  "thread": "c550",
+  "headline": "Indian exporters prepare for US tariff uncertainty and new EU regulations",
+  "trust": "Developing",
+  "topics": [
+   "Policy",
+   "Macro",
+   "Markets"
+  ],
+  "entities": [
+   "EU",
+   "Trump"
+  ],
+  "summary": [
+   {
+    "text": "Simultaneously, firms face rising compliance costs from new EU sustainability and deforestation rules affecting $72 billion in annual exports. f2, f3",
+    "factIds": [
+     "f2",
+     "f3"
+    ]
+   }
+  ],
+  "backstory": "The US previously designated April 2, 2025, as 'Liberation Day,' initiating a series of sweeping tariff increases on various trading partners including India.",
+  "facts": [
+   {
+    "id": "f2",
+    "text": "India exported $72 billion worth of goods to the European Union in the 2025-26 financial year.",
+    "sourceIds": [
+     "1-18-s1"
+    ]
+   },
+   {
+    "id": "f3",
+    "text": "The EU Deforestation Regulation will apply to large firms starting December 30, 2026.",
+    "sourceIds": [
+     "1-18-s1"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "1-18-s1",
+    "outlet": "Business Standard",
+    "title": "EU rules may offset tariff gains for Indian exporters under new trade deal",
+    "url": "https://www.business-standard.com/opinion/columns/eu-rules-may-offset-tariff-gains-for-indian-exporters-under-new-trade-deal-126112501264_1.html",
+    "snippet": "India exported $72 billion worth of goods to the European Union (EU) in the last financial year (2025-26). The India-EU trade deal could push that figure higher by cutting tariffs. Yet even as duties fall at the border,…",
+    "publishedAt": "2026-11-25T17:05:07Z",
+    "via": "NewsAPI.ai",
+    "paywall": true
+   }
+  ],
+  "models": {
+   "writer": "gemini-3-flash-preview",
+   "critic": "openai/gpt-oss-20b"
+  }
+ },
+ {
   "id": "1-19",
+  "day": "2026-11-26",
+  "thread": "c214",
+  "headline": "FCC authorizes SpaceX to deploy 1 million satellites for space data centers",
+  "trust": "Developing",
+  "topics": [
+   "Tech",
+   "Deals"
+  ],
+  "entities": [
+   "SpaceX",
+   "FCC"
+  ],
+  "summary": [
+   {
+    "text": "The FCC has approved SpaceX's plan to build a massive constellation of space-based data centers known as Starmind. f1, f2",
+    "factIds": [
+     "f1",
+     "f2"
+    ]
+   }
+  ],
+  "backstory": "SpaceX is competing with projects from Google (Suncatcher) and Blue Origin (Project Sunrise) to establish low Earth orbit data processing capabilities.",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The FCC granted SpaceX authorization to launch up to 1 million 'orbital compute modules' for its Starmind constellation.",
+    "sourceIds": [
+     "1-19-s1",
+     "1-19-s2"
+    ]
+   },
+   {
+    "id": "f2",
+    "text": "SpaceX must deploy at least one authorized space station by 2033, with the full authorization running until 2040.",
+    "sourceIds": [
+     "1-19-s1",
+     "1-19-s2"
+    ]
+   },
+   {
+    "id": "f3",
+    "text": "Nvidia will supply Vera Rubin processors specifically designed for operation in space for the project.",
+    "sourceIds": [
+     "1-19-s2"
+    ]
+   },
+   {
+    "id": "f4",
+    "text": "Elon Musk has projected a first launch for the constellation in the fourth quarter of 2027.",
+    "sourceIds": [
+     "1-19-s2"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "1-19-s1",
+    "outlet": "Mint",
+    "title": "FCC says SpaceX can deploy 1 million satellites for data centers in space. Scientists are skeptical",
+    "url": "https://www.livemint.com/technology/fcc-says-spacex-can-deploy-1-million-satellites-for-data-centers-in-space-scientists-are-skeptical-11795650335512.html",
+    "snippet": "The Trump administration on Wednesday gave SpaceX the green light to deploy 1 million satellites that it said would create data centers in space, a long-lofty goal of Elon Musk’s rocket company, in a move that has…",
+    "publishedAt": "2026-11-25T23:45:34Z",
+    "via": "World News API",
+    "paywall": true
+   },
+   {
+    "id": "1-19-s2",
+    "outlet": "ndtv.com",
+    "title": "US Clears SpaceX To Launch 1 Million Satellites For Data Centers In Space",
+    "url": "https://www.ndtv.com/world-news/us-clears-spacex-to-launch-1-million-satellites-for-data-centers-in-space-12377997",
+    "snippet": "Several startups are also in the race, including Starcloud, which successfully operated an advanced processor known as a GPU aboard a satellite in late 2025.",
+    "publishedAt": "2026-11-25T23:45:59Z",
+    "via": "World News API"
+   }
+  ],
+  "models": {
+   "writer": "gemini-3-flash-preview",
+   "critic": "gemini-3.5-flash-lite"
+  }
+ },
+ {
+  "id": "1-20",
+  "day": "2026-11-26",
+  "thread": "c58",
+  "headline": "UK energy price cap to rise 26% in January",
+  "trust": "Reported",
+  "topics": [
+   "Energy",
+   "Macro"
+  ],
+  "entities": [],
+  "summary": [
+   {
+    "text": "Millions of British households face a significant increase in energy costs as the regulator raises the price cap to its highest level in nearly four years. f1, f2",
+    "factIds": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "text": "The 26% hike is expected to drive further inflation following recent increases in fuel costs. f1, f3",
+    "factIds": [
+     "f1",
+     "f3"
+    ]
+   }
+  ],
+  "backstory": "",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "Ofgem increased the domestic energy price cap by 26% to £2,166 per year for average use.",
+    "sourceIds": [
+     "1-20-s1"
+    ]
+   },
+   {
+    "id": "f2",
+    "text": "The new cap will affect approximately 20 million British households on variable tariffs starting in January.",
+    "sourceIds": [
+     "1-20-s1"
+    ]
+   },
+   {
+    "id": "f3",
+    "text": "The price increase is attributed to soaring wholesale gas prices caused by conflict in the Middle East.",
+    "sourceIds": [
+     "1-20-s1"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "1-20-s1",
+    "outlet": "Yahoo News",
+    "title": "Millions set for soaring energy bills in Britain after 26% price cap hike",
+    "url": "https://sg.news.yahoo.com/millions-set-soaring-energy-bills-071951546.html",
+    "snippet": "Nov 25 (Reuters) - British energy bills will soar for millions of households from January after regulator Ofgem increased its domestic price cap by 26% to its highest level in almost four years due to soaring wholesale…",
+    "publishedAt": "2026-11-25T07:24:26Z",
+    "via": "NewsAPI.ai",
+    "wire": "Reuters"
+   }
+  ],
+  "models": {
+   "writer": "gemini-3-flash-preview",
+   "critic": "allam-2-7b"
+  }
+ },
+ {
+  "id": "1-21",
   "day": "2026-11-26",
   "thread": "c76",
   "headline": "Indonesia central bank proposes 6% benchmark rate for 2027",
@@ -1682,34 +1832,34 @@
     "id": "f1",
     "text": "Bank Indonesia's 2027 budget proposal assumes a benchmark interest rate of 6%, unchanged from current levels.",
     "sourceIds": [
-     "1-19-s1"
+     "1-21-s1"
     ]
    },
    {
     "id": "f2",
     "text": "The central bank expects the rupiah to average between 17,800 and 18,200 per US dollar in 2027.",
     "sourceIds": [
-     "1-19-s1"
+     "1-21-s1"
     ]
    },
    {
     "id": "f3",
     "text": "The rupiah reached a record low of 18,290 per US dollar on November 25.",
     "sourceIds": [
-     "1-19-s1"
+     "1-21-s1"
     ]
    },
    {
     "id": "f4",
     "text": "Bank Indonesia has raised interest rates by 125 basis points since May to support the currency.",
     "sourceIds": [
-     "1-19-s1"
+     "1-21-s1"
     ]
    }
   ],
   "sources": [
    {
-    "id": "1-19-s1",
+    "id": "1-21-s1",
     "outlet": "The Straits Times",
     "title": "Indonesia central bank keeps benchmark rate at 6% in 2027",
     "url": "https://www.straitstimes.com/business/indonesia-central-bank-expects-to-keep-benchmark-rate-at-6-in-2027-governor-says",
@@ -1725,7 +1875,7 @@
   }
  },
  {
-  "id": "1-20",
+  "id": "1-22",
   "day": "2026-11-26",
   "thread": "c82",
   "headline": "Malaysia Airlines parent orders 10 Boeing 787s to replace Airbus jets",
@@ -1761,34 +1911,34 @@
     "id": "f1",
     "text": "Malaysia Aviation Group (MAG) will purchase 10 Boeing 787-10 Dreamliners with an option for six more.",
     "sourceIds": [
-     "1-20-s1"
+     "1-22-s1"
     ]
    },
    {
     "id": "f2",
     "text": "The new aircraft are scheduled for delivery between 2032 and 2035.",
     "sourceIds": [
-     "1-20-s1"
+     "1-22-s1"
     ]
    },
    {
     "id": "f3",
     "text": "The Boeing jets will replace seven Airbus A350-900s that will be 13 to 15 years old by 2032.",
     "sourceIds": [
-     "1-20-s1"
+     "1-22-s1"
     ]
    },
    {
     "id": "f4",
     "text": "MAG expects its total fleet to grow to 129 aircraft by 2035, up from 101 currently.",
     "sourceIds": [
-     "1-20-s1"
+     "1-22-s1"
     ]
    }
   ],
   "sources": [
    {
-    "id": "1-20-s1",
+    "id": "1-22-s1",
     "outlet": "The Straits Times",
     "title": "Malaysia Airlines parent orders 10 Boeing 787s to replace older Airbus jets",
     "url": "https://www.straitstimes.com/asia/se-asia/malaysia-airlines-parent-orders-10-boeing-787s-to-replace-older-airbus-jets",
@@ -1804,7 +1954,77 @@
   }
  },
  {
-  "id": "1-21",
+  "id": "1-23",
+  "day": "2026-11-26",
+  "thread": "c86",
+  "headline": "Starbucks explores multi-billion dollar sale of Japan business",
+  "trust": "Developing",
+  "topics": [
+   "Deals",
+   "Consumer"
+  ],
+  "entities": [
+   "Starbucks"
+  ],
+  "summary": [
+   {
+    "text": "While a formal process may start in 2026, the company noted that deliberations are ongoing and may not result in a transaction. f3",
+    "factIds": [
+     "f3"
+    ]
+   }
+  ],
+  "backstory": "Starbucks has operated in Japan for over 30 years; Bloomberg News first reported the company was considering options for the unit in June.",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "Starbucks is working with Citigroup and Morgan Stanley to explore a potential sale of its Japanese operations.",
+    "sourceIds": [
+     "1-23-s1"
+    ]
+   },
+   {
+    "id": "f2",
+    "text": "The company has approximately 2,000 coffeehouses in Japan.",
+    "sourceIds": [
+     "1-23-s1"
+    ]
+   },
+   {
+    "id": "f3",
+    "text": "A formal sale process for the business could begin as early as 2026.",
+    "sourceIds": [
+     "1-23-s1"
+    ]
+   },
+   {
+    "id": "f4",
+    "text": "Japan, Canada, and the UK accounted for 72% of Starbucks' net revenues outside the US and China in fiscal 2026.",
+    "sourceIds": [
+     "1-23-s1"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "1-23-s1",
+    "outlet": "The Straits Times",
+    "title": "Starbucks to explore Japan business sale",
+    "url": "https://www.straitstimes.com/business/starbucks-to-engage-banks-for-sale-of-japan-business",
+    "snippet": "TOKYO - Starbucks has tapped advisers to prepare for a potential sale of its Japan business for several billion dollars, according to people familiar with the matter. The US coffee chain is working with banks including…",
+    "publishedAt": "2026-11-25T04:32:53Z",
+    "via": "NewsAPI.ai",
+    "wire": "Syndicated copy",
+    "paywall": true
+   }
+  ],
+  "models": {
+   "writer": "gemini-3-flash-preview",
+   "critic": "openai/gpt-oss-120b"
+  }
+ },
+ {
+  "id": "1-24",
   "day": "2026-11-26",
   "thread": "c91",
   "headline": "Australian inflation rises to 4.9% in October",
@@ -1836,34 +2056,34 @@
     "id": "f1",
     "text": "Australia's monthly consumer price index rose 4.9% annually in October, exceeding the central bank's 2% to 3% target.",
     "sourceIds": [
-     "1-21-s1"
+     "1-24-s1"
     ]
    },
    {
     "id": "f2",
     "text": "Core inflation, measured by the trimmed mean, accelerated to an annual pace of 3.8%.",
     "sourceIds": [
-     "1-21-s1"
+     "1-24-s1"
     ]
    },
    {
     "id": "f3",
     "text": "Fuel costs increased 6.3% in October due to higher global oil prices.",
     "sourceIds": [
-     "1-21-s1"
+     "1-24-s1"
     ]
    },
    {
     "id": "f4",
     "text": "Markets now see a 75% chance of a June interest rate cut, down from being fully priced in previously.",
     "sourceIds": [
-     "1-21-s1"
+     "1-24-s1"
     ]
    }
   ],
   "sources": [
    {
-    "id": "1-21-s1",
+    "id": "1-24-s1",
     "outlet": "The Straits Times",
     "title": "Australian inflation heats up, core hits two-year high",
     "url": "https://www.straitstimes.com/business/australian-inflation-heats-up-in-october-core-hits-two-year-high",
@@ -1876,226 +2096,6 @@
   "models": {
    "writer": "gemini-3-flash-preview",
    "critic": "allam-2-7b"
-  }
- },
- {
-  "id": "1-22",
-  "day": "2026-11-26",
-  "thread": "c214",
-  "headline": "FCC authorizes SpaceX to deploy 1 million satellites for space data centers",
-  "trust": "Developing",
-  "topics": [
-   "Tech",
-   "Deals"
-  ],
-  "entities": [
-   "SpaceX",
-   "FCC"
-  ],
-  "summary": [
-   {
-    "text": "The FCC has approved SpaceX's plan to build a massive constellation of space-based data centers known as Starmind. f1, f2",
-    "factIds": [
-     "f1",
-     "f2"
-    ]
-   }
-  ],
-  "backstory": "SpaceX is competing with projects from Google (Suncatcher) and Blue Origin (Project Sunrise) to establish low Earth orbit data processing capabilities.",
-  "facts": [
-   {
-    "id": "f1",
-    "text": "The FCC granted SpaceX authorization to launch up to 1 million 'orbital compute modules' for its Starmind constellation.",
-    "sourceIds": [
-     "1-22-s1",
-     "1-22-s2"
-    ]
-   },
-   {
-    "id": "f2",
-    "text": "SpaceX must deploy at least one authorized space station by 2033, with the full authorization running until 2040.",
-    "sourceIds": [
-     "1-22-s1",
-     "1-22-s2"
-    ]
-   },
-   {
-    "id": "f3",
-    "text": "Nvidia will supply Vera Rubin processors specifically designed for operation in space for the project.",
-    "sourceIds": [
-     "1-22-s2"
-    ]
-   },
-   {
-    "id": "f4",
-    "text": "Elon Musk has projected a first launch for the constellation in the fourth quarter of 2027.",
-    "sourceIds": [
-     "1-22-s2"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "id": "1-22-s1",
-    "outlet": "Mint",
-    "title": "FCC says SpaceX can deploy 1 million satellites for data centers in space. Scientists are skeptical",
-    "url": "https://www.livemint.com/technology/fcc-says-spacex-can-deploy-1-million-satellites-for-data-centers-in-space-scientists-are-skeptical-11795650335512.html",
-    "snippet": "The Trump administration on Wednesday gave SpaceX the green light to deploy 1 million satellites that it said would create data centers in space, a long-lofty goal of Elon Musk’s rocket company, in a move that has…",
-    "publishedAt": "2026-11-25T23:45:34Z",
-    "via": "World News API",
-    "paywall": true
-   },
-   {
-    "id": "1-22-s2",
-    "outlet": "ndtv.com",
-    "title": "US Clears SpaceX To Launch 1 Million Satellites For Data Centers In Space",
-    "url": "https://www.ndtv.com/world-news/us-clears-spacex-to-launch-1-million-satellites-for-data-centers-in-space-12377997",
-    "snippet": "Several startups are also in the race, including Starcloud, which successfully operated an advanced processor known as a GPU aboard a satellite in late 2025.",
-    "publishedAt": "2026-11-25T23:45:59Z",
-    "via": "World News API"
-   }
-  ],
-  "models": {
-   "writer": "gemini-3-flash-preview",
-   "critic": "gemini-3.5-flash-lite"
-  }
- },
- {
-  "id": "1-23",
-  "day": "2026-11-26",
-  "thread": "c58",
-  "headline": "UK energy price cap to rise 26% in January",
-  "trust": "Reported",
-  "topics": [
-   "Energy",
-   "Macro"
-  ],
-  "entities": [],
-  "summary": [
-   {
-    "text": "Millions of British households face a significant increase in energy costs as the regulator raises the price cap to its highest level in nearly four years. f1, f2",
-    "factIds": [
-     "f1",
-     "f2"
-    ]
-   },
-   {
-    "text": "The 26% hike is expected to drive further inflation following recent increases in fuel costs. f1, f3",
-    "factIds": [
-     "f1",
-     "f3"
-    ]
-   }
-  ],
-  "backstory": "",
-  "facts": [
-   {
-    "id": "f1",
-    "text": "Ofgem increased the domestic energy price cap by 26% to £2,166 per year for average use.",
-    "sourceIds": [
-     "1-23-s1"
-    ]
-   },
-   {
-    "id": "f2",
-    "text": "The new cap will affect approximately 20 million British households on variable tariffs starting in January.",
-    "sourceIds": [
-     "1-23-s1"
-    ]
-   },
-   {
-    "id": "f3",
-    "text": "The price increase is attributed to soaring wholesale gas prices caused by conflict in the Middle East.",
-    "sourceIds": [
-     "1-23-s1"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "id": "1-23-s1",
-    "outlet": "Yahoo News",
-    "title": "Millions set for soaring energy bills in Britain after 26% price cap hike",
-    "url": "https://sg.news.yahoo.com/millions-set-soaring-energy-bills-071951546.html",
-    "snippet": "Nov 25 (Reuters) - British energy bills will soar for millions of households from January after regulator Ofgem increased its domestic price cap by 26% to its highest level in almost four years due to soaring wholesale…",
-    "publishedAt": "2026-11-25T07:24:26Z",
-    "via": "NewsAPI.ai",
-    "wire": "Reuters"
-   }
-  ],
-  "models": {
-   "writer": "gemini-3-flash-preview",
-   "critic": "allam-2-7b"
-  }
- },
- {
-  "id": "1-24",
-  "day": "2026-11-26",
-  "thread": "c86",
-  "headline": "Starbucks explores multi-billion dollar sale of Japan business",
-  "trust": "Developing",
-  "topics": [
-   "Deals",
-   "Consumer"
-  ],
-  "entities": [
-   "Starbucks"
-  ],
-  "summary": [
-   {
-    "text": "While a formal process may start in 2026, the company noted that deliberations are ongoing and may not result in a transaction. f3",
-    "factIds": [
-     "f3"
-    ]
-   }
-  ],
-  "backstory": "Starbucks has operated in Japan for over 30 years; Bloomberg News first reported the company was considering options for the unit in June.",
-  "facts": [
-   {
-    "id": "f1",
-    "text": "Starbucks is working with Citigroup and Morgan Stanley to explore a potential sale of its Japanese operations.",
-    "sourceIds": [
-     "1-24-s1"
-    ]
-   },
-   {
-    "id": "f2",
-    "text": "The company has approximately 2,000 coffeehouses in Japan.",
-    "sourceIds": [
-     "1-24-s1"
-    ]
-   },
-   {
-    "id": "f3",
-    "text": "A formal sale process for the business could begin as early as 2026.",
-    "sourceIds": [
-     "1-24-s1"
-    ]
-   },
-   {
-    "id": "f4",
-    "text": "Japan, Canada, and the UK accounted for 72% of Starbucks' net revenues outside the US and China in fiscal 2026.",
-    "sourceIds": [
-     "1-24-s1"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "id": "1-24-s1",
-    "outlet": "The Straits Times",
-    "title": "Starbucks to explore Japan business sale",
-    "url": "https://www.straitstimes.com/business/starbucks-to-engage-banks-for-sale-of-japan-business",
-    "snippet": "TOKYO - Starbucks has tapped advisers to prepare for a potential sale of its Japan business for several billion dollars, according to people familiar with the matter. The US coffee chain is working with banks including…",
-    "publishedAt": "2026-11-25T04:32:53Z",
-    "via": "NewsAPI.ai",
-    "wire": "Syndicated copy",
-    "paywall": true
-   }
-  ],
-  "models": {
-   "writer": "gemini-3-flash-preview",
-   "critic": "openai/gpt-oss-120b"
   }
  },
  {
@@ -2328,77 +2328,6 @@
  {
   "id": "1-28",
   "day": "2026-11-26",
-  "thread": "c168",
-  "headline": "BYD in exclusive talks to buy Ineos' French plant",
-  "trust": "Developing",
-  "topics": [
-   "EV",
-   "Deals",
-   "Auto"
-  ],
-  "entities": [
-   "BYD",
-   "Ineos Automotive"
-  ],
-  "summary": [
-   {
-    "text": "BYD is in exclusive talks to buy Ineos' Hambach plant, marking the first Chinese purchase of a European car factory (f1,f2).",
-    "factIds": [
-     "f1",
-     "f2"
-    ]
-   }
-  ],
-  "backstory": "The EU is preparing rules that require a minimum local content share for electric‑vehicle subsidies, prompting Chinese makers to secure on‑shore capacity.",
-  "facts": [
-   {
-    "id": "f1",
-    "text": "BYD entered exclusive talks to acquire Ineos Automotive's Hambach manufacturing plant in France",
-    "sourceIds": [
-     "1-28-s1"
-    ]
-   },
-   {
-    "id": "f2",
-    "text": "The deal would be the first planned purchase of a European car plant by a Chinese automaker",
-    "sourceIds": [
-     "1-28-s1"
-    ]
-   },
-   {
-    "id": "f3",
-    "text": "BYD is seeking European sites ahead of EU local‑content rules for EV subsidies",
-    "sourceIds": [
-     "1-28-s1"
-    ]
-   },
-   {
-    "id": "f4",
-    "text": "BYD expects to start mass production at a new factory in Hungary in early 2027",
-    "sourceIds": [
-     "1-28-s1"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "id": "1-28-s1",
-    "outlet": "ETAuto.com",
-    "title": "China's BYD in talks to buy French car factory from Ineos Automotive",
-    "url": "https://auto.economictimes.indiatimes.com/news/industry/chinas-byd-in-talks-to-buy-french-car-factory-from-ineos-automotive/136153258",
-    "snippet": "Chinese electric vehicle maker BYD has entered exclusive talks to buy Ineos Automotive's manufacturing plant in Hambach, France, it said on Tuesday, as it seeks production sites in Europe ahead of the EU's planned local…",
-    "publishedAt": "2026-11-25T08:07:11Z",
-    "via": "NewsAPI.ai"
-   }
-  ],
-  "models": {
-   "writer": "openai/gpt-oss-120b",
-   "critic": "openai/gpt-oss-120b"
-  }
- },
- {
-  "id": "1-29",
-  "day": "2026-11-26",
   "thread": "c117",
   "headline": "Nio says AI could lift gross margin by ten percentage points",
   "trust": "Developing",
@@ -2430,34 +2359,34 @@
     "id": "f1",
     "text": "Nio CEO William Li said AI could raise the company's gross profit margin by 10 percentage points over the long run",
     "sourceIds": [
-     "1-29-s1"
+     "1-28-s1"
     ]
    },
    {
     "id": "f2",
     "text": "Nio has deployed 7,500 AI agents across R&D, manufacturing, logistics and sales",
     "sourceIds": [
-     "1-29-s1"
+     "1-28-s1"
     ]
    },
    {
     "id": "f3",
     "text": "Nio unveiled the third‑generation World Model, requiring 40% fewer driver interventions and less computing power",
     "sourceIds": [
-     "1-29-s1"
+     "1-28-s1"
     ]
    },
    {
     "id": "f4",
     "text": "Nio reported a Q2 net loss of 0.5 billion yuan, an 89.4% year‑over‑year decline",
     "sourceIds": [
-     "1-29-s1"
+     "1-28-s1"
     ]
    }
   ],
   "sources": [
    {
-    "id": "1-29-s1",
+    "id": "1-28-s1",
     "outlet": "CNA",
     "title": "Nio says AI use could lift gross margin by 10 %age points",
     "url": "https://www.channelnewsasia.com/business/nio-says-ai-use-could-lift-gross-margin-10-age-points-6582061",
@@ -2472,7 +2401,7 @@
   }
  },
  {
-  "id": "1-30",
+  "id": "1-29",
   "day": "2026-11-26",
   "thread": "c142",
   "headline": "PhonePe resumes IPO process targeting $12‑15 billion valuation",
@@ -2505,34 +2434,34 @@
     "id": "f1",
     "text": "PhonePe has resumed IPO preparations, aiming for a listing in the first three months of next year at a $12‑15 billion valuation",
     "sourceIds": [
-     "1-30-s1"
+     "1-29-s1"
     ]
    },
    {
     "id": "f2",
     "text": "The company will file updated draft papers with SEBI within 30‑45 days",
     "sourceIds": [
-     "1-30-s1"
+     "1-29-s1"
     ]
    },
    {
     "id": "f3",
     "text": "The IPO will be a secondary share sale to raise $1.2‑1.5 billion, with Walmart trimming its stake by about 12% and investors Tiger Global and Microsoft exiting",
     "sourceIds": [
-     "1-30-s1"
+     "1-29-s1"
     ]
    },
    {
     "id": "f4",
     "text": "PhonePe processed nearly 11.4 billion of India's 25.4 billion UPI transactions in October",
     "sourceIds": [
-     "1-30-s1"
+     "1-29-s1"
     ]
    }
   ],
   "sources": [
    {
-    "id": "1-30-s1",
+    "id": "1-29-s1",
     "outlet": "CNA",
     "title": "Walmart-backed PhonePe restarts IPO process, eyes up to $15 billion valuation in market debut, source says",
     "url": "https://www.channelnewsasia.com/business/walmart-backed-phonepe-restarts-ipo-process-eyes-up-15-billion-valuation-in-market-debut-source-says-6581541",
@@ -2548,7 +2477,7 @@
   }
  },
  {
-  "id": "1-31",
+  "id": "1-30",
   "day": "2026-11-26",
   "thread": "c164",
   "headline": "Asian markets tumble as AI‑linked stocks plunge",
@@ -2581,34 +2510,34 @@
     "id": "f1",
     "text": "Asian stock markets fell sharply on Wednesday due to a selloff in AI‑linked stocks",
     "sourceIds": [
-     "1-31-s1"
+     "1-30-s1"
     ]
    },
    {
     "id": "f2",
     "text": "South Korea's Kospi dropped 6.16% to 4,697.49, its lowest close since mid‑January",
     "sourceIds": [
-     "1-31-s1"
+     "1-30-s1"
     ]
    },
    {
     "id": "f3",
     "text": "Taiwan's Taiex fell 4.80% after earlier gains",
     "sourceIds": [
-     "1-31-s1"
+     "1-30-s1"
     ]
    },
    {
     "id": "f4",
     "text": "SK Hynix shares fell 7.43% and Samsung Electronics fell 7.18%",
     "sourceIds": [
-     "1-31-s1"
+     "1-30-s1"
     ]
    }
   ],
   "sources": [
    {
-    "id": "1-31-s1",
+    "id": "1-30-s1",
     "outlet": "Financial Express",
     "title": "AI selloff hits Asia: Kospi sinks 6.16%, Taiwan drops 4.80% as tech stocks tumble",
     "url": "https://www.financialexpress.com/market/global-markets/ai-selloff-hits-asia-kospi-sinks-6-16-taiwan-drops-480-as-tech-stocks-tumble/4393364/",
@@ -2623,7 +2552,151 @@
   }
  },
  {
+  "id": "1-31",
+  "day": "2026-11-26",
+  "thread": "c168",
+  "headline": "BYD in exclusive talks to buy Ineos' French plant",
+  "trust": "Developing",
+  "topics": [
+   "EV",
+   "Deals",
+   "Auto"
+  ],
+  "entities": [
+   "BYD",
+   "Ineos Automotive"
+  ],
+  "summary": [
+   {
+    "text": "BYD is in exclusive talks to buy Ineos' Hambach plant, marking the first Chinese purchase of a European car factory (f1,f2).",
+    "factIds": [
+     "f1",
+     "f2"
+    ]
+   }
+  ],
+  "backstory": "The EU is preparing rules that require a minimum local content share for electric‑vehicle subsidies, prompting Chinese makers to secure on‑shore capacity.",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "BYD entered exclusive talks to acquire Ineos Automotive's Hambach manufacturing plant in France",
+    "sourceIds": [
+     "1-31-s1"
+    ]
+   },
+   {
+    "id": "f2",
+    "text": "The deal would be the first planned purchase of a European car plant by a Chinese automaker",
+    "sourceIds": [
+     "1-31-s1"
+    ]
+   },
+   {
+    "id": "f3",
+    "text": "BYD is seeking European sites ahead of EU local‑content rules for EV subsidies",
+    "sourceIds": [
+     "1-31-s1"
+    ]
+   },
+   {
+    "id": "f4",
+    "text": "BYD expects to start mass production at a new factory in Hungary in early 2027",
+    "sourceIds": [
+     "1-31-s1"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "1-31-s1",
+    "outlet": "ETAuto.com",
+    "title": "China's BYD in talks to buy French car factory from Ineos Automotive",
+    "url": "https://auto.economictimes.indiatimes.com/news/industry/chinas-byd-in-talks-to-buy-french-car-factory-from-ineos-automotive/136153258",
+    "snippet": "Chinese electric vehicle maker BYD has entered exclusive talks to buy Ineos Automotive's manufacturing plant in Hambach, France, it said on Tuesday, as it seeks production sites in Europe ahead of the EU's planned local…",
+    "publishedAt": "2026-11-25T08:07:11Z",
+    "via": "NewsAPI.ai"
+   }
+  ],
+  "models": {
+   "writer": "openai/gpt-oss-120b",
+   "critic": "openai/gpt-oss-120b"
+  }
+ },
+ {
   "id": "1-32",
+  "day": "2026-11-26",
+  "thread": "c187",
+  "headline": "India launches Rs 11,000 crore scheme to boost construction equipment manufacturing",
+  "trust": "Developing",
+  "topics": [
+   "Policy",
+   "Macro"
+  ],
+  "entities": [],
+  "summary": [
+   {
+    "text": "India approved an Rs 11,000 crore scheme to spur domestic construction‑equipment manufacturing (f1).",
+    "factIds": [
+     "f1"
+    ]
+   },
+   {
+    "text": "Running for eight years from FY 2026‑27, the program targets Rs 21,000 crore of investment and offers sales incentives plus a testing‑facility grant (f2,f4).",
+    "factIds": [
+     "f2",
+     "f4"
+    ]
+   }
+  ],
+  "backstory": "The initiative aims to achieve 'Atmanirbhar' self‑reliance by cutting reliance on Chinese imports in the construction‑equipment sector.",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The Union Cabinet approved a scheme with an Rs 11,000 crore outlay to boost domestic construction and infrastructure equipment manufacturing",
+    "sourceIds": [
+     "1-32-s1"
+    ]
+   },
+   {
+    "id": "f2",
+    "text": "The eight‑year scheme, starting FY 2026‑27, aims to attract Rs 21,000 crore of investments",
+    "sourceIds": [
+     "1-32-s1"
+    ]
+   },
+   {
+    "id": "f3",
+    "text": "It seeks to reduce India's dependence on imported machinery, especially from China",
+    "sourceIds": [
+     "1-32-s1"
+    ]
+   },
+   {
+    "id": "f4",
+    "text": "The scheme includes a sales‑linked incentive and a grant to set up a dedicated testing facility",
+    "sourceIds": [
+     "1-32-s1"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "1-32-s1",
+    "outlet": "Deccan Herald",
+    "title": "India announces Rs 11,000 crore scheme to boost construction equipment manufacturing",
+    "url": "https://www.deccanherald.com/business/india-announces-rs-11000-crore-scheme-to-boost-construction-equipment-manufacturing-4231154",
+    "snippet": "New Delhi: The Union Cabinet on Wednesday approved a new scheme with a financial outlay of Rs 11,000 crore to boost domestic manufacturing of construction and infrastructure equipment, which will help reduce India's…",
+    "publishedAt": "2026-11-25T14:42:14Z",
+    "via": "NewsAPI.ai"
+   }
+  ],
+  "models": {
+   "writer": "openai/gpt-oss-120b",
+   "critic": "qwen/qwen3.8-27b"
+  }
+ },
+ {
+  "id": "1-33",
   "day": "2026-11-26",
   "thread": "c206",
   "headline": "Tamil Nadu secures Rs 58,214 crore in investment proposals",
@@ -2653,41 +2726,41 @@
     "id": "f1",
     "text": "Tamil Nadu has received Rs 58,214 crore in investment proposals expected to create 65,786 jobs.",
     "sourceIds": [
-     "1-32-s1"
+     "1-33-s1"
     ]
    },
    {
     "id": "f2",
     "text": "CSE Development India Pvt Ltd plans to invest Rs 8,140 crore in renewable energy, generating 2,000 jobs.",
     "sourceIds": [
-     "1-32-s1"
+     "1-33-s1"
     ]
    },
    {
     "id": "f3",
     "text": "JM Baxi Ports & Logistics committed Rs 5,200 crore for projects expected to create 7,500 jobs.",
     "sourceIds": [
-     "1-32-s1"
+     "1-33-s1"
     ]
    },
    {
     "id": "f4",
     "text": "Avigna Private Limited and Greenbase Industrial & Logistics Park are planning industrial parks worth Rs 5,000 crore and Rs 2,650 crore respectively.",
     "sourceIds": [
-     "1-32-s1"
+     "1-33-s1"
     ]
    },
    {
     "id": "f5",
     "text": "TVS Motor Company and WEG Industries each proposed Rs 2,000 crore investments in the automobile and electrical sectors.",
     "sourceIds": [
-     "1-32-s1"
+     "1-33-s1"
     ]
    }
   ],
   "sources": [
    {
-    "id": "1-32-s1",
+    "id": "1-33-s1",
     "outlet": "dtNext.in",
     "title": "Rs 58,214 crore in investments, 65,786 jobs: From Eicher to TVS, meet the big companies investing in Tamil Nadu",
     "url": "https://www.dtnext.in/news/tamilnadu/rs-58214-crore-in-investments-65786-jobs-from-eicher-to-tvs-meet-the-big-companies-investing-in-tamil-nadu",
@@ -2702,7 +2775,7 @@
   }
  },
  {
-  "id": "1-33",
+  "id": "1-34",
   "day": "2026-11-26",
   "thread": "c269",
   "headline": "PM Modi reviews Rs 78,000 crore in infrastructure projects",
@@ -2728,34 +2801,34 @@
     "id": "f1",
     "text": "Prime Minister Narendra Modi reviewed five infrastructure projects worth over Rs 78,000 crore during the 55th PRAGATI meeting.",
     "sourceIds": [
-     "1-33-s1"
+     "1-34-s1"
     ]
    },
    {
     "id": "f2",
     "text": "The reviewed projects cover the roads, railways, power, and coal sectors.",
     "sourceIds": [
-     "1-33-s1"
+     "1-34-s1"
     ]
    },
    {
     "id": "f3",
     "text": "Modi directed ministries to set realistic timelines and assign clear responsibility to resolve pending issues.",
     "sourceIds": [
-     "1-33-s1"
+     "1-34-s1"
     ]
    },
    {
     "id": "f4",
     "text": "The review included the implementation of the PM-SETU initiative for upgrading Industrial Training Institutes.",
     "sourceIds": [
-     "1-33-s1"
+     "1-34-s1"
     ]
    }
   ],
   "sources": [
    {
-    "id": "1-33-s1",
+    "id": "1-34-s1",
     "outlet": "indiatoday.in",
     "title": "PM Modi reviews Rs 78,000 crore projects, pushes ministries to meet deadlines",
     "url": "https://www.indiatoday.in/india/story/modi-reviews-rs-78000-crore-infrastructure-projects-iti-pm-setu-pragati-ptag-3046987-2026-11-26",
@@ -2770,7 +2843,7 @@
   }
  },
  {
-  "id": "1-34",
+  "id": "1-35",
   "day": "2026-11-26",
   "thread": "c290",
   "headline": "Bank of England warns UK food inflation could reach 5% in 2027",
@@ -2803,34 +2876,34 @@
     "id": "f1",
     "text": "The Bank of England expects UK food price inflation to rise from its current level of 1.3% to between 3% and 5% by mid-2027.",
     "sourceIds": [
-     "1-34-s1"
+     "1-35-s1"
     ]
    },
    {
     "id": "f2",
     "text": "The Bank's monetary policy committee raised interest rates to 4% earlier this month.",
     "sourceIds": [
-     "1-34-s1"
+     "1-35-s1"
     ]
    },
    {
     "id": "f3",
     "text": "Annual inflation reached 3.6% last month, driven by a 33% increase in petrol and diesel costs over the past year.",
     "sourceIds": [
-     "1-34-s1"
+     "1-35-s1"
     ]
    },
    {
     "id": "f4",
     "text": "The Bank is monitoring the potential impact of the El Niño weather event on future food prices.",
     "sourceIds": [
-     "1-34-s1"
+     "1-35-s1"
     ]
    }
   ],
   "sources": [
    {
-    "id": "1-34-s1",
+    "id": "1-35-s1",
     "outlet": "The Guardian",
     "title": "UK food inflation could hit 5% next year, Bank of England says",
     "url": "https://www.theguardian.com/business/2026/nov/25/uk-food-inflation-sharp-rise-next-year-mounting-cost-pressures-bank-of-england",
@@ -2845,7 +2918,7 @@
   }
  },
  {
-  "id": "1-35",
+  "id": "1-36",
   "day": "2026-11-26",
   "thread": "c292",
   "headline": "Poundland enters administration, 10,000 jobs at risk",
@@ -2872,34 +2945,34 @@
     "id": "f1",
     "text": "Poundland has collapsed into administration, putting more than 10,000 jobs at risk across 600 stores in the UK and Ireland.",
     "sourceIds": [
-     "1-35-s1"
+     "1-36-s1"
     ]
    },
    {
     "id": "f2",
     "text": "AlixPartners has been appointed as the administrator after a sales process failed to find a solvent solution for the whole business.",
     "sourceIds": [
-     "1-35-s1"
+     "1-36-s1"
     ]
    },
    {
     "id": "f3",
     "text": "The retailer's workforce has already decreased by approximately 2,000 people in the last month.",
     "sourceIds": [
-     "1-35-s1"
+     "1-36-s1"
     ]
    },
    {
     "id": "f4",
     "text": "Poundland will continue to trade while administrators seek buyers for the business or its assets.",
     "sourceIds": [
-     "1-35-s1"
+     "1-36-s1"
     ]
    }
   ],
   "sources": [
    {
-    "id": "1-35-s1",
+    "id": "1-36-s1",
     "outlet": "The Guardian",
     "title": "Poundland collapses, putting more than 10,000 jobs at risk",
     "url": "https://www.theguardian.com/business/2026/nov/25/poundland-administration-jobs-at-risk-gordon-brothers",
@@ -2914,7 +2987,7 @@
   }
  },
  {
-  "id": "1-36",
+  "id": "1-37",
   "day": "2026-11-26",
   "thread": "c42",
   "headline": "Houthis threaten Saudi Red Sea ports as fighting intensifies",
@@ -2939,37 +3012,37 @@
     "id": "f1",
     "text": "Yemen's Houthi group threatened to target the port of Jeddah and all other Saudi Red Sea ports.",
     "sourceIds": [
-     "1-36-s1",
-     "1-36-s2"
+     "1-37-s1",
+     "1-37-s2"
     ]
    },
    {
     "id": "f2",
     "text": "The threat is a response to Saudi warnings of an attack on the Houthi-controlled port of Hodeidah.",
     "sourceIds": [
-     "1-36-s1",
-     "1-36-s2"
+     "1-37-s1",
+     "1-37-s2"
     ]
    },
    {
     "id": "f3",
     "text": "A Houthi drone strike on a tower in Riyadh injured at least 11 people on Tuesday.",
     "sourceIds": [
-     "1-36-s1"
+     "1-37-s1"
     ]
    },
    {
     "id": "f4",
     "text": "The Saudi-led coalition conducted airstrikes on Hodeidah, Saada, and Amran on Wednesday.",
     "sourceIds": [
-     "1-36-s1",
-     "1-36-s2"
+     "1-37-s1",
+     "1-37-s2"
     ]
    }
   ],
   "sources": [
    {
-    "id": "1-36-s1",
+    "id": "1-37-s1",
     "outlet": "Yahoo News",
     "title": "Yemen's Houthis threaten to target Jeddah and other Saudi Red Sea ports",
     "url": "https://sg.news.yahoo.com/yemens-houthis-threaten-target-jeddah-024339735.html",
@@ -2979,7 +3052,7 @@
     "wire": "Reuters"
    },
    {
-    "id": "1-36-s2",
+    "id": "1-37-s2",
     "outlet": "The Straits Times",
     "title": "Yemen's Houthis threaten to target Jeddah and other Saudi Red Sea ports",
     "url": "https://www.straitstimes.com/world/middle-east/yemens-houthis-threaten-to-target-jeddah-and-other-saudi-red-sea-ports",
@@ -2992,79 +3065,6 @@
   ],
   "models": {
    "writer": "gemini-3-flash-preview",
-   "critic": "qwen/qwen3.8-27b"
-  }
- },
- {
-  "id": "1-37",
-  "day": "2026-11-26",
-  "thread": "c187",
-  "headline": "India launches Rs 11,000 crore scheme to boost construction equipment manufacturing",
-  "trust": "Developing",
-  "topics": [
-   "Policy",
-   "Macro"
-  ],
-  "entities": [],
-  "summary": [
-   {
-    "text": "India approved an Rs 11,000 crore scheme to spur domestic construction‑equipment manufacturing (f1).",
-    "factIds": [
-     "f1"
-    ]
-   },
-   {
-    "text": "Running for eight years from FY 2026‑27, the program targets Rs 21,000 crore of investment and offers sales incentives plus a testing‑facility grant (f2,f4).",
-    "factIds": [
-     "f2",
-     "f4"
-    ]
-   }
-  ],
-  "backstory": "The initiative aims to achieve 'Atmanirbhar' self‑reliance by cutting reliance on Chinese imports in the construction‑equipment sector.",
-  "facts": [
-   {
-    "id": "f1",
-    "text": "The Union Cabinet approved a scheme with an Rs 11,000 crore outlay to boost domestic construction and infrastructure equipment manufacturing",
-    "sourceIds": [
-     "1-37-s1"
-    ]
-   },
-   {
-    "id": "f2",
-    "text": "The eight‑year scheme, starting FY 2026‑27, aims to attract Rs 21,000 crore of investments",
-    "sourceIds": [
-     "1-37-s1"
-    ]
-   },
-   {
-    "id": "f3",
-    "text": "It seeks to reduce India's dependence on imported machinery, especially from China",
-    "sourceIds": [
-     "1-37-s1"
-    ]
-   },
-   {
-    "id": "f4",
-    "text": "The scheme includes a sales‑linked incentive and a grant to set up a dedicated testing facility",
-    "sourceIds": [
-     "1-37-s1"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "id": "1-37-s1",
-    "outlet": "Deccan Herald",
-    "title": "India announces Rs 11,000 crore scheme to boost construction equipment manufacturing",
-    "url": "https://www.deccanherald.com/business/india-announces-rs-11000-crore-scheme-to-boost-construction-equipment-manufacturing-4231154",
-    "snippet": "New Delhi: The Union Cabinet on Wednesday approved a new scheme with a financial outlay of Rs 11,000 crore to boost domestic manufacturing of construction and infrastructure equipment, which will help reduce India's…",
-    "publishedAt": "2026-11-25T14:42:14Z",
-    "via": "NewsAPI.ai"
-   }
-  ],
-  "models": {
-   "writer": "openai/gpt-oss-120b",
    "critic": "qwen/qwen3.8-27b"
   }
  },
@@ -4172,6 +4172,112 @@
  {
   "id": "2-50",
   "day": "2026-11-27",
+  "thread": "c163",
+  "headline": "Toyota Launches Flex-Fuel Innova HyCross in India",
+  "trust": "Confirmed",
+  "topics": [
+   "Auto"
+  ],
+  "entities": [
+   "Toyota"
+  ],
+  "summary": [
+   {
+    "text": "Toyota has introduced India's first flex-fuel strong hybrid, the Innova HyCross, which supports ethanol blends up to 85%. f1, f2",
+    "factIds": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "text": "While the new model offers 197 HP, market data shows that 99% of current flex-fuel adoption in India remains limited to motorcycles. f3, f4",
+    "factIds": [
+     "f3",
+     "f4"
+    ]
+   }
+  ],
+  "whatChanged": "Updated with market registration data showing two-wheelers dominate the flex-fuel segment.",
+  "backstory": "The launch comes as the Indian government maintains a nationwide blending mandate of E20, despite the vehicle's higher capacity.",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "Toyota Kirloskar Motor launched the Innova HyCross Flex Hybrid at an introductory price of ₹19.9 lakh.",
+    "sourceIds": [
+     "2-50-s1",
+     "2-50-s2"
+    ]
+   },
+   {
+    "id": "f2",
+    "text": "The vehicle is India's first self-charging strong hybrid capable of running on ethanol blends from E20 to E85.",
+    "sourceIds": [
+     "2-50-s1",
+     "2-50-s2",
+     "2-50-s4"
+    ]
+   },
+   {
+    "id": "f3",
+    "text": "The flex-fuel powertrain delivers 197 HP and a claimed fuel efficiency of 22.58 km/l on E20 fuel.",
+    "sourceIds": [
+     "2-50-s1"
+    ]
+   },
+   {
+    "id": "f4",
+    "text": "Flex-fuel registrations in India are currently dominated by two-wheelers, which account for 99.85% of the 14,951 total registrations.",
+    "sourceIds": [
+     "2-50-s3"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "2-50-s1",
+    "outlet": "Rediff.com India Ltd.",
+    "title": "Toyota Innova Hycross facelift launched at Rs 19.99 Lakh",
+    "url": "https://www.rediff.com/business/report/auto-toyota-innova-hycross-facelift-launched-at-rs-1999-lakh/20261126.htm",
+    "snippet": "The new Toyota Innova Hycross facelift has arrived in India, pioneering E85 flex-fuel hybrid technology as the nation's first self-charging strong hybrid capable of running on high-ethanol blends, alongside significant…",
+    "publishedAt": "2026-11-26T10:55:09Z",
+    "via": "NewsAPI.ai"
+   },
+   {
+    "id": "2-50-s2",
+    "outlet": "Indian Express",
+    "title": "Toyota launches Hycross flex fuel hybrid at Rs 19.9 lakh; boosts localisation with made-in-India engine",
+    "url": "https://indianexpress.com/article/business/companies-toyota-innova-hycross-flex-fuel-hybrid-price-tadashi-asazuma-interview-10979010/",
+    "snippet": "Toyota Kirloskar Motor's Tadashi Asazuma said the car will run on fuels with ethanol levels ranging from E20 and E85 On Wednesday, Toyota Kirloskar Motor (TKM) launched Innova Hycross flex-fuel hybrid at an aggressive…",
+    "publishedAt": "2026-11-26T04:09:31Z",
+    "via": "NewsAPI.ai"
+   },
+   {
+    "id": "2-50-s3",
+    "outlet": "CNBC-TV18",
+    "title": "14,928 two-wheelers, just 23 cars: Flex fuel registrations rise, but passenger vehicles lag",
+    "url": "https://www.cnbctv18.com/auto/14928-two-wheelers-just-23-cars-flex-fuel-registrations-rise-but-passenger-vehicles-lag-20041972.htm",
+    "snippet": "Commuter motorcycles are driving the vast majority of early flex fuel adoption due to minimal price gaps, while passenger cars lag behind amid higher upfront costs and scarce high-blend fuel infrastructure. Find out…",
+    "publishedAt": "2026-11-26T08:44:29Z",
+    "via": "NewsAPI.ai"
+   },
+   {
+    "id": "2-50-s4",
+    "outlet": "Deccan Chronicle",
+    "title": "Toyota Innova Hycross Facelift Can Run On Petrol Blends From E20 To E85",
+    "url": "https://www.deccanchronicle.com/business/autos/toyota-innova-hycross-facelift-can-run-on-petrol-blends-from-e20-to-e85-2008238",
+    "snippet": "Pune: Toyota, the Japanese car giant, on Thursday introduced the Innova Hycross facelift, which it called India's first flex-fuel strong-hybrid powertrain with the new model priced at Rs 19.99 lakh. The automaker…",
+    "publishedAt": "2026-11-26T14:46:21Z",
+    "via": "NewsAPI.ai"
+   }
+  ],
+  "models": {
+   "writer": "gemini-3-flash-preview",
+   "critic": "gemini-3.5-flash-lite"
+  }
+ },
+ {
+  "id": "2-51",
+  "day": "2026-11-27",
   "thread": "c313",
   "headline": "Pablo Hernández de Cos to Lead European Central Bank",
   "trust": "Confirmed",
@@ -4212,45 +4318,45 @@
     "id": "f1",
     "text": "Pablo Hernández de Cos has been chosen to succeed Christine Lagarde as president of the European Central Bank.",
     "sourceIds": [
-     "2-50-s1",
-     "2-50-s2"
+     "2-51-s1",
+     "2-51-s2"
     ]
    },
    {
     "id": "f2",
     "text": "Hernández de Cos will be the first Spaniard to lead the institution.",
     "sourceIds": [
-     "2-50-s1",
-     "2-50-s2",
-     "2-50-s3"
+     "2-51-s1",
+     "2-51-s2",
+     "2-51-s3"
     ]
    },
    {
     "id": "f3",
     "text": "The appointment was part of a package deal that includes France’s Laurence Boone and Germany’s Markus Brunnermeier for the executive board.",
     "sourceIds": [
-     "2-50-s2"
+     "2-51-s2"
     ]
    },
    {
     "id": "f4",
     "text": "Lagarde will end her term early and depart the ECB on February 7.",
     "sourceIds": [
-     "2-50-s1"
+     "2-51-s1"
     ]
    },
    {
     "id": "f5",
     "text": "Hernández de Cos is the current chief of the Bank for International Settlements and a former governor of the Bank of Spain.",
     "sourceIds": [
-     "2-50-s1",
-     "2-50-s3"
+     "2-51-s1",
+     "2-51-s3"
     ]
    }
   ],
   "sources": [
    {
-    "id": "2-50-s1",
+    "id": "2-51-s1",
     "outlet": "The Straits Times",
     "title": "Spain's De Cos poised to lead the ECB",
     "url": "https://www.straitstimes.com/world/europe/spains-de-cos-poised-to-succeed-lagarde-as-european-central-bank-president",
@@ -4260,7 +4366,7 @@
     "paywall": true
    },
    {
-    "id": "2-50-s2",
+    "id": "2-51-s2",
     "outlet": "The Guardian",
     "title": "Spain’s Pablo Hernández de Cos wins race to be next ECB president",
     "url": "https://www.theguardian.com/business/2026/nov/26/spain-pablo-hernandez-de-cos-next-ecb-president",
@@ -4269,7 +4375,7 @@
     "via": "Guardian"
    },
    {
-    "id": "2-50-s3",
+    "id": "2-51-s3",
     "outlet": "Yahoo News",
     "title": "Spain's Hernandez de Cos, a 'steady hand' to steer ECB",
     "url": "https://sg.news.yahoo.com/spains-hernandez-cos-steady-hand-151528476.html",
@@ -4285,7 +4391,7 @@
   }
  },
  {
-  "id": "2-51",
+  "id": "2-52",
   "day": "2026-11-27",
   "thread": "c433",
   "headline": "Houthi Attack on Saudi Aramco Refinery Kills One Worker",
@@ -4310,44 +4416,44 @@
     "id": "f1",
     "text": "A hostile aerial projectile struck Saudi Aramco's Jazan refinery on November 26, killing a Nepalese worker.",
     "sourceIds": [
-     "2-51-s1"
+     "2-52-s1"
     ]
    },
    {
     "id": "f2",
     "text": "The Saudi-led coalition attributed the attack to Yemen's Houthi group and destroyed a ballistic missile launch platform in Hodeidah in response.",
     "sourceIds": [
-     "2-51-s1",
-     "2-51-s2"
+     "2-52-s1",
+     "2-52-s2"
     ]
    },
    {
     "id": "f3",
     "text": "Operations at the 400,000 barrel-per-day Jazan facility were temporarily halted due to a fire.",
     "sourceIds": [
-     "2-51-s1",
-     "2-51-s2"
+     "2-52-s1",
+     "2-52-s2"
     ]
    },
    {
     "id": "f4",
     "text": "The attack follows Houthi claims of strikes against the Ras Tanura refinery and ports in Jeddah and Jazan the previous day.",
     "sourceIds": [
-     "2-51-s1",
-     "2-51-s2"
+     "2-52-s1",
+     "2-52-s2"
     ]
    },
    {
     "id": "f5",
     "text": "Separately, a fire in a naphtha pipeline at Venezuela's Amuay refinery forced a temporary shutdown of its only operational distillation unit.",
     "sourceIds": [
-     "2-51-s3"
+     "2-52-s3"
     ]
    }
   ],
   "sources": [
    {
-    "id": "2-51-s1",
+    "id": "2-52-s1",
     "outlet": "The Straits Times",
     "title": "Saudi Aramco Jazan refinery attack kills worker",
     "url": "https://www.straitstimes.com/world/middle-east/attack-on-saudi-aramcos-jazan-refinery-kills-nepalese-worker-halts-some-operations",
@@ -4357,7 +4463,7 @@
     "paywall": true
    },
    {
-    "id": "2-51-s2",
+    "id": "2-52-s2",
     "outlet": "CNA",
     "title": "Saudi-led coalition says Houthis attacked Aramco's Jazan refinery",
     "url": "https://www.channelnewsasia.com/world/saudi-led-coalition-says-houthis-attacked-aramcos-jazan-refinery-6585881",
@@ -4366,7 +4472,7 @@
     "via": "NewsAPI.ai"
    },
    {
-    "id": "2-51-s3",
+    "id": "2-52-s3",
     "outlet": "The Straits Times",
     "title": "Fire prompts worker evacuation at Venezuela's Amuay refinery, sources say",
     "url": "https://www.straitstimes.com/world/fire-prompts-worker-evacuation-at-venezuelas-amuay-refinery-sources-say",
@@ -4383,7 +4489,7 @@
   }
  },
  {
-  "id": "2-52",
+  "id": "2-53",
   "day": "2026-11-27",
   "thread": "c151",
   "headline": "Royal Enfield to Invest ₹1,000 Crore in Tamil Nadu EV Ecosystem",
@@ -4409,45 +4515,45 @@
     "id": "f1",
     "text": "Royal Enfield signed a non-binding MoU with the Tamil Nadu government to invest ₹1,000 crore over seven years.",
     "sourceIds": [
-     "2-52-s1",
-     "2-52-s2",
-     "2-52-s3",
-     "2-52-s4"
+     "2-53-s1",
+     "2-53-s2",
+     "2-53-s3",
+     "2-53-s4"
     ]
    },
    {
     "id": "f2",
     "text": "The investment will focus on EV product development, technology upgrades, and manufacturing facilities.",
     "sourceIds": [
-     "2-52-s1",
-     "2-52-s2",
-     "2-52-s4"
+     "2-53-s1",
+     "2-53-s2",
+     "2-53-s4"
     ]
    },
    {
     "id": "f3",
     "text": "The project is expected to create up to 500 direct and indirect jobs.",
     "sourceIds": [
-     "2-52-s1",
-     "2-52-s2",
-     "2-52-s3",
-     "2-52-s4"
+     "2-53-s1",
+     "2-53-s2",
+     "2-53-s3",
+     "2-53-s4"
     ]
    },
    {
     "id": "f4",
     "text": "Tamil Nadu already hosts four Royal Enfield manufacturing plants and the headquarters for its EV brand, Flying Flea.",
     "sourceIds": [
-     "2-52-s1",
-     "2-52-s2",
-     "2-52-s3",
-     "2-52-s4"
+     "2-53-s1",
+     "2-53-s2",
+     "2-53-s3",
+     "2-53-s4"
     ]
    }
   ],
   "sources": [
    {
-    "id": "2-52-s1",
+    "id": "2-53-s1",
     "outlet": "FortuneIndia",
     "title": "Royal Enfield to invest ₹1,000 crore in Tamil Nadu over seven years to expand EV ecosystem",
     "url": "https://www.fortuneindia.com/auto/royal-enfield-to-invest-1000-crore-in-tamil-nadu-over-seven-years-to-expand-ev-ecosystem/172374",
@@ -4456,7 +4562,7 @@
     "via": "NewsAPI.ai"
    },
    {
-    "id": "2-52-s2",
+    "id": "2-53-s2",
     "outlet": "Mint",
     "title": "Royal Enfield to invest ₹1,000 crore in Tamil Nadu: 7-year pact to boost EV business, create 500 jobs | Check details",
     "url": "https://www.livemint.com/auto-news/royal-enfield-to-invest-rs-1-000-crore-in-tamil-nadu-7-year-pact-to-boost-ev-business-create-500-jobs-check-details-11795688423546.html",
@@ -4466,7 +4572,7 @@
     "paywall": true
    },
    {
-    "id": "2-52-s3",
+    "id": "2-53-s3",
     "outlet": "India Today",
     "title": "Royal Enfield commits Rs 1,000 crore to expand EV operations in Tamil Nadu",
     "url": "https://www.indiatoday.in/auto/bikes/story/royal-enfield-commits-rs-1000-crore-to-expand-ev-operations-in-tamil-nadu-3047359-2026-11-26",
@@ -4475,7 +4581,7 @@
     "via": "NewsAPI.ai"
    },
    {
-    "id": "2-52-s4",
+    "id": "2-53-s4",
     "outlet": "Autocar India",
     "title": "Royal Enfield to invest Rs 1,000 crore in Tamil Nadu for EV expansion",
     "url": "https://www.autocarindia.com/bike-news/royal-enfield-to-invest-rs-1000-crore-in-tamil-nadu-for-ev-expansion-441422",
@@ -4490,333 +4596,7 @@
   }
  },
  {
-  "id": "2-53",
-  "day": "2026-11-27",
-  "thread": "c411",
-  "headline": "SAP considers cutting 10,000 jobs in AI restructuring",
-  "trust": "Developing",
-  "topics": [
-   "Tech",
-   "Jobs"
-  ],
-  "entities": [
-   "SAP"
-  ],
-  "summary": [
-   {
-    "text": "SAP is weighing the elimination of at least 10,000 roles as it reorganizes its business around artificial intelligence. f1, f2",
-    "factIds": [
-     "f1",
-     "f2"
-    ]
-   },
-   {
-    "text": "The plan follows two executive board reorganizations in 2026, though final job numbers remain subject to labor talks. f3, f4",
-    "factIds": [
-     "f3",
-     "f4"
-    ]
-   }
-  ],
-  "backstory": "SAP's leadership is redesigning product development and sales after earlier attempts to introduce AI products faced problems.",
-  "facts": [
-   {
-    "id": "f1",
-    "text": "SAP is preparing a plan to eliminate at least 10,000 positions, representing approximately 9% of its global workforce.",
-    "sourceIds": [
-     "2-53-s1",
-     "2-53-s2"
-    ]
-   },
-   {
-    "id": "f2",
-    "text": "The restructuring is part of an AI-first strategy led by CEO Christian Klein to embed AI tools into company applications.",
-    "sourceIds": [
-     "2-53-s1",
-     "2-53-s2"
-    ]
-   },
-   {
-    "id": "f3",
-    "text": "Two of SAP's six executive board members are scheduled to leave the company in March.",
-    "sourceIds": [
-     "2-53-s1",
-     "2-53-s2"
-    ]
-   },
-   {
-    "id": "f4",
-    "text": "The final number of job cuts may change following labor negotiations, as German employees have an employment guarantee through 2028.",
-    "sourceIds": [
-     "2-53-s2"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "id": "2-53-s1",
-    "outlet": "Business Standard",
-    "title": "SAP Weighs Cutting at Least 10,000 Positions in AI Restructuring",
-    "url": "https://www.business-standard.com/companies/news/sap-weighs-cutting-at-least-10-000-positions-in-ai-restructuring-126112601550_1.html",
-    "snippet": "SAP is considering eliminating at least 10,000 positions as CEO Christian Klein pushes to reshape the software company around an AI-first strategy. | Image: Bloomberg SAP SE is preparing a plan to eliminate at least…",
-    "publishedAt": "2026-11-26T17:20:47Z",
-    "via": "NewsAPI.ai",
-    "paywall": true
-   },
-   {
-    "id": "2-53-s2",
-    "outlet": "The Straits Times",
-    "title": "SAP plans 10,000 job cuts in AI restructuring",
-    "url": "https://www.straitstimes.com/business/sap-weighs-cutting-at-least-10000-positions-in-ai-restructuring",
-    "snippet": "The cuts are not final and may change after labour talks; Germany's labour council has an employment guarantee through 2028, and SAP says it is still reviewing its organisation. SAP is preparing a plan to eliminate at…",
-    "publishedAt": "2026-11-26T22:31:20Z",
-    "via": "NewsAPI.ai",
-    "paywall": true
-   }
-  ],
-  "models": {
-   "writer": "gemini-3-flash-preview",
-   "critic": "qwen/qwen3.8-27b"
-  }
- },
- {
   "id": "2-54",
-  "day": "2026-11-27",
-  "thread": "c163",
-  "headline": "Toyota Launches Flex-Fuel Innova HyCross in India",
-  "trust": "Confirmed",
-  "topics": [
-   "Auto"
-  ],
-  "entities": [
-   "Toyota"
-  ],
-  "summary": [
-   {
-    "text": "Toyota has introduced India's first flex-fuel strong hybrid, the Innova HyCross, which supports ethanol blends up to 85%. f1, f2",
-    "factIds": [
-     "f1",
-     "f2"
-    ]
-   },
-   {
-    "text": "While the new model offers 197 HP, market data shows that 99% of current flex-fuel adoption in India remains limited to motorcycles. f3, f4",
-    "factIds": [
-     "f3",
-     "f4"
-    ]
-   }
-  ],
-  "whatChanged": "Updated with market registration data showing two-wheelers dominate the flex-fuel segment.",
-  "backstory": "The launch comes as the Indian government maintains a nationwide blending mandate of E20, despite the vehicle's higher capacity.",
-  "facts": [
-   {
-    "id": "f1",
-    "text": "Toyota Kirloskar Motor launched the Innova HyCross Flex Hybrid at an introductory price of ₹19.9 lakh.",
-    "sourceIds": [
-     "2-54-s1",
-     "2-54-s2"
-    ]
-   },
-   {
-    "id": "f2",
-    "text": "The vehicle is India's first self-charging strong hybrid capable of running on ethanol blends from E20 to E85.",
-    "sourceIds": [
-     "2-54-s1",
-     "2-54-s2",
-     "2-54-s4"
-    ]
-   },
-   {
-    "id": "f3",
-    "text": "The flex-fuel powertrain delivers 197 HP and a claimed fuel efficiency of 22.58 km/l on E20 fuel.",
-    "sourceIds": [
-     "2-54-s1"
-    ]
-   },
-   {
-    "id": "f4",
-    "text": "Flex-fuel registrations in India are currently dominated by two-wheelers, which account for 99.85% of the 14,951 total registrations.",
-    "sourceIds": [
-     "2-54-s3"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "id": "2-54-s1",
-    "outlet": "Rediff.com India Ltd.",
-    "title": "Toyota Innova Hycross facelift launched at Rs 19.99 Lakh",
-    "url": "https://www.rediff.com/business/report/auto-toyota-innova-hycross-facelift-launched-at-rs-1999-lakh/20261126.htm",
-    "snippet": "The new Toyota Innova Hycross facelift has arrived in India, pioneering E85 flex-fuel hybrid technology as the nation's first self-charging strong hybrid capable of running on high-ethanol blends, alongside significant…",
-    "publishedAt": "2026-11-26T10:55:09Z",
-    "via": "NewsAPI.ai"
-   },
-   {
-    "id": "2-54-s2",
-    "outlet": "Indian Express",
-    "title": "Toyota launches Hycross flex fuel hybrid at Rs 19.9 lakh; boosts localisation with made-in-India engine",
-    "url": "https://indianexpress.com/article/business/companies-toyota-innova-hycross-flex-fuel-hybrid-price-tadashi-asazuma-interview-10979010/",
-    "snippet": "Toyota Kirloskar Motor's Tadashi Asazuma said the car will run on fuels with ethanol levels ranging from E20 and E85 On Wednesday, Toyota Kirloskar Motor (TKM) launched Innova Hycross flex-fuel hybrid at an aggressive…",
-    "publishedAt": "2026-11-26T04:09:31Z",
-    "via": "NewsAPI.ai"
-   },
-   {
-    "id": "2-54-s3",
-    "outlet": "CNBC-TV18",
-    "title": "14,928 two-wheelers, just 23 cars: Flex fuel registrations rise, but passenger vehicles lag",
-    "url": "https://www.cnbctv18.com/auto/14928-two-wheelers-just-23-cars-flex-fuel-registrations-rise-but-passenger-vehicles-lag-20041972.htm",
-    "snippet": "Commuter motorcycles are driving the vast majority of early flex fuel adoption due to minimal price gaps, while passenger cars lag behind amid higher upfront costs and scarce high-blend fuel infrastructure. Find out…",
-    "publishedAt": "2026-11-26T08:44:29Z",
-    "via": "NewsAPI.ai"
-   },
-   {
-    "id": "2-54-s4",
-    "outlet": "Deccan Chronicle",
-    "title": "Toyota Innova Hycross Facelift Can Run On Petrol Blends From E20 To E85",
-    "url": "https://www.deccanchronicle.com/business/autos/toyota-innova-hycross-facelift-can-run-on-petrol-blends-from-e20-to-e85-2008238",
-    "snippet": "Pune: Toyota, the Japanese car giant, on Thursday introduced the Innova Hycross facelift, which it called India's first flex-fuel strong-hybrid powertrain with the new model priced at Rs 19.99 lakh. The automaker…",
-    "publishedAt": "2026-11-26T14:46:21Z",
-    "via": "NewsAPI.ai"
-   }
-  ],
-  "models": {
-   "writer": "gemini-3-flash-preview",
-   "critic": "gemini-3.5-flash-lite"
-  }
- },
- {
-  "id": "2-55",
-  "day": "2026-11-27",
-  "thread": "c26",
-  "headline": "Oil prices rise on Houthi refinery strike and Hormuz mine reports",
-  "trust": "Developing",
-  "topics": [
-   "Energy",
-   "Commodities"
-  ],
-  "entities": [],
-  "summary": [
-   {
-    "text": "Crude prices climbed as reports of a Houthi strike on a major Saudi refinery and naval mines in the Strait of Hormuz revived supply disruption fears. f1, f2, f3",
-    "factIds": [
-     "f1",
-     "f2",
-     "f3"
-    ]
-   }
-  ],
-  "whatChanged": "Adds reports of naval mines in the Strait of Hormuz and specific Brent price increases.",
-  "backstory": "The Ras Tanura complex serves as a major export terminal for Saudi crude; the Saudi government has not yet commented on the reported attacks.",
-  "facts": [
-   {
-    "id": "f1",
-    "text": "Brent crude futures rose 1.73% to $96.25 a barrel on Nov 26.",
-    "sourceIds": [
-     "2-55-s1"
-    ]
-   },
-   {
-    "id": "f2",
-    "text": "Yemen's Houthis claimed to have hit Ras Tanura, Saudi Arabia's largest oil refinery.",
-    "sourceIds": [
-     "2-55-s1"
-    ]
-   },
-   {
-    "id": "f3",
-    "text": "Iran reported that mines struck ships in the Strait of Hormuz, a critical oil transit point.",
-    "sourceIds": [
-     "2-55-s1"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "id": "2-55-s1",
-    "outlet": "CNA",
-    "title": "Oil prices rise after mine strikes on ships revive supply concerns",
-    "url": "https://www.channelnewsasia.com/business/oil-prices-rise-after-mine-strikes-ships-revive-supply-concerns-6583906",
-    "snippet": "LONDON, Nov 26 : Crude oil prices rose $1 on Thursday, reversing earlier losses, after Yemen's Houthis said they hit Saudi Arabia's largest oil refinery and Iran said mines struck ships in the Strait of Hormuz, reviving…",
-    "publishedAt": "2026-11-26T14:52:53Z",
-    "via": "NewsAPI.ai"
-   }
-  ],
-  "models": {
-   "writer": "gemini-3-flash-preview",
-   "critic": "qwen/qwen3.8-27b"
-  }
- },
- {
-  "id": "2-56",
-  "day": "2026-11-27",
-  "thread": "c550",
-  "headline": "US proposes 25% tariff on Indian goods to leverage trade deal",
-  "trust": "Developing",
-  "topics": [
-   "Macro"
-  ],
-  "entities": [
-   "Trump"
-  ],
-  "summary": [
-   {
-    "text": "The US is using a proposed 25% tariff as leverage to extract a trade deal from India, offering a reduced 17% rate as an incentive. f1, f3",
-    "factIds": [
-     "f1",
-     "f3"
-    ]
-   },
-   {
-    "text": "The proposed rates are designed to give India a marginal competitive edge over regional rivals like China and Vietnam. f2",
-    "factIds": [
-     "f2"
-    ]
-   }
-  ],
-  "whatChanged": "Adds specific USTR tariff percentages (25% vs 17%) and comparisons to regional competitors.",
-  "backstory": "The Indian government maintains that any trade deal must ensure a comparative advantage over neighboring competing nations.",
-  "facts": [
-   {
-    "id": "f1",
-    "text": "The USTR has proposed a 25% tariff on Indian goods, which could be reduced to 17% if a trade deal is reached.",
-    "sourceIds": [
-     "2-56-s1"
-    ]
-   },
-   {
-    "id": "f2",
-    "text": "Proposed tariffs for other nations include 18% for Bangladesh and 20% for China and Vietnam, contingent on trade pacts.",
-    "sourceIds": [
-     "2-56-s1"
-    ]
-   },
-   {
-    "id": "f3",
-    "text": "Indian trade experts describe the 17% offer as a 'bait' to secure one-sided trade concessions.",
-    "sourceIds": [
-     "2-56-s1"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "id": "2-56-s1",
-    "outlet": "deccanherald.com",
-    "title": "Trump tariffs a ‘bait’ to secure one-sided trade deals, experts say",
-    "url": "https://www.deccanherald.com/business/trump-tariffs-a-bait-to-secure-one-sided-trade-deals-experts-say-4232846",
-    "snippet": "The new tariffs announced by the US is a coercive bait by the Donald Trump administration to extract one-sided trade deals from India and other countries, experts said..The office of the United States Trade…",
-    "publishedAt": "2026-11-26T21:49:22Z",
-    "via": "World News API"
-   }
-  ],
-  "models": {
-   "writer": "gemini-3-flash-preview",
-   "critic": "qwen/qwen3.8-27b"
-  }
- },
- {
-  "id": "2-57",
   "day": "2026-11-27",
   "thread": "c360",
   "headline": "Asian Economies Respond to Proposed US Tariff Hikes",
@@ -4853,41 +4633,41 @@
     "id": "f1",
     "text": "The Trump administration proposed new tariffs between 20% and 40% on 14 trading partners.",
     "sourceIds": [
-     "2-57-s1"
+     "2-54-s1"
     ]
    },
    {
     "id": "f2",
     "text": "China faces a proposed 20% rate that could double to 40% if issues are not resolved through dialogue.",
     "sourceIds": [
-     "2-57-s2"
+     "2-54-s2"
     ]
    },
    {
     "id": "f3",
     "text": "Vietnam is seeking to conclude a trade agreement with the US as soon as possible to mitigate the impact.",
     "sourceIds": [
-     "2-57-s1"
+     "2-54-s1"
     ]
    },
    {
     "id": "f4",
     "text": "Taiwan expects its previously agreed 15% tariff rate to remain unchanged despite the new announcements.",
     "sourceIds": [
-     "2-57-s1"
+     "2-54-s1"
     ]
    },
    {
     "id": "f5",
     "text": "The new tariffs will not take effect until after a public hearing scheduled for January 25.",
     "sourceIds": [
-     "2-57-s1"
+     "2-54-s1"
     ]
    }
   ],
   "sources": [
    {
-    "id": "2-57-s1",
+    "id": "2-54-s1",
     "outlet": "CNA",
     "title": "Asian economies respond to Trump's new tariffs",
     "url": "https://www.channelnewsasia.com/asia/asian-economies-respond-trump-new-tariffs-6583496",
@@ -4896,7 +4676,7 @@
     "via": "NewsAPI.ai"
    },
    {
-    "id": "2-57-s2",
+    "id": "2-54-s2",
     "outlet": "Yahoo News",
     "title": "China warns of 'necessary measures' after new US tariffs",
     "url": "https://sg.news.yahoo.com/china-warns-necessary-measures-us-095333671.html",
@@ -4912,7 +4692,7 @@
   }
  },
  {
-  "id": "2-58",
+  "id": "2-55",
   "day": "2026-11-27",
   "thread": "c394",
   "headline": "Nvidia Halts Chip Shipments to Four Southeast Asian Nations",
@@ -4940,34 +4720,34 @@
     "id": "f1",
     "text": "Nvidia has instructed partners like Dell and Supermicro to stop shipping servers to Singapore, Malaysia, Thailand, and Indonesia.",
     "sourceIds": [
-     "2-58-s2"
+     "2-55-s2"
     ]
    },
    {
     "id": "f2",
     "text": "The halt is intended to comply with new US export controls designed to prevent Chinese developers from accessing AI chips via cloud providers.",
     "sourceIds": [
-     "2-58-s2"
+     "2-55-s2"
     ]
    },
    {
     "id": "f3",
     "text": "Nvidia's Singapore subsidiary recorded US$104 billion in revenue in 2025.",
     "sourceIds": [
-     "2-58-s2"
+     "2-55-s2"
     ]
    },
    {
     "id": "f4",
     "text": "Singapore authorities stated they have investigated allegations of chip diversion and enforced laws where violations were found.",
     "sourceIds": [
-     "2-58-s1"
+     "2-55-s1"
     ]
    }
   ],
   "sources": [
    {
-    "id": "2-58-s1",
+    "id": "2-55-s1",
     "outlet": "The Straits Times",
     "title": "Singapore did its part in this Nvidia chips controversy",
     "url": "https://www.straitstimes.com/opinion/singapore-did-its-part-in-this-nvidia-chips-controversy",
@@ -4977,7 +4757,7 @@
     "paywall": true
    },
    {
-    "id": "2-58-s2",
+    "id": "2-55-s2",
     "outlet": "CNA",
     "title": "Nvidia halts chip shipments to southeast Asia",
     "url": "https://www.channelnewsasia.com/asia/nvidia-halts-chip-shipments-southeast-asia-6584351",
@@ -4993,7 +4773,407 @@
   }
  },
  {
+  "id": "2-56",
+  "day": "2026-11-27",
+  "thread": "c411",
+  "headline": "SAP considers cutting 10,000 jobs in AI restructuring",
+  "trust": "Developing",
+  "topics": [
+   "Tech",
+   "Jobs"
+  ],
+  "entities": [
+   "SAP"
+  ],
+  "summary": [
+   {
+    "text": "SAP is weighing the elimination of at least 10,000 roles as it reorganizes its business around artificial intelligence. f1, f2",
+    "factIds": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "text": "The plan follows two executive board reorganizations in 2026, though final job numbers remain subject to labor talks. f3, f4",
+    "factIds": [
+     "f3",
+     "f4"
+    ]
+   }
+  ],
+  "backstory": "SAP's leadership is redesigning product development and sales after earlier attempts to introduce AI products faced problems.",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "SAP is preparing a plan to eliminate at least 10,000 positions, representing approximately 9% of its global workforce.",
+    "sourceIds": [
+     "2-56-s1",
+     "2-56-s2"
+    ]
+   },
+   {
+    "id": "f2",
+    "text": "The restructuring is part of an AI-first strategy led by CEO Christian Klein to embed AI tools into company applications.",
+    "sourceIds": [
+     "2-56-s1",
+     "2-56-s2"
+    ]
+   },
+   {
+    "id": "f3",
+    "text": "Two of SAP's six executive board members are scheduled to leave the company in March.",
+    "sourceIds": [
+     "2-56-s1",
+     "2-56-s2"
+    ]
+   },
+   {
+    "id": "f4",
+    "text": "The final number of job cuts may change following labor negotiations, as German employees have an employment guarantee through 2028.",
+    "sourceIds": [
+     "2-56-s2"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "2-56-s1",
+    "outlet": "Business Standard",
+    "title": "SAP Weighs Cutting at Least 10,000 Positions in AI Restructuring",
+    "url": "https://www.business-standard.com/companies/news/sap-weighs-cutting-at-least-10-000-positions-in-ai-restructuring-126112601550_1.html",
+    "snippet": "SAP is considering eliminating at least 10,000 positions as CEO Christian Klein pushes to reshape the software company around an AI-first strategy. | Image: Bloomberg SAP SE is preparing a plan to eliminate at least…",
+    "publishedAt": "2026-11-26T17:20:47Z",
+    "via": "NewsAPI.ai",
+    "paywall": true
+   },
+   {
+    "id": "2-56-s2",
+    "outlet": "The Straits Times",
+    "title": "SAP plans 10,000 job cuts in AI restructuring",
+    "url": "https://www.straitstimes.com/business/sap-weighs-cutting-at-least-10000-positions-in-ai-restructuring",
+    "snippet": "The cuts are not final and may change after labour talks; Germany's labour council has an employment guarantee through 2028, and SAP says it is still reviewing its organisation. SAP is preparing a plan to eliminate at…",
+    "publishedAt": "2026-11-26T22:31:20Z",
+    "via": "NewsAPI.ai",
+    "paywall": true
+   }
+  ],
+  "models": {
+   "writer": "gemini-3-flash-preview",
+   "critic": "qwen/qwen3.8-27b"
+  }
+ },
+ {
+  "id": "2-57",
+  "day": "2026-11-27",
+  "thread": "c424",
+  "headline": "South Korea raises interest rates amid semiconductor boom",
+  "trust": "Confirmed",
+  "topics": [
+   "Rates",
+   "Macro"
+  ],
+  "entities": [],
+  "summary": [
+   {
+    "text": "South Korea's central bank resumed its tightening cycle by raising rates to 3.25% to contain persistent inflation. f1, f3",
+    "factIds": [
+     "f1",
+     "f3"
+    ]
+   },
+   {
+    "text": "The bank also sharply increased growth outlooks for 2026 and 2027, citing a historic memory-chip boom driven by global AI demand. f2, f4",
+    "factIds": [
+     "f2",
+     "f4"
+    ]
+   }
+  ],
+  "backstory": "The rate hike follows a pause in October and comes as policymakers grapple with rising property prices in Seoul and supply pressures from Middle East conflicts.",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The Bank of Korea raised its benchmark interest rate by 25 basis points to 3.25% on Nov 26.",
+    "sourceIds": [
+     "2-57-s1",
+     "2-57-s2"
+    ]
+   },
+   {
+    "id": "f2",
+    "text": "The central bank upgraded its 2027 growth forecast to 4.1%, up from a previous estimate of 2.9%.",
+    "sourceIds": [
+     "2-57-s1",
+     "2-57-s2"
+    ]
+   },
+   {
+    "id": "f3",
+    "text": "South Korea's inflation rate was 2.8% in October, remaining above the central bank's 2% target.",
+    "sourceIds": [
+     "2-57-s2"
+    ]
+   },
+   {
+    "id": "f4",
+    "text": "The 2026 growth forecast was increased to 3.9% from 3.3%.",
+    "sourceIds": [
+     "2-57-s1",
+     "2-57-s2"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "2-57-s1",
+    "outlet": "The Straits Times",
+    "title": "South Korea hikes rates as AI boom lifts growth",
+    "url": "https://www.straitstimes.com/business/south-korea-hikes-interest-rates-again-to-3-25-as-ai-boom-powers-growth-and-inflation",
+    "snippet": "Growth is beating expectations, but household spending is weak. The bank signalled more tightening may follow, with the median six-month rate outlook at 3.5%. The Bank of Korea (BOK) resumed raising interest rates while…",
+    "publishedAt": "2026-11-26T05:05:05Z",
+    "via": "NewsAPI.ai",
+    "paywall": true
+   },
+   {
+    "id": "2-57-s2",
+    "outlet": "CNA",
+    "title": "South Korea's central bank raises rates, upgrades 2027 growth outlook",
+    "url": "https://www.channelnewsasia.com/business/south-koreas-central-bank-raises-rates-upgrades-2027-growth-outlook-6583476",
+    "snippet": "SEOUL, Nov 26 : The Bank of Korea raised its benchmark interest rate on Thursday, resuming its tightening cycle and upgrading its 2027 growth outlook to the fastest in six years amid a chip-driven export boom and…",
+    "publishedAt": "2026-11-26T02:04:59Z",
+    "via": "NewsAPI.ai"
+   }
+  ],
+  "models": {
+   "writer": "gemini-3-flash-preview",
+   "critic": "gemini-3.5-flash-lite"
+  }
+ },
+ {
+  "id": "2-58",
+  "day": "2026-11-27",
+  "thread": "c26",
+  "headline": "Oil prices rise on Houthi refinery strike and Hormuz mine reports",
+  "trust": "Developing",
+  "topics": [
+   "Energy",
+   "Commodities"
+  ],
+  "entities": [],
+  "summary": [
+   {
+    "text": "Crude prices climbed as reports of a Houthi strike on a major Saudi refinery and naval mines in the Strait of Hormuz revived supply disruption fears. f1, f2, f3",
+    "factIds": [
+     "f1",
+     "f2",
+     "f3"
+    ]
+   }
+  ],
+  "whatChanged": "Adds reports of naval mines in the Strait of Hormuz and specific Brent price increases.",
+  "backstory": "The Ras Tanura complex serves as a major export terminal for Saudi crude; the Saudi government has not yet commented on the reported attacks.",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "Brent crude futures rose 1.73% to $96.25 a barrel on Nov 26.",
+    "sourceIds": [
+     "2-58-s1"
+    ]
+   },
+   {
+    "id": "f2",
+    "text": "Yemen's Houthis claimed to have hit Ras Tanura, Saudi Arabia's largest oil refinery.",
+    "sourceIds": [
+     "2-58-s1"
+    ]
+   },
+   {
+    "id": "f3",
+    "text": "Iran reported that mines struck ships in the Strait of Hormuz, a critical oil transit point.",
+    "sourceIds": [
+     "2-58-s1"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "2-58-s1",
+    "outlet": "CNA",
+    "title": "Oil prices rise after mine strikes on ships revive supply concerns",
+    "url": "https://www.channelnewsasia.com/business/oil-prices-rise-after-mine-strikes-ships-revive-supply-concerns-6583906",
+    "snippet": "LONDON, Nov 26 : Crude oil prices rose $1 on Thursday, reversing earlier losses, after Yemen's Houthis said they hit Saudi Arabia's largest oil refinery and Iran said mines struck ships in the Strait of Hormuz, reviving…",
+    "publishedAt": "2026-11-26T14:52:53Z",
+    "via": "NewsAPI.ai"
+   }
+  ],
+  "models": {
+   "writer": "gemini-3-flash-preview",
+   "critic": "qwen/qwen3.8-27b"
+  }
+ },
+ {
   "id": "2-59",
+  "day": "2026-11-27",
+  "thread": "c550",
+  "headline": "US proposes 25% tariff on Indian goods to leverage trade deal",
+  "trust": "Developing",
+  "topics": [
+   "Macro"
+  ],
+  "entities": [
+   "Trump"
+  ],
+  "summary": [
+   {
+    "text": "The US is using a proposed 25% tariff as leverage to extract a trade deal from India, offering a reduced 17% rate as an incentive. f1, f3",
+    "factIds": [
+     "f1",
+     "f3"
+    ]
+   },
+   {
+    "text": "The proposed rates are designed to give India a marginal competitive edge over regional rivals like China and Vietnam. f2",
+    "factIds": [
+     "f2"
+    ]
+   }
+  ],
+  "whatChanged": "Adds specific USTR tariff percentages (25% vs 17%) and comparisons to regional competitors.",
+  "backstory": "The Indian government maintains that any trade deal must ensure a comparative advantage over neighboring competing nations.",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The USTR has proposed a 25% tariff on Indian goods, which could be reduced to 17% if a trade deal is reached.",
+    "sourceIds": [
+     "2-59-s1"
+    ]
+   },
+   {
+    "id": "f2",
+    "text": "Proposed tariffs for other nations include 18% for Bangladesh and 20% for China and Vietnam, contingent on trade pacts.",
+    "sourceIds": [
+     "2-59-s1"
+    ]
+   },
+   {
+    "id": "f3",
+    "text": "Indian trade experts describe the 17% offer as a 'bait' to secure one-sided trade concessions.",
+    "sourceIds": [
+     "2-59-s1"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "2-59-s1",
+    "outlet": "deccanherald.com",
+    "title": "Trump tariffs a ‘bait’ to secure one-sided trade deals, experts say",
+    "url": "https://www.deccanherald.com/business/trump-tariffs-a-bait-to-secure-one-sided-trade-deals-experts-say-4232846",
+    "snippet": "The new tariffs announced by the US is a coercive bait by the Donald Trump administration to extract one-sided trade deals from India and other countries, experts said..The office of the United States Trade…",
+    "publishedAt": "2026-11-26T21:49:22Z",
+    "via": "World News API"
+   }
+  ],
+  "models": {
+   "writer": "gemini-3-flash-preview",
+   "critic": "qwen/qwen3.8-27b"
+  }
+ },
+ {
+  "id": "2-60",
+  "day": "2026-11-27",
+  "thread": "c555",
+  "headline": "India orders front-of-pack warning labels and water safety checks",
+  "trust": "Developing",
+  "topics": [
+   "Policy",
+   "Consumer"
+  ],
+  "entities": [
+   "PepsiCo",
+   "Coca-Cola",
+   "Supreme Court",
+   "FSSAI"
+  ],
+  "summary": [
+   {
+    "text": "India's Supreme Court mandated strict front-of-pack labelling for harmful nutrients, rejecting a industry-favored plan for a single label. f1, f2",
+    "factIds": [
+     "f1",
+     "f2"
+    ]
+   }
+  ],
+  "backstory": "The labelling order impacts major players like PepsiCo and Nestle in a $100 billion industry, while water scrutiny follows concerns over tap water quality.",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The Supreme Court ordered separate red, hexagonal warning labels for high salt, sugar, and fat on the front of food packaging.",
+    "sourceIds": [
+     "2-60-s1",
+     "2-60-s2"
+    ]
+   },
+   {
+    "id": "f2",
+    "text": "FSSAI has four months to frame the labelling rules, and companies have one year to make them compulsory.",
+    "sourceIds": [
+     "2-60-s1"
+    ]
+   },
+   {
+    "id": "f3",
+    "text": "The food regulator found a sample of Bisleri bottled water unsafe due to the presence of potentially carcinogenic chemicals.",
+    "sourceIds": [
+     "2-60-s3"
+    ]
+   },
+   {
+    "id": "f4",
+    "text": "FSSAI issued a directive to intensify surveillance of the $3.5 billion packaged water industry.",
+    "sourceIds": [
+     "2-60-s3"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "2-60-s1",
+    "outlet": "Times of India",
+    "title": "Supreme Court sets timer for FSSAI, companies to implement warning labels",
+    "url": "https://timesofindia.indiatimes.com/india/supreme-court-sets-timer-for-fssai-companies-to-implement-warning-labels/articleshow/136203147.cms",
+    "snippet": "The Supreme Court has instructed the FSSAI to implement front-of-package labeling within four months. Companies will have one year to comply with these regulations after the notification. Labels will indicate high…",
+    "publishedAt": "2026-11-26T21:12:17Z",
+    "via": "World News API"
+   },
+   {
+    "id": "2-60-s2",
+    "outlet": "The Straits Times",
+    "title": "India court tightens food warning labels on packs",
+    "url": "https://www.straitstimes.com/asia/south-asia/indias-top-court-tightens-food-warning-labels-in-new-setback-for-industry",
+    "snippet": "Health activists called it a \"landmark development\", while the court said it was in \"larger public interest\" and demanded strict enforcement. NEW DELHI - India's top court ruled on Nov 26 that separate warning labels…",
+    "publishedAt": "2026-11-26T07:58:03Z",
+    "via": "NewsAPI.ai",
+    "paywall": true
+   },
+   {
+    "id": "2-60-s3",
+    "outlet": "Yahoo News",
+    "title": "India orders tougher surveillance of packaged water, scrutiny set to cover PepsiCo, Coca-Cola",
+    "url": "https://sg.news.yahoo.com/india-orders-tougher-surveillance-packaged-052757938.html",
+    "snippet": "NEW DELHI, Nov 26 (Reuters) - India needs to strengthen oversight and intensify surveillance of the packaged water industry, the food regulator has said in a confidential directive to all states, days after announcing…",
+    "publishedAt": "2026-11-26T05:44:20Z",
+    "via": "NewsAPI.ai",
+    "wire": "Reuters"
+   }
+  ],
+  "models": {
+   "writer": "gemini-3-flash-preview",
+   "critic": "gemini-3.5-flash-lite"
+  }
+ },
+ {
+  "id": "2-61",
   "day": "2026-11-27",
   "thread": "c382",
   "headline": "US chip curbs and distillation blocks slow Chinese AI development",
@@ -5026,41 +5206,41 @@
     "id": "f1",
     "text": "Z.AI has delayed the release of its GLM-5.5 flagship model, which was originally planned for November.",
     "sourceIds": [
-     "2-59-s1"
+     "2-61-s1"
     ]
    },
    {
     "id": "f2",
     "text": "Moonshot AI expects the interval between its major releases to double to a year or longer if it loses access to overseas computing power.",
     "sourceIds": [
-     "2-59-s1"
+     "2-61-s1"
     ]
    },
    {
     "id": "f3",
     "text": "US companies OpenAI and Anthropic have implemented safeguards against distillation, a technique used to train models using outputs from more capable ones.",
     "sourceIds": [
-     "2-59-s1"
+     "2-61-s1"
     ]
    },
    {
     "id": "f4",
     "text": "A US Commerce Department rule effective Nov 19 restricts Chinese access to advanced US chips in overseas data centers.",
     "sourceIds": [
-     "2-59-s1"
+     "2-61-s1"
     ]
    },
    {
     "id": "f5",
     "text": "The GLM-5.5 model is designed with approximately 3 trillion parameters.",
     "sourceIds": [
-     "2-59-s1"
+     "2-61-s1"
     ]
    }
   ],
   "sources": [
    {
-    "id": "2-59-s1",
+    "id": "2-61-s1",
     "outlet": "The Straits Times",
     "title": "US chip curbs, distillation crackdown threaten Chinese AI model development, sources say",
     "url": "https://www.straitstimes.com/asia/east-asia/us-chip-curbs-distillation-crackdown-threaten-chinese-ai-model-development-sources-say",
@@ -5076,7 +5256,7 @@
   }
  },
  {
-  "id": "2-60",
+  "id": "2-62",
   "day": "2026-11-27",
   "thread": "c444",
   "headline": "Altria and Japan Tobacco explore bids for Imperial Brands",
@@ -5102,39 +5282,39 @@
     "id": "f1",
     "text": "US tobacco group Altria is considering an all-cash bid for Imperial Brands and is in talks with a third party about a partial acquisition.",
     "sourceIds": [
-     "2-60-s1",
-     "2-60-s2",
-     "2-60-s3"
+     "2-62-s1",
+     "2-62-s2",
+     "2-62-s3"
     ]
    },
    {
     "id": "f2",
     "text": "Japan Tobacco is reportedly evaluating a potential acquisition of Imperial Brands, possibly with a partner.",
     "sourceIds": [
-     "2-60-s1",
-     "2-60-s2",
-     "2-60-s3"
+     "2-62-s1",
+     "2-62-s2",
+     "2-62-s3"
     ]
    },
    {
     "id": "f4",
     "text": "Shares in Imperial Brands rose between 13.8% and 17.6% following the reports, valuing the company at approximately £26 billion.",
     "sourceIds": [
-     "2-60-s1",
-     "2-60-s3"
+     "2-62-s1",
+     "2-62-s3"
     ]
    },
    {
     "id": "f5",
     "text": "Under UK rules, Altria has until Dec 24 to announce a firm intention to bid or walk away.",
     "sourceIds": [
-     "2-60-s2"
+     "2-62-s2"
     ]
    }
   ],
   "sources": [
    {
-    "id": "2-60-s1",
+    "id": "2-62-s1",
     "outlet": "CNA",
     "title": "US Marlboro maker Altria explores Imperial cash bid, possible carve-up",
     "url": "https://www.channelnewsasia.com/business/us-marlboro-maker-altria-explores-imperial-cash-bid-possible-carve-up-6585266",
@@ -5143,7 +5323,7 @@
     "via": "NewsAPI.ai"
    },
    {
-    "id": "2-60-s2",
+    "id": "2-62-s2",
     "outlet": "The Guardian",
     "title": "Marlboro maker Altria considering takeover bid for Imperial Brands",
     "url": "https://www.theguardian.com/business/2026/nov/26/marlboro-maker-altria-considering-takeover-bid-for-imperial-brands",
@@ -5152,7 +5332,7 @@
     "via": "Guardian"
    },
    {
-    "id": "2-60-s3",
+    "id": "2-62-s3",
     "outlet": "CNA",
     "title": "Marlboro maker Altria explores takeover of UK's Imperial Brands",
     "url": "https://www.channelnewsasia.com/business/marlboro-maker-altria-explores-takeover-uks-imperial-brands-6585266",
@@ -5168,7 +5348,7 @@
   }
  },
  {
-  "id": "2-61",
+  "id": "2-63",
   "day": "2026-11-27",
   "thread": "c498",
   "headline": "India targets 8 GWh battery boost as supply shifts hit margins",
@@ -5193,27 +5373,27 @@
     "id": "f1",
     "text": "India could add 7-8 gigawatt-hours of battery manufacturing capacity by December.",
     "sourceIds": [
-     "2-61-s1"
+     "2-63-s1"
     ]
    },
    {
     "id": "f2",
     "text": "Automakers face a potential 100-150 basis point hit to margins due to diversifying supply chains.",
     "sourceIds": [
-     "2-61-s1"
+     "2-63-s1"
     ]
    },
    {
     "id": "f3",
     "text": "Investments are coming from both beneficiaries of the production-linked incentive (PLI) scheme and outside applicants.",
     "sourceIds": [
-     "2-61-s1"
+     "2-63-s1"
     ]
    }
   ],
   "sources": [
    {
-    "id": "2-61-s1",
+    "id": "2-63-s1",
     "outlet": "BusinessLine",
     "title": "India eyes 7-8 GWh battery boost; supply diversification may cost 150 bps in margins",
     "url": "https://www.thehindubusinessline.com/economy/india-eyes-78-gwh-battery-boost-supply-diversification-may-cost-150-bps-in-margins/article71746298.ece",
@@ -5230,7 +5410,7 @@
   }
  },
  {
-  "id": "2-62",
+  "id": "2-64",
   "day": "2026-11-27",
   "thread": "c513",
   "headline": "Expedia to acquire Czech flight platform Kiwi.com",
@@ -5264,34 +5444,34 @@
     "id": "f1",
     "text": "Expedia Group agreed on Nov 25, 2026, to acquire the Czech-based flight booking platform Kiwi.com.",
     "sourceIds": [
-     "2-62-s1"
+     "2-64-s1"
     ]
    },
    {
     "id": "f2",
     "text": "The deal is expected to close in the first half of 2027.",
     "sourceIds": [
-     "2-62-s1"
+     "2-64-s1"
     ]
    },
    {
     "id": "f3",
     "text": "Kiwi.com generated €227 million in revenue in 2025, which was 20% below its 2023 peak.",
     "sourceIds": [
-     "2-62-s1"
+     "2-64-s1"
     ]
    },
    {
     "id": "f4",
     "text": "Financial terms of the acquisition were not disclosed.",
     "sourceIds": [
-     "2-62-s1"
+     "2-64-s1"
     ]
    }
   ],
   "sources": [
    {
-    "id": "2-62-s1",
+    "id": "2-64-s1",
     "outlet": "greyjournal.net",
     "title": "Expedia to Acquire Kiwi.com in Push Into European Flights",
     "url": "https://greyjournal.net/news/expedia-kiwi-com-acquisition",
@@ -5303,186 +5483,6 @@
   "models": {
    "writer": "gemini-3-flash-preview",
    "critic": "openai/gpt-oss-20b"
-  }
- },
- {
-  "id": "2-63",
-  "day": "2026-11-27",
-  "thread": "c424",
-  "headline": "South Korea raises interest rates amid semiconductor boom",
-  "trust": "Confirmed",
-  "topics": [
-   "Rates",
-   "Macro"
-  ],
-  "entities": [],
-  "summary": [
-   {
-    "text": "South Korea's central bank resumed its tightening cycle by raising rates to 3.25% to contain persistent inflation. f1, f3",
-    "factIds": [
-     "f1",
-     "f3"
-    ]
-   },
-   {
-    "text": "The bank also sharply increased growth outlooks for 2026 and 2027, citing a historic memory-chip boom driven by global AI demand. f2, f4",
-    "factIds": [
-     "f2",
-     "f4"
-    ]
-   }
-  ],
-  "backstory": "The rate hike follows a pause in October and comes as policymakers grapple with rising property prices in Seoul and supply pressures from Middle East conflicts.",
-  "facts": [
-   {
-    "id": "f1",
-    "text": "The Bank of Korea raised its benchmark interest rate by 25 basis points to 3.25% on Nov 26.",
-    "sourceIds": [
-     "2-63-s1",
-     "2-63-s2"
-    ]
-   },
-   {
-    "id": "f2",
-    "text": "The central bank upgraded its 2027 growth forecast to 4.1%, up from a previous estimate of 2.9%.",
-    "sourceIds": [
-     "2-63-s1",
-     "2-63-s2"
-    ]
-   },
-   {
-    "id": "f3",
-    "text": "South Korea's inflation rate was 2.8% in October, remaining above the central bank's 2% target.",
-    "sourceIds": [
-     "2-63-s2"
-    ]
-   },
-   {
-    "id": "f4",
-    "text": "The 2026 growth forecast was increased to 3.9% from 3.3%.",
-    "sourceIds": [
-     "2-63-s1",
-     "2-63-s2"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "id": "2-63-s1",
-    "outlet": "The Straits Times",
-    "title": "South Korea hikes rates as AI boom lifts growth",
-    "url": "https://www.straitstimes.com/business/south-korea-hikes-interest-rates-again-to-3-25-as-ai-boom-powers-growth-and-inflation",
-    "snippet": "Growth is beating expectations, but household spending is weak. The bank signalled more tightening may follow, with the median six-month rate outlook at 3.5%. The Bank of Korea (BOK) resumed raising interest rates while…",
-    "publishedAt": "2026-11-26T05:05:05Z",
-    "via": "NewsAPI.ai",
-    "paywall": true
-   },
-   {
-    "id": "2-63-s2",
-    "outlet": "CNA",
-    "title": "South Korea's central bank raises rates, upgrades 2027 growth outlook",
-    "url": "https://www.channelnewsasia.com/business/south-koreas-central-bank-raises-rates-upgrades-2027-growth-outlook-6583476",
-    "snippet": "SEOUL, Nov 26 : The Bank of Korea raised its benchmark interest rate on Thursday, resuming its tightening cycle and upgrading its 2027 growth outlook to the fastest in six years amid a chip-driven export boom and…",
-    "publishedAt": "2026-11-26T02:04:59Z",
-    "via": "NewsAPI.ai"
-   }
-  ],
-  "models": {
-   "writer": "gemini-3-flash-preview",
-   "critic": "gemini-3.5-flash-lite"
-  }
- },
- {
-  "id": "2-64",
-  "day": "2026-11-27",
-  "thread": "c555",
-  "headline": "India orders front-of-pack warning labels and water safety checks",
-  "trust": "Developing",
-  "topics": [
-   "Policy",
-   "Consumer"
-  ],
-  "entities": [
-   "PepsiCo",
-   "Coca-Cola",
-   "Supreme Court",
-   "FSSAI"
-  ],
-  "summary": [
-   {
-    "text": "India's Supreme Court mandated strict front-of-pack labelling for harmful nutrients, rejecting a industry-favored plan for a single label. f1, f2",
-    "factIds": [
-     "f1",
-     "f2"
-    ]
-   }
-  ],
-  "backstory": "The labelling order impacts major players like PepsiCo and Nestle in a $100 billion industry, while water scrutiny follows concerns over tap water quality.",
-  "facts": [
-   {
-    "id": "f1",
-    "text": "The Supreme Court ordered separate red, hexagonal warning labels for high salt, sugar, and fat on the front of food packaging.",
-    "sourceIds": [
-     "2-64-s1",
-     "2-64-s2"
-    ]
-   },
-   {
-    "id": "f2",
-    "text": "FSSAI has four months to frame the labelling rules, and companies have one year to make them compulsory.",
-    "sourceIds": [
-     "2-64-s1"
-    ]
-   },
-   {
-    "id": "f3",
-    "text": "The food regulator found a sample of Bisleri bottled water unsafe due to the presence of potentially carcinogenic chemicals.",
-    "sourceIds": [
-     "2-64-s3"
-    ]
-   },
-   {
-    "id": "f4",
-    "text": "FSSAI issued a directive to intensify surveillance of the $3.5 billion packaged water industry.",
-    "sourceIds": [
-     "2-64-s3"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "id": "2-64-s1",
-    "outlet": "Times of India",
-    "title": "Supreme Court sets timer for FSSAI, companies to implement warning labels",
-    "url": "https://timesofindia.indiatimes.com/india/supreme-court-sets-timer-for-fssai-companies-to-implement-warning-labels/articleshow/136203147.cms",
-    "snippet": "The Supreme Court has instructed the FSSAI to implement front-of-package labeling within four months. Companies will have one year to comply with these regulations after the notification. Labels will indicate high…",
-    "publishedAt": "2026-11-26T21:12:17Z",
-    "via": "World News API"
-   },
-   {
-    "id": "2-64-s2",
-    "outlet": "The Straits Times",
-    "title": "India court tightens food warning labels on packs",
-    "url": "https://www.straitstimes.com/asia/south-asia/indias-top-court-tightens-food-warning-labels-in-new-setback-for-industry",
-    "snippet": "Health activists called it a \"landmark development\", while the court said it was in \"larger public interest\" and demanded strict enforcement. NEW DELHI - India's top court ruled on Nov 26 that separate warning labels…",
-    "publishedAt": "2026-11-26T07:58:03Z",
-    "via": "NewsAPI.ai",
-    "paywall": true
-   },
-   {
-    "id": "2-64-s3",
-    "outlet": "Yahoo News",
-    "title": "India orders tougher surveillance of packaged water, scrutiny set to cover PepsiCo, Coca-Cola",
-    "url": "https://sg.news.yahoo.com/india-orders-tougher-surveillance-packaged-052757938.html",
-    "snippet": "NEW DELHI, Nov 26 (Reuters) - India needs to strengthen oversight and intensify surveillance of the packaged water industry, the food regulator has said in a confidential directive to all states, days after announcing…",
-    "publishedAt": "2026-11-26T05:44:20Z",
-    "via": "NewsAPI.ai",
-    "wire": "Reuters"
-   }
-  ],
-  "models": {
-   "writer": "gemini-3-flash-preview",
-   "critic": "gemini-3.5-flash-lite"
   }
  },
  {

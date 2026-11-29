@@ -4,7 +4,7 @@
   "2026-11-26",
   "2026-11-27"
  ],
- "generatedAt": "2026-11-29T10:37:15.096Z",
+ "generatedAt": "2026-11-29T10:50:20.232Z",
  "intake": {
   "2026-11-26": {
    "articles": 930,
@@ -35,7 +35,7 @@
   "fast: gemini-3.5-flash-lite (2), gemini-3.1-flash-lite (6)",
   "writer: gemini-3.6-flash (1), gemini-3.5-flash (2), gemini-3-flash-preview (14), openai/gpt-oss-120b (1)",
   "critic: openai/gpt-oss-120b (24), qwen/qwen3.8-27b (31), openai/gpt-oss-20b (27), allam-2-7b (15), gemini-3.5-flash-lite (6)",
-  "editor: openai/gpt-oss-120b (1), gemini-3-flash-preview (3)"
+  "editor: gemini-3.6-flash (2), gemini-3.5-flash (1), openai/gpt-oss-120b (1)"
  ],
  "usage": {
   "fast": {
@@ -56,8 +56,9 @@
    "gemini-3.5-flash-lite": 6
   },
   "editor": {
-   "openai/gpt-oss-120b": 1,
-   "gemini-3-flash-preview": 3
+   "gemini-3.6-flash": 2,
+   "gemini-3.5-flash": 1,
+   "openai/gpt-oss-120b": 1
   }
  },
  "evals": {
@@ -71,8 +72,8 @@
   "whatChangedRejected": 2
  },
  "cache": {
-  "hits": 0,
-  "misses": 133
+  "hits": 129,
+  "misses": 4
  },
  "note": "Each brief dated D covers news published on D-1. Free developer tiers: NewsAPI.ai, World News API, Guardian Open Platform, plus RBI and SEBI press releases."
 }
