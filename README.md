@@ -27,7 +27,7 @@ The replay is built once by a GitHub Action, not on Vercel:
 3. The action commits `data/replay/*.json`; Vercel redeploys on its own.
 
 Pipeline (`scripts/`): `pull.mjs` (NewsAPI.ai, World News API, Guardian, RBI and SEBI press releases) → `build-replay.mjs`
-(code filter + pre-cluster → Triage → Storyline across both days → Editor picks 6 + 2 spares per reader from headlines → Writer, 3 stories per call → Critic on a different model family + code number check → trust labels in code).
+(code filter + pre-cluster → Triage → Storyline across both days → shared pool of ~60 stories a day → Writer, 6 stories per call → Critic on a different model family + code number check → trust labels in code → Editor reranks each reader's top 20 and picks 6).
 Each role is pinned to one model per run, and every story records which model wrote and checked it; `meta.json` keeps the run's eval counts.
 Pulled articles and model answers are kept in the repo's private Actions cache (expires after 7 days), so a re-run reuses them.
 Full article text is only used inside the run. The repo stores our summaries plus each source's headline, snippet and link.

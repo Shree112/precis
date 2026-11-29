@@ -176,12 +176,15 @@ for (const c of [...toWrite.values()]) for (const o of candidates) if (o.thread 
 for (const day of DAYS) log(`${day}: writing ${[...toWrite.values()].filter((c) => c.day === day).length} of ${intake[day].stories} stories`);
 
 // ---------------------------------------------------------------- 5. Writer (batched) + Critic (in parallel)
-step(5, 'Writer, 3 stories per call; Critic checks every fact on a different model; code checks every number');
+step(5, `Writer, ${WRITER_BATCH} stories per call; Critic checks every fact on a different model; code checks every number`);
 const stories = [];
 const byKey = new Map();
 const evals = { storiesWritten: 0, storiesDropped: 0, facts: 0, factsRejected: 0, sentences: 0, sentencesDroppedCritic: 0, sentencesDroppedNumbers: 0, whatChangedRejected: 0 };
 const numbersIn = (t) => (t.match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map((n) => n.replace(/,/g, ''));
 const SRC_CHARS = Number(a['source-chars'] || 1500);
+// 6 stories per call keeps a ~60-a-day pool (~120 stories) inside one Flash model's 20 calls a day,
+// so the Writer stays on one model for the whole run.
+const WRITER_BATCH = Number(a['writer-batch'] || 6);
 let sn = 0;
 
 function sourcesFor(c) {
@@ -253,7 +256,7 @@ ${textOf(srcs)}`;
 for (const day of DAYS) {
   const dayList = [...toWrite.values()].filter((c) => c.day === day);
   const pending = [];
-  for (const batch of chunk(dayList, 3)) {
+  for (const batch of chunk(dayList, WRITER_BATCH)) {
     const parts = batch.map((c, i) => {
       const srcs = sourcesFor(c);
       const prev = stories.filter((s) => s.thread === c.thread && s.day < c.day).sort((p, q) => q.day.localeCompare(p.day))[0];
