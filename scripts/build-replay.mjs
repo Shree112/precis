@@ -28,7 +28,7 @@ const step = (n, s) => log(`\n== ${n}. ${s} ==`);
 const JUNK = /\/(sports?|cricket|football|entertainment|bollywood|hollywood|tv|movies?|music|lifestyle|fashion|astrology|horoscope|web-?stories|photos?|photogallery|videos?|gallery|religion|recipes?|travel|health-fitness|relationships)\//i;
 const JUNK_TITLE = /horoscope|\bIPL\b|box office|recipe|wordle|quiz of the day|live updates|LIVE:/i;
 // Paid market-research press releases ("X Market to Reach $Y Billion by 2035"): not news.
-const MARKET_PR = /\bmarket\b.{0,60}\b(size|forecast|projected|projecting|expected|estimated|to reach|to hit|to surpass|worth|valued|report|study|analysis|outlook|insights|CAGR)\b|\bCAGR\b|\bmarket (report|study|research)\b|(by|through|till) 20(2[8-9]|3\d)\b.*\bmarket\b|\bmarket\b.*(by|through) 20(2[8-9]|3\d)\b/i;
+const MARKET_PR = /\bmarket\b.{0,50}\b(projected|forecast|expected|estimated|set|poised|anticipated)?\s*to (reach|hit|surpass|cross|touch|exceed)\b.{0,30}(\$|usd|us\$|₹|billion|million|bn\b)|\bmarket\b.{0,40}\b(size|valued at|worth)\b.{0,30}(\$|usd|billion|million)|\bCAGR\b|\bmarket (research )?(report|study)\b|\breleases? .{0,40}market (report|study|analysis)\b/i;
 const chunk = (arr, n) => Array.from({ length: Math.ceil(arr.length / n) }, (_, i) => arr.slice(i * n, i * n + n));
 const canonical = (url) => { try { const u = new URL(url); return (u.hostname.replace(/^www\./, '') + u.pathname).replace(/\/$/, '').toLowerCase(); } catch { return url; } };
 
