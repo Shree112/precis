@@ -36,10 +36,10 @@ async function discover() {
 
 function pickGemini(list: string[]): string | undefined {
   if (process.env.GEMINI_MODEL && !dead.has(process.env.GEMINI_MODEL)) return process.env.GEMINI_MODEL;
-  const live = list.filter((id) => !dead.has(id));
-  if (live.includes('gemini-flash-latest')) return 'gemini-flash-latest';
+  const live = list.filter((id) => !dead.has(id) && !/latest$/.test(id));
   const flash = live.filter((id) => /flash/.test(id) && !/lite/.test(id)).sort((a, b) => ver(b) - ver(a) || Number(/preview/.test(a)) - Number(/preview/.test(b)));
-  return flash[0] ?? live[0];
+  const lite = live.filter((id) => /flash-lite/.test(id)).sort((a, b) => ver(b) - ver(a));
+  return flash[0] ?? lite[0] ?? live[0];
 }
 
 function pickGroq(list: string[]): string | undefined {
@@ -102,7 +102,7 @@ export async function complete(prompt: string, opts: { json?: boolean } = {}): P
         return { text, model };
       } catch (e) {
         err = e;
-        if (/ 404/.test(String((e as Error).message))) dead.add(model);
+        if (/ 404| 429/.test(String((e as Error).message))) dead.add(model);
       }
     }
   }

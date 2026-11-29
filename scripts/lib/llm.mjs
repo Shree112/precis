@@ -32,22 +32,25 @@ async function discover() {
       catalog.groq = (j.data ?? []).filter((m) => m.active !== false).map((m) => m.id).filter((id) => !/whisper|tts|guard|embed|vision|compound|playai|orpheus/.test(id));
     } catch (e) { log('could not list Groq models:', e.message); }
   }
-  log('models available:', JSON.stringify({ gemini: catalog.gemini.slice(0, 12), groq: catalog.groq.slice(0, 12) }));
+  log('models available:', JSON.stringify(catalog));
   return catalog;
 }
 
+// Free tier (Nov 2026): Pro models have no free quota; each Flash model gets ~5 RPM / 20 RPD;
+// Flash-Lite models ~15 RPM / 500 RPD. So: strongest Flash models for writing and editing,
+// rotating between them as each one's daily quota runs out; Flash-Lite for bulk triage.
 function pickGemini(list, tier) {
   const want = tier === 'fast' ? process.env.GEMINI_FAST_MODEL : process.env.GEMINI_MODEL;
   const ok = (id) => id && !dead.has(id) && (busyUntil.get(id) ?? 0) < Date.now();
   if (ok(want)) return want;
-  const live = list.filter(ok);
-  // Non-thinking 2.5 models answer in seconds; "latest" aliases think first and are often overloaded.
-  const prefs = tier === 'fast'
-    ? [/^gemini-2\.5-flash-lite$/, /^gemini-3\.1-flash-lite$/, /^gemini-flash-lite-latest$/, /flash-lite/, /^gemini-2\.5-flash$/, /flash/]
-    : [/^gemini-2\.5-flash$/, /^gemini-3-flash/, /^gemini-flash-latest$/, /^gemini-3\.1-flash-lite$/, /flash/];
-  for (const re of prefs) { const hit = live.find((id) => re.test(id)); if (hit) return hit; }
-  return live[0];
+  const live = list.filter(ok).filter((id) => !/latest$/.test(id));
+  const newestFirst = (ids) => [...ids].sort((a, b) => verOf(b) - verOf(a) || Number(/preview/.test(a)) - Number(/preview/.test(b)));
+  const lite = newestFirst(live.filter((id) => /flash-lite/.test(id)));
+  const flash = newestFirst(live.filter((id) => /flash/.test(id) && !/lite/.test(id)));
+  const order = tier === 'fast' ? [...lite, ...flash] : [...flash, ...lite];
+  return order[0] ?? list.find((id) => ok(id));
 }
+
 function pickGroq(list) {
   const want = process.env.GROQ_MODEL;
   const ok = (id) => id && !dead.has(id) && (busyUntil.get(id) ?? 0) < Date.now();
@@ -58,14 +61,26 @@ function pickGroq(list) {
   return live[0];
 }
 
+const noThinkCfg = new Set();
+function thinking(model) {
+  if (noThinkCfg.has(model)) return {};
+  if (/^gemini-2\.5/.test(model)) return { thinkingConfig: { thinkingBudget: 0 } };
+  if (/^gemini-[3-9]/.test(model) && !/lite/.test(model)) return { thinkingConfig: { thinkingLevel: 'low' } };
+  return {};
+}
+
 async function gemini(model, prompt) {
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: 'POST',
-    signal: AbortSignal.timeout(60000),
+    signal: AbortSignal.timeout(90000),
     headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
-    body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.2, responseMimeType: 'application/json', ...(/^gemini-2\.5-flash/.test(model) ? { thinkingConfig: { thinkingBudget: 0 } } : {}) } }),
+    body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.2, responseMimeType: 'application/json', ...thinking(model) } }),
   });
-  if (!r.ok) throw new Error(`gemini ${model} ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  if (!r.ok) {
+    const body = (await r.text()).slice(0, 400);
+    if (r.status === 400 && /thinking/i.test(body) && !noThinkCfg.has(model)) { noThinkCfg.add(model); return gemini(model, prompt); }
+    throw new Error(`gemini ${model} ${r.status}: ${body}`);
+  }
   const j = await r.json();
   return j?.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '';
 }
@@ -93,9 +108,11 @@ export async function askJson(prompt, { tier = 'smart', label = '' } = {}) {
   const cat = await discover();
   let err = new Error('Set GEMINI_API_KEY or GROQ_API_KEY');
   for (let i = 0; i < 8; i++) {
-    const g = process.env.GEMINI_API_KEY ? pickGemini(cat.gemini, tier) : undefined;
+    const g = process.env.GEMINI_API_KEY ? pickGemini(cat.gemini, tier === 'critic' ? 'fast' : tier) : undefined;
     const q = process.env.GROQ_API_KEY ? pickGroq(cat.groq) : undefined;
-    const [provider, model] = (i % 4 < 3 && g) || !q ? (g ? ['gemini', g] : []) : ['groq', q];
+    const groqFirst = tier === 'critic';
+    const useGemini = groqFirst ? (!q || i % 4 === 3) : ((i % 4 < 3 && g) || !q);
+    const [provider, model] = useGemini ? (g ? ['gemini', g] : q ? ['groq', q] : []) : ['groq', q];
     if (!model) { busyUntil.clear(); await sleep(15000); continue; }
     const wait = last + DELAY - Date.now();
     if (wait > 0) await sleep(wait);
@@ -109,7 +126,7 @@ export async function askJson(prompt, { tier = 'smart', label = '' } = {}) {
       err = e;
       const msg = String(e.message);
       log(`  ${label} ${provider}/${model} failed: ${msg.slice(0, 140)}`);
-      if (/ 404|not found|no longer avail|does not exist|decommissioned/i.test(msg)) dead.add(model);
+      if (/ 404|not found|no longer avail|does not exist|decommissioned|PerDay|per day|daily/i.test(msg)) dead.add(model);
       else if (/ 503| 429|RESOURCE_EXHAUSTED|UNAVAILABLE|overloaded|high demand|rate|timeout|aborted/i.test(msg)) busyUntil.set(model, Date.now() + 90000);
       if (i === 7) await sleep(15000);
     }

@@ -207,7 +207,7 @@ ${w.facts.map((f) => `${f.id}: ${f.text} (cites ${f.sourceIds?.join(', ')})`).jo
 
 ${texts}`;
   let crit;
-  try { crit = await askJson(critPrompt, { tier: 'smart', label: `critic ${c.key}` }); } catch (e) { log(`critic failed, dropping story ${c.title}`); continue; }
+  try { crit = await askJson(critPrompt, { tier: 'critic', label: `critic ${c.key}` }); } catch (e) { log(`critic failed, dropping story ${c.title}`); continue; }
   const ok = new Set((crit.facts ?? []).filter((f) => f.supported === true).map((f) => f.id));
   const facts = w.facts.filter((f) => ok.has(f.id) && (f.sourceIds ?? []).every((sid) => srcs.some((s) => s.sid === sid)));
   const factMap = new Map(facts.map((f) => [f.id, f]));
