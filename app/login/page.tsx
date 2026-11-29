@@ -1,15 +1,22 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { Suspense, useState } from 'react';
+import { GoogleButton } from '@/components/google';
 import { supabaseBrowser } from '@/lib/supabase/browser';
 
 const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
 
-export default function Login() {
+export default function LoginPage() {
+  return <Suspense><Login /></Suspense>;
+}
+
+function Login() {
   const router = useRouter();
-  const [mode, setMode] = useState<'signup' | 'signin'>('signup');
+  const sp = useSearchParams();
+  const saving = sp.get('next') === 'save';
+  const [mode, setMode] = useState<'signup' | 'signin'>(sp.get('mode') === 'signin' ? 'signin' : 'signup');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -46,30 +53,34 @@ export default function Login() {
 
   return (
     <>
-      <header className="top"><div className="wrap"><Link href="/" className="logo"><i />Précis</Link></div></header>
-      <main className="wrap stack" style={{ paddingTop: 28, maxWidth: 460 }}>
-        <h1>{mode === 'signup' ? 'Save your brief' : 'Welcome back'}</h1>
-        <p className="muted">{mode === 'signup' ? 'One email and password, so your profile, briefs and feedback are kept.' : 'Sign in to see your brief.'}</p>
+      <header className="top"><div className="wrap wide"><Link href="/" className="logo">Précis<i /></Link></div></header>
+      <main className="wrap stack" style={{ paddingTop: 72, maxWidth: 440, gap: 22 }}>
+        <div className="stack rise" style={{ gap: 10 }}>
+          <span className="eyebrow">{saving ? 'Your draft is ready' : mode === 'signup' ? 'Get started' : 'Welcome back'}</span>
+          <h1>{saving ? <>Save your <em>brief</em></> : mode === 'signup' ? <>Your morning, <em>distilled</em></> : <>Sign in to <em>Précis</em></>}</h1>
+          <p className="muted">{saving ? 'Sign in once and the profile Précis AI drafted for you is saved.' : mode === 'signup' ? 'Six stories before your first meeting. Set up in thirty seconds.' : 'Your brief is waiting.'}</p>
+        </div>
+        {sp.get('error') === 'google' && <p className="err">Google sign-in didn’t finish. Try again, or use email.</p>}
         {!configured ? (
           <p className="banner">Sign-in isn’t switched on for this deployment yet. You can still open Meera’s or James’s brief from the home page.</p>
         ) : (
-          <form className="card stack" onSubmit={submit}>
-            <label className="stack" style={{ gap: 4 }}><span className="small muted">Work email</span>
-              <input className="field" type="email" autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); setError(null); }} placeholder="you@company.com" />
-            </label>
-            <label className="stack" style={{ gap: 4 }}><span className="small muted">Password</span>
-              <input className="field" type="password" autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} value={password} onChange={(e) => { setPassword(e.target.value); setError(null); }} placeholder="At least 8 characters" />
-            </label>
-            {error && <p className="err">{error}</p>}
-            <button className="btn primary" disabled={busy}>{busy ? 'One moment…' : mode === 'signup' ? 'Create account' : 'Sign in'}</button>
-            <p className="small muted">
-              {mode === 'signup' ? 'Already have an account? ' : 'New here? '}
+          <div className="card stack rise d1" style={{ gap: 18 }}>
+            <GoogleButton className="btn primary lg" label="Continue with Google" />
+            <div className="row" style={{ gap: 12 }}><hr className="rule" style={{ flex: 1 }} /><span className="eyebrow">or with email</span><hr className="rule" style={{ flex: 1 }} /></div>
+            <form className="stack" style={{ gap: 12 }} onSubmit={submit}>
+              <input className="field" type="email" aria-label="Work email" autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); setError(null); }} placeholder="Work email" />
+              <input className="field" type="password" aria-label="Password" autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} value={password} onChange={(e) => { setPassword(e.target.value); setError(null); }} placeholder={mode === 'signup' ? 'Create a password (8+ characters)' : 'Password'} />
+              {error && <p className="err">{error}</p>}
+              <button className="btn" disabled={busy}>{busy ? 'One moment…' : mode === 'signup' ? 'Create account' : 'Sign in'}</button>
+            </form>
+            <p className="small muted" style={{ textAlign: 'center' }}>
+              {mode === 'signup' ? 'Already have an account? ' : 'New to Précis? '}
               <button type="button" className="linkbtn" onClick={() => { setMode(mode === 'signup' ? 'signin' : 'signup'); setError(null); }}>{mode === 'signup' ? 'Sign in' : 'Create an account'}</button>
             </p>
-          </form>
+          </div>
         )}
-        <p className="small">New here? <Link href="/onboarding">Try the AI-assisted setup first</Link>; no account needed until you save.</p>
-        <p className="tiny muted">Prototype: your profile and briefs are stored in Supabase and used only to build your brief.</p>
+        {!saving && <p className="small muted" style={{ textAlign: 'center' }}>Curious first? <Link href="/onboarding" className="linkbtn">Try the AI-assisted setup</Link>. No account needed until you save.</p>}
+        <p className="tiny muted" style={{ textAlign: 'center' }}>Prototype. Your profile and briefs are stored in Supabase and used only to build your brief.</p>
       </main>
     </>
   );

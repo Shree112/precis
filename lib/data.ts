@@ -4,7 +4,9 @@ import personasJson from '@/data/replay/personas.json';
 import metaJson from '@/data/replay/meta.json';
 import type { Brief, Persona, ReplayMeta, Story } from './types';
 
-export const stories = storiesJson as Story[];
+// Writer output sometimes leaves fact ids ("f4", "(f1, f2)") in the prose; citations are shown separately.
+const stripIds = (t: string) => t.replace(/\s*\[(?:f\d+(?:,\s*)?)+\]/g, '').replace(/\s*\((?:f\d+(?:,\s*)?)+\)/g, '').replace(/\s+f\d+(?:,\s*f\d+)*(?=[.,;]?\s*$|[.,;])/g, '').replace(/\s+([.,;])/g, '$1').trim();
+export const stories = (storiesJson as Story[]).map((s) => ({ ...s, summary: s.summary.map((x) => ({ ...x, text: stripIds(x.text) })) }));
 export const briefs = briefsJson as Brief[];
 export const personas = personasJson as Persona[];
 export const meta = metaJson as ReplayMeta;

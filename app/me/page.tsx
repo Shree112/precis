@@ -69,7 +69,7 @@ export default async function MyBrief({ searchParams }: { searchParams: Promise<
           if (!s) return null;
           const seen = seenInRows(rows, s);
           return (
-            <div key={s.id} className="card stack" style={{ gap: 10 }}>
+            <div key={s.id} className="card story stack" style={{ gap: 12 }}>
               <Link href={`/s/${s.id}?me=1`} className="stack" style={{ gap: 10, textDecoration: 'none' }}>
                 <div className="row">
                   <span className="num">{i + 1}</span>
@@ -78,7 +78,7 @@ export default async function MyBrief({ searchParams }: { searchParams: Promise<
                   {seen && <span className="chip update">Update · in your {formatDay(seen.day)} brief</span>}
                 </div>
                 <h2>{s.headline}</h2>
-                <p className="why"><span aria-hidden="true" style={{ color: '#4b2fb3' }}>✦ </span>{item.why}</p>
+                <p className="why"><span aria-hidden="true" className="spark">✦ </span>{item.why}</p>
                 {seen ? (
                   <p className="changed"><b>New since {formatDay(seen.day)}:</b> {s.whatChanged ?? s.summary[0]?.text}</p>
                 ) : (
@@ -87,7 +87,7 @@ export default async function MyBrief({ searchParams }: { searchParams: Promise<
                     <p>{s.summary.map((x) => x.text).join(' ')}</p>
                   </>
                 )}
-                <p className="small" style={{ color: 'var(--red)', fontWeight: 600 }}>Sources, backstory and Ask Précis AI →</p>
+                <span className="more">Sources, backstory and Ask Précis AI</span>
               </Link>
               <Feedback storyId={s.id} />
             </div>

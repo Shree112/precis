@@ -30,7 +30,7 @@ export default async function EmailPage({ params, searchParams }: { params: Prom
           <h3>See it in a real inbox</h3>
           <SendBrief personaId={persona.id} day={day} />
         </div>
-        <iframe title="Email preview" srcDoc={html} style={{ width: '100%', height: 2300, border: '1px solid var(--line)', borderRadius: 14, background: '#faf8f8' }} />
+        <iframe title="Email preview" srcDoc={html} style={{ width: '100%', height: 2300, border: '1px solid var(--line2)', borderRadius: 18, background: '#e8e4f2' }} />
       </main>
       <Footer />
     </>

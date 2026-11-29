@@ -64,7 +64,7 @@ export default async function StoryPage({ params, searchParams }: { params: Prom
             <span className="small muted">{formatDay(story.day)}</span>
           </div>
           <h1>{story.headline}</h1>
-          {item && readerName && <p className="why"><span aria-hidden="true" style={{ color: '#4b2fb3' }}>✦ </span>{readerName === 'You' ? 'For you' : readerName}: {item.why}</p>}
+          {item && readerName && <p className="why"><span aria-hidden="true" className="spark">✦ </span>{readerName === 'You' ? 'For you' : readerName}: {item.why}</p>}
           {story.whatChanged && (
             <p className="changed"><b>{seen ? `New since you read it on ${formatDay(seen.day)}:` : 'What changed:'}</b> {story.whatChanged}{prev && <> · <Link href={`/s/${prev.id}${q}`}>see {formatDay(prev.day)}</Link></>}</p>
           )}
@@ -81,7 +81,7 @@ export default async function StoryPage({ params, searchParams }: { params: Prom
               return (
                 <p key={i} className="ink" style={{ fontSize: 17 }}>
                   {s.text}{' '}
-                  {refs.map((n) => <a key={n} href={`#src-${n}`} className="tiny" style={{ color: 'var(--red)', textDecoration: 'none' }}>[{n}]</a>)}
+                  {refs.map((n) => <a key={n} href={`#src-${n}`} className="tiny" style={{ color: 'var(--violet)', textDecoration: 'none' }}>[{n}]</a>)}
                 </p>
               );
             })}
@@ -138,9 +138,9 @@ export default async function StoryPage({ params, searchParams }: { params: Prom
         </section>
 
         {!persona && !mine && (
-          <section className="card stack" style={{ background: 'var(--ink)', borderColor: 'var(--ink)' }}>
-            <h2 style={{ color: '#fff' }}>Get your own 7:00 brief</h2>
-            <p style={{ color: '#d9dbe0' }}>Six stories picked for your company and watchlist, each with sources you can check. Setup takes two fields.</p>
+          <section className="card feature stack">
+            <h2>Get your own <em>7:00 brief</em></h2>
+            <p className="muted">Six stories picked for your company and watchlist, each with sources you can check. Setup takes two fields.</p>
             <div><Link className="btn primary" href="/login">Try it</Link></div>
           </section>
         )}
