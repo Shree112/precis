@@ -35,7 +35,7 @@ export default async function BriefPage({ params, searchParams }: { params: Prom
           <h1>Good morning, {first}. Your {budget}-minute brief.</h1>
           {intake && (
             <p className="small muted">
-              From <b className="ink">{intake.articles.toLocaleString('en-IN')}</b> articles across {intake.outlets} outlets → {intake.stories} checked stories → your {shown.length}.
+              From <b className="ink">{intake.articles.toLocaleString('en-IN')}</b> articles across {intake.outlets} outlets → {intake.stories} stories → {intake.checked ?? intake.stories} written and fact-checked → your {shown.length}.
             </p>
           )}
         </div>

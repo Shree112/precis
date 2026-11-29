@@ -17,7 +17,8 @@ export default function Home() {
         {intake && (
           <div className="card spread">
             <div><div className="kpi">{intake.articles.toLocaleString('en-IN')}</div><p className="small muted">articles read, {formatDay(latestDay)}</p></div>
-            <div><div className="kpi">{intake.stories}</div><p className="small muted">checked stories</p></div>
+            <div><div className="kpi">{intake.stories}</div><p className="small muted">distinct stories</p></div>
+            <div><div className="kpi">{intake.checked ?? intake.stories}</div><p className="small muted">written and fact-checked</p></div>
             <div><div className="kpi">6</div><p className="small muted">per executive</p></div>
           </div>
         )}

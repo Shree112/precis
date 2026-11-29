@@ -175,7 +175,7 @@ function count(role, model) {
 function mock(prompt, label) {
   if (label.startsWith('triage')) return { items: [...prompt.matchAll(/^(c\d+) \| (.+?) \|/gm)].map((m) => ({ id: m[1], keep: true, topics: /EV|auto|motor|Tata|Ola|Mahindra/i.test(m[2]) ? ['EV', 'Auto'] : ['Markets'], entities: [], importance: 3 })) };
   if (label.startsWith('storyline')) { const ids = [...prompt.matchAll(/^(c\d+) \|/gm)].map((m) => m[1]); return { groups: ids.length > 1 ? [[ids[0], ids[1]]] : [] }; }
-  if (label.startsWith('select')) return { items: [...prompt.matchAll(/^(k\d+) \|/gm)].slice(0, 8).map((m) => ({ id: m[1], why: 'Mock why line.', tag: 'Your sector' })) };
+  if (label.startsWith('editor')) return { items: [...prompt.matchAll(/^(\d-\d+) \|/gm)].slice(0, 6).map((m) => ({ storyId: m[1], why: 'Mock why line.', tag: 'Your sector' })) };
   if (label.startsWith('writer')) {
     const keys = [...prompt.matchAll(/^=== STORY (k\d+)/gm)].map((m) => m[1]);
     return { stories: keys.map((k) => ({ key: k, headline: `Mock headline ${k}`, facts: [{ id: 'f1', text: 'Mock fact.', sourceIds: ['s1'] }], summary: [{ text: 'Mock summary.', factIds: ['f1'] }], backstory: '', developing: false, whatChanged: null })) };

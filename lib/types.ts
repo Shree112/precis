@@ -73,7 +73,7 @@ export interface ReplayMeta {
   sample: boolean;
   days: string[];
   generatedAt: string;
-  intake: Record<string, { articles: number; outlets: number; stories: number; byFeed: Record<string, number>; filteredByCode?: number }>;
+  intake: Record<string, { articles: number; outlets: number; stories: number; byFeed: Record<string, number>; filteredByCode?: number; checked?: number }>;
   models: string[];
   note?: string;
   evals?: { storiesWritten: number; storiesDropped: number; facts: number; factsRejected: number; sentences: number; sentencesDroppedCritic: number; sentencesDroppedNumbers: number; whatChangedRejected: number };
