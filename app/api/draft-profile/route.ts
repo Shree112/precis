@@ -52,7 +52,7 @@ Return JSON only:
  "budgetMin": 2, 5 or 10 (busier, more senior roles get less),
  "note": "one sentence, max 120 characters, on why you suggested this, addressed to the reader"}`;
   try {
-    const r = await complete(prompt, { json: true, timeoutMs: 9000, budgetMs: 14000 });
+    const r = await complete(prompt, { json: true, timeoutMs: 9000, budgetMs: 14000, tier: 'fast' });
     const d = JSON.parse(r.text.trim().replace(/^```(?:json)?/, '').replace(/```$/, '')) as Partial<Draft>;
     const sectors = (d.sectors ?? []).filter((s) => (TOPICS as readonly string[]).includes(s)).slice(0, 6);
     const newsTypes = (d.newsTypes ?? []).filter((s) => (NEWS_TYPES as readonly string[]).includes(s)).slice(0, 4);

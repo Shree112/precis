@@ -7,7 +7,8 @@
 export interface LlmResult { text: string; model: string }
 
 let catalog: { gemini: string[]; groq: string[]; at: number } | null = null;
-const dead = new Set<string>();
+const deadUntil = new Map<string, number>();
+const dead = { has: (id: string) => (deadUntil.get(id) ?? 0) > Date.now(), add: (id: string, ms = 86_400_000) => { deadUntil.set(id, Date.now() + ms); } };
 const ver = (id: string) => Number((/(\d+(?:\.\d+)?)/.exec(id) ?? [0, 0])[1]);
 
 async function discover() {
@@ -34,12 +35,12 @@ async function discover() {
   return next;
 }
 
-function pickGemini(list: string[]): string | undefined {
+function pickGemini(list: string[], tier: 'fast' | 'smart' = 'smart'): string | undefined {
   if (process.env.GEMINI_MODEL && !dead.has(process.env.GEMINI_MODEL)) return process.env.GEMINI_MODEL;
   const live = list.filter((id) => !dead.has(id) && !/latest$/.test(id));
   const flash = live.filter((id) => /flash/.test(id) && !/lite/.test(id)).sort((a, b) => ver(b) - ver(a) || Number(/preview/.test(a)) - Number(/preview/.test(b)));
   const lite = live.filter((id) => /flash-lite/.test(id)).sort((a, b) => ver(b) - ver(a));
-  return flash[0] ?? lite[0] ?? live[0];
+  return tier === 'fast' ? lite[0] ?? flash[0] ?? live[0] : flash[0] ?? lite[0] ?? live[0];
 }
 
 function pickGroq(list: string[]): string | undefined {
@@ -53,13 +54,15 @@ function pickGroq(list: string[]): string | undefined {
 }
 
 async function gemini(model: string, prompt: string, json: boolean, ms = 20000): Promise<string> {
+  // Keep thinking short: these are quick editorial calls, and long thinking is what makes them slow.
+  const thinking = /gemini-2\.5/.test(model) ? { thinkingConfig: { thinkingBudget: 0 } } : /gemini-[3-9]/.test(model) ? { thinkingConfig: { thinkingLevel: 'low' } } : {};
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: 'POST',
     signal: AbortSignal.timeout(ms),
     headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY ?? '' },
     body: JSON.stringify({
       contents: [{ role: 'user', parts: [{ text: prompt }] }],
-      generationConfig: { temperature: 0.2, ...(json ? { responseMimeType: 'application/json' } : {}) },
+      generationConfig: { temperature: 0.2, ...thinking, ...(json ? { responseMimeType: 'application/json' } : {}) },
     }),
   });
   if (!r.ok) throw new Error(`gemini ${model} ${r.status}`);
@@ -91,13 +94,13 @@ export function llmConfigured(): boolean {
  * One answer from the first model that responds. `timeoutMs` caps each call and `budgetMs` caps
  * the whole attempt, so a busy free tier can't leave a page waiting: callers fall back instead.
  */
-export async function complete(prompt: string, opts: { json?: boolean; timeoutMs?: number; budgetMs?: number } = {}): Promise<LlmResult> {
+export async function complete(prompt: string, opts: { json?: boolean; timeoutMs?: number; budgetMs?: number; tier?: 'fast' | 'smart' } = {}): Promise<LlmResult> {
   const json = Boolean(opts.json);
   const deadline = Date.now() + (opts.budgetMs ?? 30000);
   const cat = await discover();
   let err: unknown = new Error('No model key configured');
   for (let i = 0; i < 3; i++) {
-    const g = process.env.GEMINI_API_KEY ? pickGemini(cat.gemini) ?? 'gemini-flash-latest' : undefined;
+    const g = process.env.GEMINI_API_KEY ? pickGemini(cat.gemini, opts.tier) ?? 'gemini-flash-latest' : undefined;
     const q = process.env.GROQ_API_KEY ? pickGroq(cat.groq) : undefined;
     const tries: [string, string | undefined][] = [['gemini', g], ['groq', q]];
     for (const [provider, model] of tries) {
@@ -110,7 +113,9 @@ export async function complete(prompt: string, opts: { json?: boolean; timeoutMs
         return { text, model };
       } catch (e) {
         err = e;
-        if (/ 404| 429/.test(String((e as Error).message))) dead.add(model);
+        const m = String((e as Error).message);
+        if (/ 404/.test(m)) dead.add(model);
+        else if (/ 429| 503/.test(m)) dead.add(model, 10 * 60_000);
       }
     }
   }
