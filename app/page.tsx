@@ -23,7 +23,13 @@ export default function Home() {
           </div>
         )}
 
-        <h2>Open a reader’s morning</h2>
+        <div className="card stack" style={{ background: 'var(--ink)', borderColor: 'var(--ink)', gap: 10 }}>
+          <h2 style={{ color: '#fff' }}>Get your own brief</h2>
+          <p style={{ color: '#d9dbe0' }}>Sign up, enter your designation and type of company, and an agent drafts your sectors and watchlist. Fix anything that’s off, and your brief is built from the same real news.</p>
+          <div><Link className="btn primary" href="/login">Create my brief</Link></div>
+        </div>
+
+        <h2>Or open a sample reader’s morning</h2>
         <div className="grid2">
           {personas.map((p) => (
             <div key={p.id} className="card stack" style={{ gap: 10 }}>
@@ -42,9 +48,9 @@ export default function Home() {
         </div>
 
         <div className="grid2">
-          <Link href="/onboarding" className="card link stack" style={{ gap: 6 }}>
+          <Link href="/login" className="card link stack" style={{ gap: 6 }}>
             <h3>Try onboarding</h3>
-            <p className="small">Two fields: company and role. An agent drafts the rest for you to confirm.</p>
+            <p className="small">Two fields: your designation and type of company. An agent drafts the rest for you to confirm.</p>
           </Link>
           <Link href="/about" className="card link stack" style={{ gap: 6 }}>
             <h3>What’s real, what’s mocked</h3>

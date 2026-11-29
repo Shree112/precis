@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { days, formatDay, meta, personas } from '@/lib/data';
+import { AuthNav } from './auth-nav';
 import type { Trust } from '@/lib/types';
 
 export function TrustChip({ trust, count }: { trust: Trust; count?: number }) {
@@ -27,6 +28,7 @@ export function TopBar({ persona, day, path }: { persona?: string; day?: string;
         ) : (
           <nav className="nav">
             <Link className="btn ghost" href="/about">About this prototype</Link>
+            <AuthNav />
           </nav>
         )}
       </div>

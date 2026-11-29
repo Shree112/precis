@@ -4,6 +4,9 @@ import { Ask, Feedback } from '@/components/client';
 import { Footer, SampleBanner, TopBar, TrustChip } from '@/components/ui';
 import { formatDay, getBrief, getPersona, getStory, independentOutlets, previousInThread, seenBefore, siteUrl, stories } from '@/lib/data';
 import { shareLink } from '@/lib/whatsapp';
+import { ensureUserBriefs, loadProfile, seenInRows } from '@/lib/reader';
+import { supabaseConfigured } from '@/lib/supabase/server';
+import type { BriefItem, Story } from '@/lib/types';
 
 export function generateStaticParams() {
   return stories.map((s) => ({ id: s.id }));
@@ -18,15 +21,28 @@ function time(iso: string) {
   return new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' });
 }
 
-export default async function StoryPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ u?: string }> }) {
+export default async function StoryPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ u?: string; me?: string }> }) {
   const { id } = await params;
-  const { u } = await searchParams;
+  const { u, me } = await searchParams;
   const story = getStory(id);
   if (!story) notFound();
   const persona = getPersona(u);
-  const item = persona ? getBrief(persona.id, story.day)?.items.find((i) => i.storyId === story.id) : undefined;
+  let item: BriefItem | undefined = persona ? getBrief(persona.id, story.day)?.items.find((i) => i.storyId === story.id) : undefined;
+  // A signed-in reader opening a story from their own brief.
+  let mine: { seen?: Story } | null = null;
+  if (!persona && me && supabaseConfigured()) {
+    const prof = await loadProfile();
+    if (prof?.profile) {
+      const rows = await ensureUserBriefs(prof.profile);
+      item = rows.find((r) => r.day === story.day)?.items.find((i) => i.storyId === story.id);
+      mine = { seen: seenInRows(rows, story) };
+    }
+  }
+  const readerName = persona ? persona.name.split(' ')[0] : mine ? 'You' : null;
+  const backHref = persona ? `/brief/${persona.id}?day=${story.day}` : mine ? `/me?day=${story.day}` : null;
+  const q = persona ? `?u=${persona.id}` : mine ? '?me=1' : '';
   const prev = previousInThread(story);
-  const seen = seenBefore(persona?.id, story);
+  const seen = mine ? mine.seen : seenBefore(persona?.id, story);
   const srcIndex = new Map(story.sources.map((s, i) => [s.id, i + 1]));
   const factSources = new Map(story.facts.map((f) => [f.id, f.sourceIds]));
   const readable = story.sources.find((s) => !s.paywall && !s.primary) ?? story.sources[0];
@@ -37,7 +53,7 @@ export default async function StoryPage({ params, searchParams }: { params: Prom
       <TopBar />
       <main className="wrap stack" style={{ paddingTop: 18 }}>
         <SampleBanner />
-        {persona && <Link href={`/brief/${persona.id}?day=${story.day}`} className="small muted">← {persona.name.split(' ')[0]}’s brief, {formatDay(story.day)}</Link>}
+        {backHref && <Link href={backHref} className="small muted">← {readerName === 'You' ? 'Your' : `${readerName}’s`} brief, {formatDay(story.day)}</Link>}
 
         <article className="card stack">
           <div className="row">
@@ -47,9 +63,9 @@ export default async function StoryPage({ params, searchParams }: { params: Prom
             <span className="small muted">{formatDay(story.day)}</span>
           </div>
           <h1>{story.headline}</h1>
-          {item && persona && <p className="why">{persona.name.split(' ')[0]}: {item.why}</p>}
+          {item && readerName && <p className="why">{readerName === 'You' ? 'For you' : readerName}: {item.why}</p>}
           {story.whatChanged && (
-            <p className="changed"><b>{seen ? `New since you read it on ${formatDay(seen.day)}:` : 'What changed:'}</b> {story.whatChanged}{prev && <> · <Link href={`/s/${prev.id}${persona ? `?u=${persona.id}` : ''}`}>see {formatDay(prev.day)}</Link></>}</p>
+            <p className="changed"><b>{seen ? `New since you read it on ${formatDay(seen.day)}:` : 'What changed:'}</b> {story.whatChanged}{prev && <> · <Link href={`/s/${prev.id}${q}`}>see {formatDay(prev.day)}</Link></>}</p>
           )}
           {seen && (
             <details>
@@ -88,7 +104,7 @@ export default async function StoryPage({ params, searchParams }: { params: Prom
             <a className="btn wa" href={shareLink(story, siteUrl())} target="_blank" rel="noopener noreferrer">Forward on WhatsApp</a>
             <span className="chip phase">Phase 2 preview</span>
           </div>
-          {persona && <Feedback storyId={story.id} personaId={persona.id} />}
+          {(persona || mine) && <Feedback storyId={story.id} personaId={persona?.id} />}
           <p className="tiny muted">Forward opens WhatsApp with the headline, two lines and a link to this page; you choose who gets it.</p>
         </section>
 
@@ -118,11 +134,11 @@ export default async function StoryPage({ params, searchParams }: { params: Prom
           ))}
         </section>
 
-        {!persona && (
+        {!persona && !mine && (
           <section className="card stack" style={{ background: 'var(--ink)', borderColor: 'var(--ink)' }}>
             <h2 style={{ color: '#fff' }}>Get your own 7:00 brief</h2>
             <p style={{ color: '#d9dbe0' }}>Six stories picked for your company and watchlist, each with sources you can check. Setup takes two fields.</p>
-            <div><Link className="btn primary" href="/onboarding">Try it</Link></div>
+            <div><Link className="btn primary" href="/login">Try it</Link></div>
           </section>
         )}
       </main>
