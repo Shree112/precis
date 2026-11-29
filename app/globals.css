@@ -290,9 +290,9 @@ html[data-theme='paper'] .card.feature { background: linear-gradient(135deg, #f1
 @media (max-width: 760px) { .navlink { display: none; } }
 
 /* ---------- WhatsApp (iPhone, light) ---------- */
-.wa-phone { width: 380px; max-width: 100%; margin: 0 auto; padding: 11px; border-radius: 58px; background: #1b1b1d; box-shadow: 0 0 0 1.5px #3a3a3e, 0 50px 90px -40px rgba(20, 15, 40, 0.55); }
-.wa-screen { position: relative; border-radius: 47px; overflow: hidden; background: #efeae2; display: flex; flex-direction: column; height: 760px; font-family: -apple-system, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #111b21; }
-.wa-phone.compact .wa-screen { height: 640px; }
+.wa-phone { width: min(380px, 100%); box-sizing: border-box; margin: 0 auto; padding: 11px; border-radius: 58px; background: #1b1b1d; box-shadow: 0 0 0 1.5px #3a3a3e, 0 50px 90px -40px rgba(20, 15, 40, 0.55); }
+.wa-screen { position: relative; border-radius: 47px; overflow: hidden; background: #efeae2; display: flex; flex-direction: column; min-height: 640px; font-family: -apple-system, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #111b21; }
+
 .wa-status { height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0 34px; font-weight: 600; font-size: 15.5px; background: #f6f5f3; position: relative; }
 .wa-island { position: absolute; left: 50%; top: 11px; transform: translateX(-50%); width: 112px; height: 32px; border-radius: 20px; background: #000; }
 .wa-sys { display: inline-flex; gap: 5px; align-items: center; fill: #111; color: #111; }
@@ -341,3 +341,37 @@ h2.big { font-size: clamp(32px, 4vw, 48px); line-height: 1.04; letter-spacing: -
 .updcard.faded { opacity: 0.55; transform: scale(0.97); }
 .updline { width: 1px; height: 22px; background: var(--line2); margin-left: 28px; }
 @media (max-width: 900px) { .features { grid-template-columns: 1fr; } .showcase { grid-template-columns: 1fr; gap: 28px; } .showcase.rev .upd { order: 2; } }
+
+/* ---------- Phones: nothing wider than the screen, and a shorter page ---------- */
+html, body { overflow-x: clip; }
+.heroGrid > *, .channels > *, .showcase > *, .sectionHead > *, .pgrid > *, .grid2 > *, .stack > * { min-width: 0; }
+.mailframe .mhead span { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .wrap { padding-left: 18px; padding-right: 18px; }
+  .hide-sm { display: none !important; }
+  .section { padding: 56px 0; }
+  .sectionHead { margin-bottom: 24px; gap: 12px; }
+  .hero { padding: 40px 0 36px; }
+  .cta { padding: 64px 0; }
+  /* Feature tiles and agents swipe sideways instead of stacking nine tall cards. */
+  .features, .agents { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; background: none; border: 0; border-radius: 0; margin: 0 -18px; padding: 0 18px 6px; scrollbar-width: none; }
+  .features::-webkit-scrollbar, .agents::-webkit-scrollbar { display: none; }
+  .feature, .agents .a { flex: 0 0 78%; scroll-snap-align: start; border: 1px solid var(--line); border-radius: 16px; }
+  .swipe-hint { display: block !important; }
+  .wa-phone { padding: 8px; border-radius: 46px; }
+  .wa-screen { border-radius: 38px; min-height: 0; }
+  .wa-status { padding: 4px 22px 0 26px; height: 44px; font-size: 14px; }
+  .wa-island { width: 92px; height: 26px; top: 9px; }
+  .wa-actions { gap: 16px; }
+  .mailframe iframe { height: 520px; }
+  .stats .kpi { font-size: 36px; }
+  .stats > div { padding: 18px 14px; }
+  .showcase { gap: 22px; }
+  .film .chapters button { font-size: 0; }
+  .film .chapters button.on { font-size: 11.5px; flex: 3; white-space: nowrap; }
+  .film .stage { min-height: 470px; padding: 24px 18px; }
+  .film .scene { inset: 24px 18px; }
+}
+.show-sm { display: none !important; }
+@media (max-width: 760px) { .show-sm { display: block !important; } a.btn.show-sm { display: inline-flex !important; } }
+.swipe-hint { display: none; font-size: 12.5px; color: var(--muted); margin-top: 10px; }

@@ -77,7 +77,7 @@ ${meta(s, item.tag, seen)}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;background:#ffffff;border:1px solid ${LINE}">
 <tr><td style="background:#0f0f10;padding:22px 40px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-<td style="font-family:${SERIF};font-size:24px;font-weight:700;letter-spacing:-1px;color:#f4f2f8;line-height:1"><img src="${base}/mark-96.png" width="28" height="28" alt="" style="vertical-align:middle;margin-right:10px;border:1px solid #2a2a2e;border-radius:7px">Précis</td>
+<td style="font-family:${SERIF};font-size:24px;font-weight:700;letter-spacing:-1px;color:#f4f2f8;line-height:1;white-space:nowrap"><img src="${base}/mark-96.png" width="28" height="28" alt="" style="vertical-align:middle;margin-right:10px;border:1px solid #2a2a2e;border-radius:7px">Précis</td>
 <td align="right" style="font-family:${SANS};font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#9b98a3">${formatDay(brief.day)} · 7:00</td>
 </tr></table></td></tr>
 <tr><td style="height:3px;background:#d51254;line-height:3px;font-size:0">&nbsp;</td></tr>

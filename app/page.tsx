@@ -89,7 +89,7 @@ export default async function Landing() {
               <div className="signals rise d4"><span>Free while in preview</span><span>Thirty-second setup</span><span>Email &amp; WhatsApp at 7:00</span></div>
             </div>
             {lead && (
-              <div className="preview rise d2" aria-label={`${lead.name}'s brief`}>
+              <div className="preview rise d2 hide-sm" aria-label={`${lead.name}'s brief`}>
                 <span className="eyebrow">{formatDay(day)} · 7:00 · {lead.name}, {lead.role}</span>
                 {lead.stories.slice(0, 3).map((s, i) => (
                   <div key={s.id} className="pc">
@@ -132,6 +132,7 @@ export default async function Landing() {
                 </div>
               ))}
             </div>
+            <p className="swipe-hint">Swipe for all nine →</p>
           </div>
         </section>
 
@@ -143,7 +144,7 @@ export default async function Landing() {
                 <span className="ai" style={{ alignSelf: 'flex-start' }}><span aria-hidden="true">✦</span> Ask Précis AI</span>
                 <h2 className="big">An analyst on <em>every story</em>.</h2>
                 <p className="muted">Ask what a story means for your company, who else is exposed, or what happened before. The agent answers from that story’s sources only, cites them, and knows what was already in your brief.</p>
-                <div className="row" style={{ gap: 8 }}>{['Who else is affected?', 'What happened before this?', 'What should I watch next?'].map((q) => <span key={q} className="chip">{q}</span>)}</div>
+                <div className="row hide-sm" style={{ gap: 8 }}>{['Who else is affected?', 'What happened before this?', 'What should I watch next?'].map((q) => <span key={q} className="chip">{q}</span>)}</div>
               </div>
               <div className="chatmock">
                 <div className="cm-story"><span className="eyebrow">Story</span><p className="ink">{ask.headline}</p></div>
@@ -190,11 +191,12 @@ export default async function Landing() {
               <Link className="btn" href="/onboarding">✦ Try it with your own role</Link>
               <span className="small muted">No account needed until you save.</span>
             </div>
+            <p className="small muted show-sm" style={{ textAlign: 'center', marginTop: 14 }}>Or open a sample brief: {personas.map((p, i) => <span key={p.id}>{i ? ' · ' : ''}<Link href={`/brief/${p.id}?day=${day}`}>{p.name}</Link></span>)}</p>
           </div>
         </section>
 
         {/* Samples */}
-        <section className="section" id="samples">
+        <section className="section hide-sm" id="samples">
           <div className="wrap wide" style={{ paddingBottom: 0 }}>
             <div className="sectionHead">
               <div className="stack" style={{ gap: 14 }}><span className="eyebrow accent">Sample briefs · real news, {formatDay(day)}</span><h2>Same news.<br /><em>Different morning.</em></h2></div>
@@ -213,12 +215,13 @@ export default async function Landing() {
             </div>
             <div className="channels">
               {email && meera && (
-                <div className="mailframe">
+                <div className="mailframe hide-sm">
                   <div className="mhead"><span><b>Précis</b> &lt;brief@precis&gt;</span><span>To: {meera.name} · 7:00</span><span><b>{email.subject}</b></span></div>
                   <iframe title="Email preview" srcDoc={email.html} loading="lazy" />
                 </div>
               )}
               {wa && meera && <WhatsAppPhone text={wa.text} base={base} openHref={`/brief/${meera.id}?day=${day}`} compact />}
+              {meera && <Link className="btn show-sm" href={`/email/${meera.id}?day=${day}`} style={{ justifySelf: 'center' }}>See the 7:00 email →</Link>}
             </div>
           </div>
         </section>
@@ -235,6 +238,7 @@ export default async function Landing() {
                 <div key={name} className="a"><span className="eyebrow">0{i + 1}</span><b>{name}</b><p>{text}</p></div>
               ))}
             </div>
+            <p className="swipe-hint">Swipe through the six agents →</p>
           </div>
         </section>
 
