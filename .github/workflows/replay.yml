@@ -8,10 +8,6 @@ on:
         description: 'Brief dates, comma-separated (each covers news from the day before)'
         required: true
         default: '2026-11-26,2026-11-27'
-      max_write:
-        description: 'Stories written per day (more = more model calls)'
-        required: false
-        default: '30'
 
 permissions:
   contents: write
@@ -25,6 +21,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Restore pulled articles and model answers from earlier runs
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache
+          key: replay-${{ inputs.days }}-${{ github.run_id }}
+          restore-keys: |
+            replay-${{ inputs.days }}-
       - name: Pull articles (free developer tiers)
         env:
           NEWSAPI_AI_KEY: ${{ secrets.NEWSAPI_AI_KEY }}
@@ -35,7 +38,13 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: node scripts/build-replay.mjs --days "${{ inputs.days }}" --max-write "${{ inputs.max_write }}"
+        run: node scripts/build-replay.mjs --days "${{ inputs.days }}"
+      - name: Save pulled articles and model answers for the next run (even if this one failed)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .cache
+          key: replay-${{ inputs.days }}-${{ github.run_id }}
       - name: Commit the replay (summaries, headlines, snippets, links only)
         run: |
           git config user.name "precis-bot"

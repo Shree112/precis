@@ -68,6 +68,7 @@ export default async function StoryPage({ params, searchParams }: { params: Prom
             {story.trust === 'Confirmed' && `Confirmed: ${independent} independent sources agree. Copies of one wire story count once.`}
             {story.trust === 'Reported' && 'Reported: one source so far. We say so rather than guess.'}
             {story.trust === 'Developing' && 'Developing: details may change; check the latest before acting.'}
+            {story.models && ` Written by ${story.models.writer}; facts checked by ${story.models.critic}.`}
           </p>
         </article>
 

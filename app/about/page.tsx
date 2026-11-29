@@ -43,6 +43,19 @@ export default function About() {
           <p className="small">Full article text is used only while summarising. What’s stored and shown is our own summary plus each source’s headline, snippet and link, so readers go to the publisher for the full piece.</p>
         </section>
 
+        {meta.evals && (
+          <section className="card stack">
+            <h2>Quality checks on this replay</h2>
+            <div className="spread">
+              <div><div className="kpi">{meta.evals.storiesWritten}</div><p className="small muted">stories written</p></div>
+              <div><div className="kpi">{meta.evals.facts ? Math.round((100 * (meta.evals.facts - meta.evals.factsRejected)) / meta.evals.facts) : 0}%</div><p className="small muted">facts confirmed by the Critic</p></div>
+              <div><div className="kpi">{meta.evals.sentencesDroppedCritic + meta.evals.sentencesDroppedNumbers}</div><p className="small muted">sentences removed before you saw them</p></div>
+              <div><div className="kpi">{meta.evals.storiesDropped}</div><p className="small muted">stories dropped entirely</p></div>
+            </div>
+            <p className="small">The Critic runs on a different model family from the Writer, so the checker isn’t grading its own work. Separately, plain code removes any sentence whose numbers don’t appear in its cited sources ({meta.evals.sentencesDroppedNumbers} this run). Each role stays on one model for the whole run, so these numbers can be compared run to run.</p>
+          </section>
+        )}
+
         <section className="card stack">
           <h2>Edge cases handled</h2>
           <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>
@@ -53,7 +66,7 @@ export default function About() {
             <li>On a slow day the brief is shorter instead of padded.</li>
           </ul>
         </section>
-        {meta.models.length > 0 && <p className="tiny muted">Replay built {new Date(meta.generatedAt).toLocaleDateString('en-IN')} with: {meta.models.join(', ')}. {meta.note}</p>}
+        {meta.models.length > 0 && <p className="tiny muted">Replay built {new Date(meta.generatedAt).toLocaleDateString('en-IN')}. Models by role: {meta.models.join(' · ')}. {meta.note}</p>}
         <p><Link className="btn primary" href="/">Back to the readers</Link></p>
       </main>
       <Footer />

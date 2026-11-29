@@ -38,6 +38,8 @@ export interface Story {
   backstory: string;
   facts: Fact[];
   sources: Source[];
+  /** Which model wrote it and which one fact-checked it (replay runs only). */
+  models?: { writer: string; critic: string };
 }
 
 export interface Persona {
@@ -71,7 +73,8 @@ export interface ReplayMeta {
   sample: boolean;
   days: string[];
   generatedAt: string;
-  intake: Record<string, { articles: number; outlets: number; stories: number; byFeed: Record<string, number> }>;
+  intake: Record<string, { articles: number; outlets: number; stories: number; byFeed: Record<string, number>; filteredByCode?: number }>;
   models: string[];
   note?: string;
+  evals?: { storiesWritten: number; storiesDropped: number; facts: number; factsRejected: number; sentences: number; sentencesDroppedCritic: number; sentencesDroppedNumbers: number; whatChangedRejected: number };
 }
