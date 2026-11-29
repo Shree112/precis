@@ -2,16 +2,60 @@ import { log, sleep } from './util.mjs';
 
 /**
  * Model client for the replay pipeline. Gemini free tier first, Groq as fallback.
+ * Model names change often, so we ask each provider which models this key can use and
+ * pick the best match (override with GEMINI_MODEL / GEMINI_FAST_MODEL / GROQ_MODEL).
  * Calls are spaced out (LLM_DELAY_MS) to stay inside free-tier rate limits.
  */
-const MODELS = {
-  fast: process.env.GEMINI_FAST_MODEL || 'gemini-2.5-flash-lite',
-  smart: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
-  groq: process.env.GROQ_MODEL || 'llama-3.3-70b-versatile',
-};
 const DELAY = Number(process.env.LLM_DELAY_MS || 4500);
 export const used = new Set();
 let last = 0;
+const dead = new Set();
+let catalog;
+
+const verOf = (id) => Number((/(\d+(?:\.\d+)?)/.exec(id) || [0, 0])[1]);
+async function discover() {
+  if (catalog) return catalog;
+  catalog = { gemini: [], groq: [] };
+  if (process.env.GEMINI_API_KEY) {
+    try {
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000', { headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY } });
+      const j = await r.json();
+      catalog.gemini = (j.models ?? []).filter((m) => (m.supportedGenerationMethods ?? []).includes('generateContent')).map((m) => m.name.replace(/^models\//, ''))
+        .filter((id) => /^gemini/.test(id) && !/image|tts|audio|live|embedding|robotics|computer|native|exp|learnlm/.test(id));
+    } catch (e) { log('could not list Gemini models:', e.message); }
+  }
+  if (process.env.GROQ_API_KEY) {
+    try {
+      const r = await fetch('https://api.groq.com/openai/v1/models', { headers: { authorization: `Bearer ${process.env.GROQ_API_KEY}` } });
+      const j = await r.json();
+      catalog.groq = (j.data ?? []).filter((m) => m.active !== false).map((m) => m.id).filter((id) => !/whisper|tts|guard|embed|vision|compound|playai|orpheus/.test(id));
+    } catch (e) { log('could not list Groq models:', e.message); }
+  }
+  log('models available:', JSON.stringify({ gemini: catalog.gemini.slice(0, 12), groq: catalog.groq.slice(0, 12) }));
+  return catalog;
+}
+
+function pickGemini(list, tier) {
+  const want = tier === 'fast' ? process.env.GEMINI_FAST_MODEL : process.env.GEMINI_MODEL;
+  if (want && !dead.has(want)) return want;
+  const live = list.filter((id) => !dead.has(id));
+  const alias = tier === 'fast' ? ['gemini-flash-lite-latest', 'gemini-flash-latest'] : ['gemini-flash-latest'];
+  for (const a of alias) if (live.includes(a)) return a;
+  const isLite = (id) => /flash-lite/.test(id);
+  const isFlash = (id) => /flash/.test(id) && !isLite(id);
+  const stable = (ids) => [...ids.filter((id) => !/preview/.test(id)), ...ids.filter((id) => /preview/.test(id))];
+  const byVer = (ids) => [...ids].sort((x, y) => verOf(y) - verOf(x));
+  const order = tier === 'fast' ? [...stable(byVer(live.filter(isLite))), ...stable(byVer(live.filter(isFlash)))] : [...stable(byVer(live.filter(isFlash))), ...stable(byVer(live.filter(isLite)))];
+  return order[0];
+}
+function pickGroq(list) {
+  const want = process.env.GROQ_MODEL;
+  if (want && !dead.has(want)) return want;
+  const live = list.filter((id) => !dead.has(id));
+  const prefs = [/gpt-oss-120b/, /llama-4-maverick/, /kimi-k2/, /qwen3-32b/, /llama.*70b/, /gpt-oss-20b/, /llama-4-scout/, /llama/];
+  for (const re of prefs) { const hit = live.find((id) => re.test(id)); if (hit) return hit; }
+  return live[0];
+}
 
 async function gemini(model, prompt) {
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
@@ -24,11 +68,11 @@ async function gemini(model, prompt) {
   return j?.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '';
 }
 
-async function groq(prompt) {
+async function groq(model, prompt) {
   const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.GROQ_API_KEY}` },
-    body: JSON.stringify({ model: MODELS.groq, temperature: 0.2, response_format: { type: 'json_object' }, messages: [{ role: 'user', content: prompt }] }),
+    body: JSON.stringify({ model, temperature: 0.2, response_format: { type: 'json_object' }, messages: [{ role: 'user', content: prompt }] }),
   });
   if (!r.ok) throw new Error(`groq ${r.status}: ${(await r.text()).slice(0, 200)}`);
   const j = await r.json();
@@ -43,24 +87,27 @@ function parse(text) {
 /** Returns parsed JSON. tier: 'fast' (triage, grouping) or 'smart' (writing, checking, editing). */
 export async function askJson(prompt, { tier = 'smart', label = '' } = {}) {
   if (process.env.MOCK_LLM) return mock(prompt, label);
-  const attempts = [];
-  if (process.env.GEMINI_API_KEY) attempts.push(['gemini', MODELS[tier]], ['gemini', MODELS[tier]]);
-  if (process.env.GROQ_API_KEY) attempts.push(['groq', MODELS.groq], ['groq', MODELS.groq]);
-  if (!attempts.length) throw new Error('Set GEMINI_API_KEY or GROQ_API_KEY');
-  let err;
-  for (const [provider, model] of attempts) {
+  const cat = await discover();
+  let err = new Error('Set GEMINI_API_KEY or GROQ_API_KEY');
+  for (let i = 0; i < 6; i++) {
+    const g = process.env.GEMINI_API_KEY ? pickGemini(cat.gemini, tier) : undefined;
+    const q = process.env.GROQ_API_KEY ? pickGroq(cat.groq) : undefined;
+    const [provider, model] = i < 3 && g ? ['gemini', g] : q ? ['groq', q] : g ? ['gemini', g] : [];
+    if (!model) break;
     const wait = last + DELAY - Date.now();
     if (wait > 0) await sleep(wait);
     last = Date.now();
     try {
-      const text = provider === 'gemini' ? await gemini(model, prompt) : await groq(prompt);
+      const text = provider === 'gemini' ? await gemini(model, prompt) : await groq(model, prompt);
       const out = parse(text);
       used.add(model);
       return out;
     } catch (e) {
       err = e;
-      log(`  ${label} ${provider}/${model} failed: ${String(e.message).slice(0, 140)}`);
-      if (/429|RESOURCE_EXHAUSTED/.test(String(e.message))) await sleep(20000);
+      const msg = String(e.message);
+      log(`  ${label} ${provider}/${model} failed: ${msg.slice(0, 140)}`);
+      if (/ 404|not found|no longer avail|does not exist|decommissioned/i.test(msg)) dead.add(model);
+      else if (/429|RESOURCE_EXHAUSTED|rate/i.test(msg)) await sleep(20000);
     }
   }
   throw err;

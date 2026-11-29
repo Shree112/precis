@@ -76,7 +76,9 @@ log(`${articles.size} articles → ${clusterList.length} clusters`);
 // ---------------------------------------------------------------- 2b. Triage (agent 1)
 step('2b', 'Triage: keep business news, tag topics and entities');
 const triage = new Map();
+let triageFails = 0;
 for (const batch of chunk(clusterList, 120)) {
+  if (triageFails >= 2 && !triage.size) { log('Models are not answering; stopping without changing the replay.'); process.exit(1); }
   const lines = batch.map((c) => `${c.cid} | ${rep(c).title} | ${new Set(c.ids.map((id) => articles.get(id).outlet)).size} outlets`).join('\n');
   const prompt = `You triage news for an executive morning brief (India and Asia business focus).
 For each line (id | headline | outlets), decide:
@@ -91,11 +93,12 @@ ${lines}`;
   try {
     const r = await askJson(prompt, { tier: 'fast', label: 'triage' });
     for (const it of r.items ?? []) triage.set(it.id, it);
-  } catch (e) { log('triage batch failed:', e.message); }
+  } catch (e) { triageFails++; log('triage batch failed:', e.message); }
   log(`triage: ${triage.size}/${clusterList.length}`);
 }
 const kept = clusterList.filter((c) => { const t = triage.get(c.cid); return t?.keep && (t.importance ?? 0) >= 2; });
 log(`kept ${kept.length} clusters`);
+if (kept.length < 20) { log('Triage kept almost nothing (model problem?); stopping without changing the replay.'); process.exit(1); }
 
 // ---------------------------------------------------------------- 3. Storyline (agent 2)
 step(3, 'Storyline: merge clusters that are the same story, across both days');
@@ -269,6 +272,10 @@ ${list}`;
 }
 
 // ---------------------------------------------------------------- Output
+if (stories.length < 8 || briefs.length < DAYS.length * PERSONAS.length) {
+  log(`Only ${stories.length} stories and ${briefs.length} briefs: not overwriting the current replay.`);
+  process.exit(1);
+}
 const pickedIds = new Set(briefs.flatMap((b) => b.items.map((i) => i.storyId)));
 const keep = stories.filter((s) => pickedIds.has(s.id) || stories.some((o) => pickedIds.has(o.id) && o.thread === s.thread));
 for (const s of keep) delete s._score;

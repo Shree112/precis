@@ -1,41 +1,84 @@
-/** Tiny model client: Gemini first (free tier), Groq as fallback. Server-only. */
+/**
+ * Tiny model client: Gemini first (free tier), Groq as fallback. Server-only.
+ * Model names change often, so we ask each provider which models this key can use
+ * (cached per server instance). Override with GEMINI_MODEL / GROQ_MODEL.
+ */
 
 export interface LlmResult { text: string; model: string }
 
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
-const GROQ_MODEL = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
+let catalog: { gemini: string[]; groq: string[]; at: number } | null = null;
+const dead = new Set<string>();
+const ver = (id: string) => Number((/(\d+(?:\.\d+)?)/.exec(id) ?? [0, 0])[1]);
 
-async function gemini(prompt: string, json: boolean): Promise<LlmResult> {
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) throw new Error('no gemini key');
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`, {
+async function discover() {
+  if (catalog && Date.now() - catalog.at < 6 * 3600_000) return catalog;
+  const next = { gemini: [] as string[], groq: [] as string[], at: Date.now() };
+  if (process.env.GEMINI_API_KEY) {
+    try {
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000', { headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY } });
+      const j = await r.json();
+      next.gemini = (j.models ?? [])
+        .filter((m: { supportedGenerationMethods?: string[] }) => (m.supportedGenerationMethods ?? []).includes('generateContent'))
+        .map((m: { name: string }) => m.name.replace(/^models\//, ''))
+        .filter((id: string) => /^gemini/.test(id) && !/image|tts|audio|live|embedding|robotics|computer|native|exp|learnlm/.test(id));
+    } catch { /* fall back to defaults */ }
+  }
+  if (process.env.GROQ_API_KEY) {
+    try {
+      const r = await fetch('https://api.groq.com/openai/v1/models', { headers: { authorization: `Bearer ${process.env.GROQ_API_KEY}` } });
+      const j = await r.json();
+      next.groq = (j.data ?? []).map((m: { id: string }) => m.id).filter((id: string) => !/whisper|tts|guard|embed|vision|compound|playai|orpheus/.test(id));
+    } catch { /* fall back to defaults */ }
+  }
+  catalog = next;
+  return next;
+}
+
+function pickGemini(list: string[]): string | undefined {
+  if (process.env.GEMINI_MODEL && !dead.has(process.env.GEMINI_MODEL)) return process.env.GEMINI_MODEL;
+  const live = list.filter((id) => !dead.has(id));
+  if (live.includes('gemini-flash-latest')) return 'gemini-flash-latest';
+  const flash = live.filter((id) => /flash/.test(id) && !/lite/.test(id)).sort((a, b) => ver(b) - ver(a) || Number(/preview/.test(a)) - Number(/preview/.test(b)));
+  return flash[0] ?? live[0];
+}
+
+function pickGroq(list: string[]): string | undefined {
+  if (process.env.GROQ_MODEL && !dead.has(process.env.GROQ_MODEL)) return process.env.GROQ_MODEL;
+  const live = list.filter((id) => !dead.has(id));
+  for (const re of [/gpt-oss-120b/, /llama-4-maverick/, /kimi-k2/, /qwen3-32b/, /llama.*70b/, /gpt-oss-20b/, /llama/]) {
+    const hit = live.find((id) => re.test(id));
+    if (hit) return hit;
+  }
+  return live[0];
+}
+
+async function gemini(model: string, prompt: string, json: boolean): Promise<string> {
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+    headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY ?? '' },
     body: JSON.stringify({
       contents: [{ role: 'user', parts: [{ text: prompt }] }],
       generationConfig: { temperature: 0.2, ...(json ? { responseMimeType: 'application/json' } : {}) },
     }),
   });
-  if (!r.ok) throw new Error(`gemini ${r.status}`);
+  if (!r.ok) throw new Error(`gemini ${model} ${r.status}`);
   const j = await r.json();
   const text = j?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? '').join('') ?? '';
   if (!text) throw new Error('gemini empty');
-  return { text, model: GEMINI_MODEL };
+  return text;
 }
 
-async function groq(prompt: string, json: boolean): Promise<LlmResult> {
-  const key = process.env.GROQ_API_KEY;
-  if (!key) throw new Error('no groq key');
+async function groq(model: string, prompt: string, json: boolean): Promise<string> {
   const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
-    headers: { 'content-type': 'application/json', authorization: `Bearer ${key}` },
-    body: JSON.stringify({ model: GROQ_MODEL, temperature: 0.2, messages: [{ role: 'user', content: prompt }], ...(json ? { response_format: { type: 'json_object' } } : {}) }),
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.GROQ_API_KEY}` },
+    body: JSON.stringify({ model, temperature: 0.2, messages: [{ role: 'user', content: prompt }], ...(json ? { response_format: { type: 'json_object' } } : {}) }),
   });
-  if (!r.ok) throw new Error(`groq ${r.status}`);
+  if (!r.ok) throw new Error(`groq ${model} ${r.status}`);
   const j = await r.json();
   const text = j?.choices?.[0]?.message?.content ?? '';
   if (!text) throw new Error('groq empty');
-  return { text, model: GROQ_MODEL };
+  return text;
 }
 
 export function llmConfigured(): boolean {
@@ -44,13 +87,22 @@ export function llmConfigured(): boolean {
 
 export async function complete(prompt: string, opts: { json?: boolean } = {}): Promise<LlmResult> {
   const json = Boolean(opts.json);
-  try {
-    return await gemini(prompt, json);
-  } catch (e) {
-    try {
-      return await groq(prompt, json);
-    } catch {
-      throw e;
+  const cat = await discover();
+  let err: unknown = new Error('No model key configured');
+  for (let i = 0; i < 3; i++) {
+    const g = process.env.GEMINI_API_KEY ? pickGemini(cat.gemini) ?? 'gemini-flash-latest' : undefined;
+    const q = process.env.GROQ_API_KEY ? pickGroq(cat.groq) : undefined;
+    const tries: [string, string | undefined][] = [['gemini', g], ['groq', q]];
+    for (const [provider, model] of tries) {
+      if (!model) continue;
+      try {
+        const text = provider === 'gemini' ? await gemini(model, prompt, json) : await groq(model, prompt, json);
+        return { text, model };
+      } catch (e) {
+        err = e;
+        if (/ 404/.test(String((e as Error).message))) dead.add(model);
+      }
     }
   }
+  throw err;
 }
