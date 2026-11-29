@@ -1,30 +1,77 @@
 {
- "sample": true,
+ "sample": false,
  "days": [
   "2026-11-26",
   "2026-11-27"
  ],
- "generatedAt": "2026-11-29T08:30:00Z",
+ "generatedAt": "2026-11-29T10:21:19.703Z",
  "intake": {
   "2026-11-26": {
-   "articles": 1184,
-   "outlets": 61,
-   "stories": 152,
+   "articles": 929,
+   "outlets": 70,
+   "stories": 433,
    "byFeed": {
-    "sample": 1184
-   }
+    "NewsAPI.ai": 816,
+    "World News API": 86,
+    "Guardian": 22
+   },
+   "filteredByCode": 5,
+   "checked": 50
   },
   "2026-11-27": {
-   "articles": 1097,
-   "outlets": 58,
-   "stories": 147,
+   "articles": 925,
+   "outlets": 67,
+   "stories": 343,
    "byFeed": {
-    "sample": 1097
-   }
+    "NewsAPI.ai": 819,
+    "World News API": 86,
+    "Guardian": 17
+   },
+   "filteredByCode": 3,
+   "checked": 48
   }
  },
  "models": [
-  "sample (hand-written)"
+  "fast: gemini-3.1-flash-lite (11), gemini-3.5-flash-lite (3), gemini-3.1-flash-lite-preview (3), gemini-3.6-flash (2)",
+  "writer: gemini-3.6-flash (17), openai/gpt-oss-120b (2)",
+  "critic: openai/gpt-oss-120b (18), qwen/qwen3.8-27b (48), openai/gpt-oss-20b (30), gemini-3.5-flash-lite (5)",
+  "editor: openai/gpt-oss-120b (1), gemini-3.5-flash (3)"
  ],
- "note": "Sample data with made-up companies, so the app works before the real pull. Replaced by running the \"Build replay\" GitHub Action."
+ "usage": {
+  "fast": {
+   "gemini-3.1-flash-lite": 11,
+   "gemini-3.5-flash-lite": 3,
+   "gemini-3.1-flash-lite-preview": 3,
+   "gemini-3.6-flash": 2
+  },
+  "writer": {
+   "gemini-3.6-flash": 17,
+   "openai/gpt-oss-120b": 2
+  },
+  "critic": {
+   "openai/gpt-oss-120b": 18,
+   "qwen/qwen3.8-27b": 48,
+   "openai/gpt-oss-20b": 30,
+   "gemini-3.5-flash-lite": 5
+  },
+  "editor": {
+   "openai/gpt-oss-120b": 1,
+   "gemini-3.5-flash": 3
+  }
+ },
+ "evals": {
+  "storiesWritten": 101,
+  "storiesDropped": 12,
+  "facts": 338,
+  "factsRejected": 2,
+  "sentences": 228,
+  "sentencesDroppedCritic": 2,
+  "sentencesDroppedNumbers": 6,
+  "whatChangedRejected": 0
+ },
+ "cache": {
+  "hits": 0,
+  "misses": 143
+ },
+ "note": "Each brief dated D covers news published on D-1. Free developer tiers: NewsAPI.ai, World News API, Guardian Open Platform, plus RBI and SEBI press releases."
 }

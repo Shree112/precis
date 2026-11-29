@@ -3,18 +3,30 @@
   "id": "meera",
   "name": "Meera Iyer",
   "role": "COO",
-  "company": "Acme EV Parts",
+  "company": "an EV parts maker",
   "city": "Bengaluru",
   "budgetMin": 5,
   "sectors": [
    "EV",
+   "Auto",
    "Auto parts",
-   "Batteries"
+   "Batteries",
+   "Policy",
+   "Commodities"
   ],
   "watchlist": [
-   "Northstar Auto",
-   "Voltline Motors",
-   "Kavach Batteries"
+   "Tata Motors",
+   "Mahindra",
+   "Maruti Suzuki",
+   "Ola Electric",
+   "Ather Energy",
+   "TVS Motor",
+   "Bajaj Auto",
+   "Sona BLW",
+   "Uno Minda",
+   "Bosch",
+   "Exide",
+   "Amara Raja"
   ],
   "newsTypes": [
    "Deals",
@@ -28,17 +40,30 @@
   "id": "james",
   "name": "James Tan",
   "role": "Portfolio manager",
-  "company": "Asia equities fund",
+  "company": "an Asia equities fund",
   "city": "Singapore",
   "budgetMin": 5,
   "sectors": [
-   "Semiconductors",
+   "Markets",
    "Banks",
-   "Markets"
+   "Semiconductors",
+   "Tech",
+   "Rates",
+   "Macro",
+   "IPO"
   ],
   "watchlist": [
-   "Sunda Semiconductor",
-   "Harbour Bank"
+   "HDFC Bank",
+   "ICICI Bank",
+   "Reliance",
+   "Infosys",
+   "TCS",
+   "Adani",
+   "TSMC",
+   "DBS",
+   "Samsung",
+   "Alibaba",
+   "Tencent"
   ],
   "newsTypes": [
    "Earnings",

@@ -4,143 +4,142 @@
   "day": "2026-11-26",
   "items": [
    {
-    "storyId": "d1-oem",
-    "why": "Northstar is your top customer; Voltline is a rival.",
-    "tag": "Watchlist"
-   },
-   {
-    "storyId": "d1-subsidy",
-    "why": "Protects EV demand for your 2027 volumes.",
+    "storyId": "1-04",
+    "why": "Boosts EV adoption, raising demand for parts",
     "tag": "Your sector"
    },
    {
-    "storyId": "d1-lithium",
-    "why": "Could lower your pack costs if approved.",
-    "tag": "Your sector"
-   },
-   {
-    "storyId": "d1-steel",
-    "why": "Raises cost of your motor housings.",
-    "tag": "Your sector"
-   },
-   {
-    "storyId": "d1-rbi",
-    "why": "Affects your working-capital loan rate.",
+    "storyId": "1-23",
+    "why": "Higher PLI payouts improve order pipeline for EV parts",
     "tag": "Your market"
    },
    {
-    "storyId": "d1-ports",
-    "why": "Your imports land at these ports.",
-    "tag": "Outside your bubble"
-   }
-  ]
- },
- {
-  "personaId": "meera",
-  "day": "2026-11-27",
-  "items": [
-   {
-    "storyId": "d2-oem",
-    "why": "Top account at risk: Northstar picks your rival.",
-    "tag": "Watchlist"
-   },
-   {
-    "storyId": "d2-lithium",
-    "why": "Cuts your cell costs from 1 Jan.",
-    "tag": "Your sector"
-   },
-   {
-    "storyId": "d2-kavach",
-    "why": "A rival on your watchlist raises money.",
-    "tag": "Watchlist"
-   },
-   {
-    "storyId": "d2-steel",
-    "why": "Second rise; check your supplier contracts.",
-    "tag": "Your sector"
-   },
-   {
-    "storyId": "d2-talent",
-    "why": "Competition for your software hires.",
+    "storyId": "1-17",
+    "why": "Green steel price trends may affect component costs",
     "tag": "Your market"
    },
    {
-    "storyId": "d2-markets",
-    "why": "Market mood ahead of your supplier talks.",
-    "tag": "Outside your bubble"
+    "storyId": "1-43",
+    "why": "Transmission market growth signals more part orders",
+    "tag": "Your sector"
+   },
+   {
+    "storyId": "1-05",
+    "why": "Port terminal cuts import delays, eases working capital",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "1-37",
+    "why": "Market dip may tighten financing, impact working capital",
+    "tag": "Your market"
    }
-  ]
+  ],
+  "editorModel": "openai/gpt-oss-120b"
  },
  {
   "personaId": "james",
   "day": "2026-11-26",
   "items": [
    {
-    "storyId": "d1-sunda",
-    "why": "A top holding; guidance up.",
+    "storyId": "1-01",
+    "why": "Direct risk to portfolio via US tariffs on China and India.",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "1-20",
+    "why": "Triggers open selloff in Taiwan/Korea TSMC & Samsung peer exposure.",
     "tag": "Watchlist"
    },
    {
-    "storyId": "d1-harbour",
-    "why": "On your watchlist; credit risk rising.",
+    "storyId": "1-22",
+    "why": "Major Indian fintech IPO resumption affects market liquidity.",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "1-07",
+    "why": "Tech volatility impacts watchlist holdings like TSMC and Tencent.",
     "tag": "Watchlist"
    },
    {
-    "storyId": "d1-rbi",
-    "why": "Rates outlook for your India banks.",
-    "tag": "Your market"
-   },
-   {
-    "storyId": "d1-subsidy",
-    "why": "EV names in your universe benefit.",
-    "tag": "Your market"
-   },
-   {
-    "storyId": "d1-oem",
-    "why": "Voltline is in your mid-cap screen.",
-    "tag": "Your market"
-   },
-   {
-    "storyId": "d1-steel",
-    "why": "Input-cost pressure for autos.",
+    "storyId": "1-08",
+    "why": "Massive US megacap merger structure shift impacting global tech.",
     "tag": "Outside your bubble"
    }
-  ]
+  ],
+  "editorModel": "gemini-3.5-flash"
+ },
+ {
+  "personaId": "meera",
+  "day": "2026-11-27",
+  "items": [
+   {
+    "storyId": "2-61",
+    "why": "Higher Indian BEV share signals growing demand for EV parts.",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "2-96",
+    "why": "Competitor Uno Minda expanding auto component revenues.",
+    "tag": "Watchlist"
+   },
+   {
+    "storyId": "2-89",
+    "why": "Highlights production volume risks on component supplier contracts.",
+    "tag": "Your sector"
+   },
+   {
+    "storyId": "2-58",
+    "why": "Steel demand driving manganese market impacts raw material costs.",
+    "tag": "Your sector"
+   },
+   {
+    "storyId": "2-52",
+    "why": "Royal Enfield ₹1k cr EV expansion opens supplier opportunities.",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "2-63",
+    "why": "US proposes 25% tariff on Indian imports impacting exports.",
+    "tag": "Outside your bubble"
+   }
+  ],
+  "editorModel": "gemini-3.5-flash"
  },
  {
   "personaId": "james",
   "day": "2026-11-27",
   "items": [
    {
-    "storyId": "d2-harbour",
-    "why": "Moves your top holding: shares down ~6%.",
+    "storyId": "2-63",
+    "why": "Proposed 25% US tariff poses export risk to India holdings.",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "2-64",
+    "why": "7.6% Q2 GDP forecast signals continued strong Indian macro.",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "2-97",
+    "why": "MAS fund code update directly affects local fund structures.",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "2-69",
+    "why": "Proposed 20% US tariff threatens Singapore export exposure.",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "2-55",
+    "why": "US tech curbs impacting Chinese AI affect TSMC/Alibaba.",
     "tag": "Watchlist"
    },
    {
-    "storyId": "d2-markets",
-    "why": "Sets the tone before your open.",
-    "tag": "Your market"
-   },
-   {
-    "storyId": "d2-sunda",
-    "why": "A top holding adds capacity.",
-    "tag": "Watchlist"
-   },
-   {
-    "storyId": "d2-oem",
-    "why": "Voltline wins a large order.",
-    "tag": "Your market"
-   },
-   {
-    "storyId": "d2-kavach",
-    "why": "New listing in your sector to track.",
-    "tag": "Your market"
-   },
-   {
-    "storyId": "d2-lithium",
-    "why": "Tailwind for battery names.",
+    "storyId": "2-60",
+    "why": "Argentina bans money printing to curb hyperinflation.",
     "tag": "Outside your bubble"
    }
-  ]
+  ],
+  "editorModel": "gemini-3.5-flash"
  }
 ]
