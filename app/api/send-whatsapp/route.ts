@@ -3,7 +3,7 @@ import { formatDay, getStory, pickDay, siteUrl } from '@/lib/data';
 import { readerAsPersona, rowAsBrief } from '@/lib/me';
 import { ensureUserBriefs, loadProfile, seenInRows } from '@/lib/reader';
 import { buildWhatsApp } from '@/lib/whatsapp';
-import { normalisePhone, sendWhatsApp, whatsappConfigured } from '@/lib/whatsapp-send';
+import { normalisePhone, sendWhatsApp, storyLine, whatsappConfigured } from '@/lib/whatsapp-send';
 
 export const runtime = 'nodejs';
 
@@ -30,7 +30,7 @@ export async function POST(req: Request) {
   const msg = buildWhatsApp(persona, rowAsBrief(row, day), getStory, base, { seen: (s) => seenInRows(rows, s), link: (s) => `${base}/s/${s.id}?me=1` });
   const stories = (row?.items ?? []).slice(0, 6).map((it, i) => {
     const s = getStory(it.storyId);
-    return { line: s ? `${i + 1}) ${s.headline} (${s.trust}). ${it.why} ${base}/s/${s.id}` : '' };
+    return { line: s ? storyLine(i + 1, s.headline, s.trust, it.why, `${base}/s/${s.id}`) : '' };
   }).filter((x) => x.line);
 
   const r = await sendWhatsApp(to, { firstName: persona.name.split(' ')[0], dayLabel: formatDay(day), stories, text: msg.text });

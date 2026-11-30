@@ -21,16 +21,39 @@ export function normalisePhone(raw: string): string | null {
 
 export interface BriefForWhatsApp { firstName: string; dayLabel: string; stories: { line: string }[]; text: string }
 
+/** Fixed characters in the approved precis_brief template body, without its {{n}} slots. */
+const TEMPLATE_FIXED = 290;
+const TEMPLATE_MAX = 1024;
+
+/**
+ * One story as a single template line that fits the 1,024-character cap:
+ * "1) Headline (Confirmed). Why-you line precis-brief.vercel.app/s/id". The why-you line is
+ * dropped, then the headline shortened, when the line would not fit.
+ */
+export function storyLine(n: number, headline: string, trust: string, why: string, url: string, max = 110): string {
+  const link = url.replace(/^https?:\/\//, '');
+  const tail = ` (${trust}) ${link}`;
+  const withWhy = `${n}) ${headline} (${trust}). ${why} ${link}`.replace(/\s+/g, ' ');
+  if (withWhy.length <= max) return withWhy;
+  const room = max - `${n}) `.length - tail.length;
+  const h = headline.length <= room ? headline : `${headline.slice(0, Math.max(10, room - 3)).trimEnd()}...`;
+  return `${n}) ${h}${tail}`;
+}
+
 export async function sendWhatsApp(to: string, brief: BriefForWhatsApp): Promise<{ ok: true; id: string; mode: 'template' | 'text' } | { ok: false; error: string }> {
   const url = `https://graph.facebook.com/v21.0/${process.env.WHATSAPP_PHONE_ID}/messages`;
   const template = process.env.WHATSAPP_TEMPLATE;
-  const clean = (s: string) => s.replace(/\s+/g, ' ').trim().slice(0, 160);
+  const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
+  const name = clean(brief.firstName || 'there').slice(0, 30);
+  const date = clean(brief.dayLabel).slice(0, 20);
+  const perLine = Math.floor((TEMPLATE_MAX - TEMPLATE_FIXED - name.length - date.length - 6) / 6);
+  const lines = Array.from({ length: 6 }, (_, i) => clean(brief.stories[i]?.line ?? '') || 'No further story today.').map((l) => (l.length > perLine ? `${l.slice(0, perLine - 3).trimEnd()}...` : l));
   const body = template
     ? {
         messaging_product: 'whatsapp', to, type: 'template',
         template: {
           name: template, language: { code: process.env.WHATSAPP_TEMPLATE_LANG || 'en' },
-          components: [{ type: 'body', parameters: [brief.firstName || 'there', brief.dayLabel, ...Array.from({ length: 6 }, (_, i) => brief.stories[i]?.line ?? '—')].map((t) => ({ type: 'text', text: clean(t) })) }],
+          components: [{ type: 'body', parameters: [name, date, ...lines].map((t) => ({ type: 'text', text: t })) }],
         },
       }
     : { messaging_product: 'whatsapp', to, type: 'text', text: { preview_url: false, body: brief.text.slice(0, 4096) } };
@@ -47,6 +70,7 @@ export async function sendWhatsApp(to: string, brief: BriefForWhatsApp): Promise
       const code = Number(j?.error?.code);
       if (code === 131047 || /24 hours|re-engagement/i.test(msg)) return { ok: false, error: 'WhatsApp only delivers a free-form message within 24 hours of your last message to the Précis number. Send it “hi” first, then try again.' };
       if (code === 131030 || /not in allowed list|recipient phone number not in/i.test(msg)) return { ok: false, error: 'This number isn’t on the test list for the Précis WhatsApp number yet.' };
+      if (code === 132001 || /template name does not exist|not approved/i.test(msg)) return { ok: false, error: 'The Précis WhatsApp template is still being approved by Meta. Try again in a little while.' };
       return { ok: false, error: msg };
     }
     return { ok: true, id: String(j?.messages?.[0]?.id ?? ''), mode: template ? 'template' : 'text' };
