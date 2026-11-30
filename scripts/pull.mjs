@@ -33,6 +33,13 @@ const OUTLET_NAMES = {
 };
 const outletFor = (url, fallback) => OUTLET_NAMES[hostname(url)] || fallback || hostname(url);
 
+/** Byline from whatever a feed gives (array of names or objects, or a string); drops emails, links and junk. Max two names. */
+export function authorOf(raw) {
+  const list = (Array.isArray(raw) ? raw : [raw]).flatMap((a) => (typeof a === 'string' ? a.split(/\s*(?:,|;|\band\b|&)\s*/i) : [a?.name ?? ''])).map((s) => clean(String(s)).replace(/^by\s+/i, '').trim());
+  const ok = [...new Set(list.filter((s) => s.length >= 3 && s.length <= 40 && !/@|https?:|www\.|\.com|\d{3}/i.test(s) && /[a-z]/i.test(s)))];
+  return ok.length ? ok.slice(0, 2).join(' and ') : undefined;
+}
+
 // ---------- NewsAPI.ai (Event Registry): full text + event clusters ----------
 const NEWSAPI_QUERIES = [
   { name: 'India business', body: { categoryUri: 'news/Business', sourceLocationUri: 'http://en.wikipedia.org/wiki/India', lang: 'eng' }, pages: NEWSAPI_PAGES },
@@ -51,7 +58,7 @@ async function newsapiAi(day) {
       if (!r.ok) { log(`newsapi.ai ${q.name} p${page}: HTTP ${r.status}`); break; }
       const j = await r.json();
       const res = j?.articles?.results ?? [];
-      for (const x of res) out.push({ feed: 'NewsAPI.ai', outlet: outletFor(x.url, x.source?.title), title: clean(x.title), url: x.url, body: clean(x.body), publishedAt: x.dateTime, isDuplicate: Boolean(x.isDuplicate), eventUri: x.eventUri || undefined });
+      for (const x of res) out.push({ feed: 'NewsAPI.ai', outlet: outletFor(x.url, x.source?.title), title: clean(x.title), url: x.url, body: clean(x.body), publishedAt: x.dateTime, isDuplicate: Boolean(x.isDuplicate), eventUri: x.eventUri || undefined, author: authorOf(x.authors) });
       log(`newsapi.ai ${q.name} ${date} p${page}: ${res.length}`);
       if (page >= (j?.articles?.pages ?? 1)) break;
       await sleep(400);
@@ -75,7 +82,7 @@ async function worldNews(day) {
       if (!r.ok) { log(`worldnewsapi ${q.country} p${page}: HTTP ${r.status} (quota left: ${r.headers.get('x-api-quota-left')})`); break; }
       const j = await r.json();
       const res = j?.news ?? [];
-      for (const x of res) out.push({ feed: 'World News API', outlet: outletFor(x.url), title: clean(x.title), url: x.url, body: clean(x.text), summary: clean(x.summary), publishedAt: x.publish_date?.replace(' ', 'T') + 'Z' });
+      for (const x of res) out.push({ feed: 'World News API', outlet: outletFor(x.url), title: clean(x.title), url: x.url, body: clean(x.text), summary: clean(x.summary), publishedAt: x.publish_date?.replace(' ', 'T') + 'Z', author: authorOf(x.authors ?? x.author) });
       log(`worldnewsapi ${q.country} ${date} p${page}: ${res.length} (quota left: ${r.headers.get('x-api-quota-left')})`);
       if (res.length < 100) break;
       await sleep(1200);
@@ -93,12 +100,12 @@ async function guardian(day) {
   for (const section of ['business', 'technology', 'world']) {
     for (let page = 1; page <= (section === 'business' ? GUARDIAN_PAGES : 1); page++) {
       const u = new URL('https://content.guardianapis.com/search');
-      u.search = new URLSearchParams({ section, 'from-date': date, 'to-date': date, 'page-size': '50', page: String(page), 'show-fields': 'bodyText,trailText', 'api-key': key, ...(section === 'world' ? { q: 'India OR Asia OR China OR Singapore' } : {}) }).toString();
+      u.search = new URLSearchParams({ section, 'from-date': date, 'to-date': date, 'page-size': '50', page: String(page), 'show-fields': 'bodyText,trailText,byline', 'api-key': key, ...(section === 'world' ? { q: 'India OR Asia OR China OR Singapore' } : {}) }).toString();
       const r = await fetch(u);
       if (!r.ok) { log(`guardian ${section}: HTTP ${r.status}`); break; }
       const j = await r.json();
       const res = j?.response?.results ?? [];
-      for (const x of res) out.push({ feed: 'Guardian', outlet: 'The Guardian', title: clean(x.webTitle), url: x.webUrl, body: clean(x.fields?.bodyText), summary: clean(x.fields?.trailText), publishedAt: x.webPublicationDate });
+      for (const x of res) out.push({ feed: 'Guardian', outlet: 'The Guardian', title: clean(x.webTitle), url: x.webUrl, body: clean(x.fields?.bodyText), summary: clean(x.fields?.trailText), publishedAt: x.webPublicationDate, author: authorOf(x.fields?.byline) });
       log(`guardian ${section} ${date} p${page}: ${res.length}`);
       if (page >= (j?.response?.pages ?? 1)) break;
       await sleep(1100);

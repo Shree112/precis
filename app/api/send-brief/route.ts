@@ -3,6 +3,7 @@ import { sendMail } from '@/lib/mailer';
 import { getBrief, getPersona, getStory, pickDay, siteUrl } from '@/lib/data';
 import { renderEmail } from '@/lib/email';
 import { readerAsPersona, rowAsBrief } from '@/lib/me';
+import { timeLabel } from '@/lib/zones';
 import { ensureUserBriefs, loadProfile, seenInRows } from '@/lib/reader';
 
 export const runtime = 'nodejs';
@@ -27,7 +28,7 @@ export async function POST(req: Request) {
     const d = pickDay(body.day);
     const rows = await ensureUserBriefs(me.profile, d);
     const r = renderEmail(readerAsPersona(me.profile), rowAsBrief(rows.find((x) => x.day === d), d), getStory, siteUrl(), {
-      seen: (s) => seenInRows(rows, s), link: (s) => `${siteUrl()}/s/${s.id}?me=1`, openUrl: `${siteUrl()}/me?day=${d}`, time: (me.profile.delivery_time ?? '07:00').replace(/^0/, ''),
+      seen: (s) => seenInRows(rows, s), link: (s) => `${siteUrl()}/s/${s.id}?me=1`, openUrl: `${siteUrl()}/me?day=${d}`, time: timeLabel(me.profile.delivery_time),
     });
     mine = { ...r, to: me.email.toLowerCase() };
   }

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { AiBadge } from '@/components/ai';
 import { GoogleButton } from '@/components/google';
-import { Footer, TopBar, TrustChip } from '@/components/ui';
+import { Footer, TopBar, TrustChip, Byline, DaySwitch } from '@/components/ui';
 import { days, formatDay, getStory, independentOutlets, meta, pickDay } from '@/lib/data';
 import { coverageLabel } from '@/lib/geo';
 import { guestBriefs, guestProfile } from '@/lib/guest';
@@ -18,7 +18,7 @@ export default async function TryBrief({ searchParams }: { searchParams: Promise
   const profile = guestProfile((await cookies()).get('precis_guest')?.value);
   if (!profile) redirect('/onboarding');
   const sp = await searchParams;
-  const day = pickDay(sp.day);
+  const day = pickDay(sp.day, days[0]);
   const rows = await guestBriefs(profile, day);
   const all = rows.find((r) => r.day === day)?.items ?? [];
   const budget = BUDGETS.find((b) => String(b) === sp.budget) ?? profile.budget_min;
@@ -48,10 +48,8 @@ export default async function TryBrief({ searchParams }: { searchParams: Promise
           <div className="row" style={{ gap: 8 }}><AiBadge label="Picked by Précis AI Editor" /><span className="small muted">for {[...profile.sectors, ...profile.watchlist].slice(0, 6).join(' · ')}</span></div>
         </div>
 
+        <DaySwitch day={day} href={(d) => `/try?day=${d}&budget=${budget}`} />
         <div className="spread">
-          <nav className="seg" aria-label="Day">
-            {days.map((d) => <Link key={d} href={`/try?day=${d}&budget=${budget}`} className={d === day ? 'on' : ''}>{formatDay(d)}</Link>)}
-          </nav>
           <nav className="seg" aria-label="Reading time">
             {BUDGETS.map((b) => <Link key={b} href={`/try?day=${day}&budget=${b}`} className={b === budget ? 'on' : ''}>{b} min</Link>)}
           </nav>
@@ -70,6 +68,7 @@ export default async function TryBrief({ searchParams }: { searchParams: Promise
                 {seen && <span className="chip update">Update · in your {formatDay(seen.day)} brief</span>}
               </div>
               <h2>{s.headline}</h2>
+                <Byline story={s} />
               <p className="why"><span aria-hidden="true" className="spark">✦ </span>{item.why}</p>
               {seen ? <p className="changed"><b>New since {formatDay(seen.day)}</b>{s.whatChanged ?? s.summary[0]?.text}</p> : (
                 <>

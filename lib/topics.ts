@@ -14,9 +14,27 @@ export const SECTOR_WORDS: Record<string, string[]> = {
   Retail: ['retail', 'store', 'shopper', 'quick commerce', 'q-commerce', 'consumer demand'],
   'Real estate': ['real estate', 'realty', 'housing', 'property', 'reit', 'developer'],
   Aviation: ['airline', 'aviation', 'airport', 'indigo', 'air india', 'aircraft', 'flight'],
+  Fintech: ['fintech', 'payments', 'payment app', 'upi ', 'digital lending', 'neobank', 'wallet', 'paytm', 'phonepe', 'razorpay', 'npci', 'bnpl', 'buy now pay later'],
+  Insurance: ['insurance', 'insurer', 'irdai', 'reinsur', 'policyholder', 'lic ', 'life insurance', 'health insurance'],
+  Healthcare: ['healthcare', 'health care', 'hospital', 'medical device', 'diagnostic', 'clinic', 'patients', 'medtech', 'apollo hospitals'],
+  'Metals & mining': ['steel', 'aluminium', 'aluminum', 'copper', 'zinc', 'iron ore', 'mining', 'miner ', 'miners ', 'metals', 'coal india', 'hindalco', 'vedanta', 'tata steel', 'jsw steel', 'nmdc'],
+  Chemicals: ['chemical', 'agrochemical', 'fertiliser', 'fertilizer', 'petrochemical', 'pigment'],
+  Agriculture: ['agri', 'farm', 'crop ', 'crops ', 'kharif', 'rabi ', 'monsoon', 'msp ', 'sugar', 'rice ', 'wheat', 'foodgrain', 'food grain', 'fertiliser', 'fertilizer', 'tractor'],
+  Defence: ['defence', 'defense', 'military', 'armed forces', 'missile', 'fighter jet', 'hal ', 'bharat electronics', 'drdo', 'navy', 'warship', 'arms deal'],
+  'Shipping & ports': ['shipping', 'port ', 'ports ', 'container', 'vessel', 'freight rate', 'maritime', 'shipyard', 'tanker', 'adani ports', 'cargo', 'red sea'],
+  'Travel & hospitality': ['hotel', 'hospitality', 'tourism', 'tourist', 'travel', 'airline', 'airfare', 'makemytrip', 'resort', 'ihcl', 'indian hotels'],
 };
 /** Industries a reader picks. Event kinds (deals, earnings, market moves…) live in NEWS_TYPES instead. */
-export const SECTORS = ['EV', 'Auto', 'Auto parts', 'Batteries', 'Energy', 'Commodities', 'Banks', 'Semiconductors', 'Tech', 'AI', 'Internet', 'Advertising', 'Media', 'Logistics', 'Aviation', 'Telecom', 'Pharma', 'Consumer', 'Retail', 'Real estate', 'Infrastructure'] as const;
+export const SECTORS = ['EV', 'Auto', 'Auto parts', 'Batteries', 'Energy', 'Commodities', 'Metals & mining', 'Chemicals', 'Agriculture', 'Banks', 'Fintech', 'Insurance', 'Semiconductors', 'Tech', 'AI', 'Internet', 'Advertising', 'Media', 'Logistics', 'Shipping & ports', 'Aviation', 'Travel & hospitality', 'Telecom', 'Pharma', 'Healthcare', 'Consumer', 'Retail', 'Real estate', 'Infrastructure', 'Defence'] as const;
+
+/** Lower-case, punctuation to spaces, padded: so words match whole ("rice" never matches "price"). */
+export const norm = (s: string) => ` ${s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim()} `;
+/** Does this text (already passed through norm) contain the word or word-start? A trailing space in the word means whole word only. */
+export const hasWord = (hay: string, w: string) => {
+  const end = /[\s\-]$/.test(w);
+  const core = norm(w).trim();
+  return core ? hay.includes(` ${core}${end ? ' ' : ''}`) : false;
+};
 
 /** What kind of news: these happen inside any sector. */
 export const NEWS_TYPES = ['Deals', 'Earnings', 'Market moves', 'Economy', 'Policy', 'Regulation', 'Rates', 'Prices', 'IPOs', 'Funding', 'Filings', 'Leadership'] as const;
@@ -36,9 +54,6 @@ export const NEWS_TYPE_MATCH: Record<string, { topics: string[]; words: string[]
   Filings: { topics: [], words: ['filing', 'disclosure', 'exchange filing', 'annual report'] },
   Leadership: { topics: ['Jobs'], words: [' ceo', 'appoint', 'resign', 'chairman', 'managing director', 'steps down'] },
 };
-
-/** Times a reader can pick for the morning brief, in their own time zone. */
-export const DELIVERY_TIMES = ['05:00', '05:30', '06:00', '06:30', '07:00', '07:30', '08:00', '08:30', '09:00', '09:30', '10:00'] as const;
 
 export interface Profile {
   user_id: string;

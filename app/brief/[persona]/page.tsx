@@ -2,8 +2,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { AiBadge } from '@/components/ai';
 import { Feedback } from '@/components/client';
-import { Footer, SampleBanner, TopBar, TrustChip } from '@/components/ui';
-import { formatDay, getBrief, getPersona, getStory, independentOutlets, meta, personas, pickDay, seenBefore, storiesForBudget } from '@/lib/data';
+import { Footer, SampleBanner, TopBar, TrustChip, Byline, DaySwitch } from '@/components/ui';
+import { formatDay, getBrief, getPersona, getStory, independentOutlets, meta, personas, pickDay, seenBefore, storiesForBudget, firstDay } from '@/lib/data';
 
 export function generateStaticParams() {
   return personas.map((p) => ({ persona: p.id }));
@@ -16,7 +16,7 @@ export default async function BriefPage({ params, searchParams }: { params: Prom
   const sp = await searchParams;
   const persona = getPersona(pid);
   if (!persona) notFound();
-  const day = pickDay(sp.day);
+  const day = pickDay(sp.day, firstDay);
   const budget = BUDGETS.find((b) => String(b) === sp.budget) ?? persona.budgetMin;
   const brief = getBrief(persona.id, day);
   const items = brief?.items ?? [];
@@ -28,7 +28,7 @@ export default async function BriefPage({ params, searchParams }: { params: Prom
 
   return (
     <>
-      <TopBar persona={persona.id} day={day} path={href} />
+      <TopBar persona={persona.id} day={day} path={href} dayInHeader={false} />
       <main className="wrap stack" style={{ paddingTop: 18 }}>
         <SampleBanner />
         <div className="stack" style={{ gap: 6 }}>
@@ -42,6 +42,7 @@ export default async function BriefPage({ params, searchParams }: { params: Prom
         </div>
 
         <div className="row"><AiBadge label="Picked by Précis AI Editor" /><span className="small muted">for {persona.watchlist.slice(0, 5).join(' · ')}</span></div>
+        <DaySwitch day={day} href={(d) => href(persona.id, d)} />
         <div className="spread">
           <nav className="seg" aria-label="Reading budget">
             {BUDGETS.map((b) => (
@@ -68,6 +69,7 @@ export default async function BriefPage({ params, searchParams }: { params: Prom
                   {seen && <span className="chip update">Update · in your {formatDay(seen.day)} brief</span>}
                 </div>
                 <h2>{s.headline}</h2>
+                <Byline story={s} />
                 <p className="why"><span aria-hidden="true" className="spark">✦ </span>{item.why}</p>
                 {seen ? (
                   <>

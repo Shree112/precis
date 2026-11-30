@@ -8,6 +8,7 @@ import { supabaseAdmin } from '@/lib/supabase/admin';
 import type { Profile } from '@/lib/topics';
 import { buildWhatsApp } from '@/lib/whatsapp';
 import { normalisePhone, sendWhatsApp, whatsappConfigured } from '@/lib/whatsapp-send';
+import { timeLabel } from '@/lib/zones';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -18,18 +19,29 @@ export const maxDuration = 60;
  * time in their own time zone, once a day. Add ?force=1 to send to everyone now (for testing). Every reader gets an email; readers who opted in to WhatsApp
  * and gave a number also get the WhatsApp message. The prototype replays the latest day of real news.
  */
-/** Is it this reader's delivery time (or up to 90 minutes after it) where they live, and not yet sent today? */
-function dueNow(p: Profile): { due: boolean; localDate: string } {
+/**
+ * Is it this reader's delivery time (or up to 90 minutes after it) where they live, and not yet sent
+ * for that slot? Works for any time of day, including a slot just before midnight checked just after it.
+ */
+function dueNow(p: Pick<Profile, 'timezone' | 'delivery_time' | 'last_sent_on'>, at = new Date()): { due: boolean; localDate: string } {
   const zone = p.timezone || 'Asia/Kolkata';
   let parts: Record<string, string> = {};
   try {
-    parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+    parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(at).map((x) => [x.type, x.value]));
   } catch { return { due: false, localDate: '' }; }
-  const localDate = `${parts.year}-${parts.month}-${parts.day}`;
+  const today = `${parts.year}-${parts.month}-${parts.day}`;
   const now = (Number(parts.hour) % 24) * 60 + Number(parts.minute);
   const [h, m] = (p.delivery_time || '07:00').split(':').map(Number);
-  const diff = now - (h * 60 + m);
-  return { due: diff >= 0 && diff < 90 && p.last_sent_on !== localDate, localDate };
+  const target = h * 60 + (m || 0);
+  // The slot we may be inside: today's if its time has passed, otherwise yesterday's (late-night slots).
+  let localDate = today;
+  let diff = now - target;
+  if (diff < 0) {
+    diff += 1440;
+    const d = new Date(`${today}T00:00:00Z`); d.setUTCDate(d.getUTCDate() - 1);
+    localDate = d.toISOString().slice(0, 10);
+  }
+  return { due: diff < 90 && p.last_sent_on !== localDate, localDate };
 }
 
 export async function GET(req: Request) {
@@ -62,7 +74,7 @@ export async function GET(req: Request) {
       const link = (s: { id: string }) => `${base}/s/${s.id}?me=1`;
       const email = emailOf.get(p.user_id);
       if (email && mailConfigured()) {
-        const m = renderEmail(persona, rowAsBrief(row, day), getStory, base, { seen, link, openUrl: `${base}/me?day=${day}`, time: (p.delivery_time ?? '07:00').replace(/^0/, '') });
+        const m = renderEmail(persona, rowAsBrief(row, day), getStory, base, { seen, link, openUrl: `${base}/me?day=${day}`, time: timeLabel(p.delivery_time) });
         await sendMail(email, m.subject, m.html, m.text);
         report.emails += 1;
       }

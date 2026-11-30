@@ -26,9 +26,11 @@ export function getBrief(personaId: string, day: string): Brief | undefined {
   return briefs.find((b) => b.personaId === personaId && b.day === day);
 }
 
-export function pickDay(day: string | undefined): string {
-  return day && days.includes(day) ? day : latestDay;
+export function pickDay(day: string | undefined, fallback: string = latestDay): string {
+  return day && days.includes(day) ? day : fallback;
 }
+/** Brief pages open on the first replay day, so a reader sees Thursday, then Friday's "what changed". */
+export const firstDay = days[0];
 
 /** Earlier story in the same storyline, if the reader saw it on a previous day. */
 export function previousInThread(story: Story): Story | undefined {
@@ -58,6 +60,13 @@ export function independentOutlets(story: Story): number {
   const keys = new Set(story.sources.filter((s) => !s.primary).map((s) => s.wire ?? s.outlet));
   const primary = story.sources.some((s) => s.primary) ? 1 : 0;
   return keys.size + primary;
+}
+
+/** The source a brief card credits: the first outlet with a byline (not a filing), and how many other outlets covered it. */
+export function byline(story: Story): { outlet: string; author?: string; title: string; url: string; more: number } | null {
+  const s = story.sources.find((x) => x.author && !x.primary) ?? story.sources.find((x) => !x.primary) ?? story.sources[0];
+  if (!s) return null;
+  return { outlet: s.outlet, author: s.author, title: s.title, url: s.url, more: Math.max(0, independentOutlets(story) - 1) };
 }
 
 /**

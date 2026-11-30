@@ -12,18 +12,18 @@ import { buildWhatsApp } from '@/lib/whatsapp';
 
 export const dynamic = 'force-dynamic';
 
-const FEATURES = [
-  { id: 'S1', title: 'Your reading time, respected', text: 'Pick 2, 5 or 10 minutes. The brief is 3, 6 or 10 stories, and shorter on slow days instead of padded.' },
-  { id: 'S2', title: 'One story, not twenty', text: 'Twenty articles on one event become one story, with every outlet that covered it underneath.', ai: true },
-  { id: 'S3', title: 'Set up in thirty seconds', text: 'Your role and company. The onboarding agent drafts sectors, watchlist and market; you just adjust.', ai: true },
-  { id: 'S4', title: 'Ranked for you, with a reason', text: 'An Editor agent picks your six in order and says in one line why each matters to you.', ai: true },
-  { id: 'S5', title: 'Every line cited, every number checked', text: 'Each sentence links to its sources. A second model checks every fact and code rejects any number not in a source.', ai: true },
-  { id: 'S6', title: 'What changed, and the backstory', text: 'Storylines carry over: you see what moved since yesterday, and the background is one tap away.', ai: true },
-  { id: 'S7', title: 'All six on WhatsApp at 7:00', text: 'One message with every story, its trust label and your why-line. Readable without a tap.' },
-  { id: 'S11', title: 'Ask Précis AI', text: 'Ask anything about a story; the agent answers from its sources with citations.', ai: true, preview: true },
-  { id: 'S8', title: 'Forward in one tap', text: 'Send a story to your team on WhatsApp with its headline, two lines and the source link.', preview: true },
+/** Compact versions for the "Why Précis" section: a marker, a title, one line. */
+const WHY = [
+  { mark: '2 · 5 · 10', title: 'Your reading time, respected', text: 'Pick a budget. Shorter on slow days, never padded.' },
+  { mark: '20 → 1', title: 'One story, not twenty', text: 'Every outlet on an event, folded into one summary.' },
+  { mark: '30 sec', title: 'Set up from your role', text: 'Role and company in; an agent drafts the rest.' },
+  { mark: '6 + why', title: 'Ranked for you, with a reason', text: 'Your six in order, each with why it matters to you.' },
+  { mark: '[1] [2]', title: 'Every line cited and checked', text: 'A second model checks each fact; code checks every number.' },
+  { mark: 'Δ', title: 'Only what changed', text: 'Yesterday’s stories return only when they move.' },
+  { mark: '7:00', title: 'Email and WhatsApp', text: 'All six in one message, readable without a tap.' },
+  { mark: 'Ask', title: 'Ask Précis', text: 'Questions on any story, answered from its sources.', preview: true },
+  { mark: '1 tap', title: 'Forward to your team', text: 'Headline, two lines and the source link.', preview: true },
 ];
-
 const AGENTS = [
   ['Triage', 'Reads every headline overnight, keeps business news, tags topics and companies.'],
   ['Storyline', 'Folds twenty articles on one event into one story, and links it to earlier days.'],
@@ -80,7 +80,7 @@ export default async function Landing() {
         <section className="hero">
           <div className="wrap wide heroGrid" style={{ paddingBottom: 0 }}>
             <div className="stack" style={{ gap: 26 }}>
-              <span className="ai rise" style={{ alignSelf: 'flex-start' }}><span aria-hidden="true">✦</span> Précis AI · for business leaders, wherever you are</span>
+              <span className="ai heroBadge rise" style={{ alignSelf: 'flex-start' }}><span aria-hidden="true">✦</span> Précis AI · for business leaders, <b>wherever you are</b></span>
               <h1 className="display rise d1">The morning,<br /><em>distilled.</em></h1>
               <p className="lede rise d2">Précis AI reads 1,000+ business articles overnight, checks every line against its sources, and hands you the six stories that matter most to you and your company, before your first meeting.</p>
               <div className="row rise d3" style={{ gap: 12, alignItems: 'flex-start' }}>
@@ -124,16 +124,15 @@ export default async function Landing() {
               <div className="stack" style={{ gap: 14 }}><span className="eyebrow accent">Why Précis</span><h2>Not another feed.<br />An <em>AI chief of staff</em> for the news.</h2></div>
               <p className="muted">Executives don’t lack news; they lack the 20 minutes to find the six stories that change a decision. Every part of Précis is built around that.</p>
             </div>
-            <div className="features">
-              {FEATURES.map((f) => (
-                <div key={f.id} className="feature">
-                  {(f.ai || f.preview) && <div className="row" style={{ gap: 6 }}>{f.ai && <span className="ai"><span aria-hidden="true">✦</span> Précis AI</span>}{f.preview && <span className="chip">Early preview</span>}</div>}
-                  <h3>{f.title}</h3>
+            <div className="whyTiles">
+              {WHY.map((f) => (
+                <div key={f.title} className="t">
+                  <span className="m">{f.mark}</span>
+                  <h3>{f.title}{f.preview && <span className="soon">Preview</span>}</h3>
                   <p>{f.text}</p>
                 </div>
               ))}
             </div>
-            <p className="swipe-hint">Swipe for all nine →</p>
           </div>
         </section>
 

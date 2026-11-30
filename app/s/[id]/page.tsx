@@ -125,6 +125,7 @@ export default async function StoryPage({ params, searchParams }: { params: Prom
               <div className="stack" style={{ gap: 4, flex: 1 }}>
                 <div className="row" style={{ gap: 8 }}>
                   <span className="o">{s.outlet}</span>
+                  {s.author && <span className="small muted">By {s.author}</span>}
                   {s.primary && <span className="chip">Primary source</span>}
                   {s.wire && <span className="chip">Wire copy: {s.wire}</span>}
                   {s.paywall && <span className="chip">May need subscription</span>}

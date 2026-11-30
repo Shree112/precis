@@ -1,7 +1,7 @@
 import { stories } from './data';
 import { complete, llmConfigured } from './llm';
 import { geoScore } from './geo';
-import { NEWS_TYPE_MATCH, SECTOR_WORDS, type Profile } from './topics';
+import { NEWS_TYPE_MATCH, SECTOR_WORDS, hasWord, norm, type Profile } from './topics';
 import type { BriefItem, Story } from './types';
 
 const TAGS: BriefItem['tag'][] = ['Watchlist', 'Your sector', 'Your market', 'Outside your bubble'];
@@ -11,6 +11,11 @@ function matches(story: Story, words: string[]): string[] {
   return words.filter((w) => w.trim() && hay.includes(w.toLowerCase().trim()));
 }
 
+/** A story is in a sector if the Triage agent tagged it so, or its text names the sector's words. */
+export function inSector(story: Story, sector: string, hay = norm(`${story.headline} ${story.entities.join(' ')} ${story.summary.map((x) => x.text).join(' ')}`)): boolean {
+  return story.topics.includes(sector) || (SECTOR_WORDS[sector] ?? []).some((w) => hasWord(hay, w));
+}
+
 /** What the reader taught us with Useful / Not for me taps: topic -> weight. */
 export interface Learned { up: Map<string, number>; down: Map<string, number>; upHeadlines: string[]; downHeadlines: string[] }
 export const emptyLearned = (): Learned => ({ up: new Map(), down: new Map(), upHeadlines: [], downHeadlines: [] });
@@ -18,9 +23,9 @@ export const emptyLearned = (): Learned => ({ up: new Map(), down: new Map(), up
 /** Code score, as in the deck: watchlist and sector matches first, then trust and coverage, then what the reader's taps taught us. */
 export function scoreFor(profile: Profile, story: Story, learned: Learned = emptyLearned()): number {
   const watch = matches(story, profile.watchlist).length;
-  const hay = ` ${story.headline} ${story.entities.join(' ')} ${story.summary.map((x) => x.text).join(' ')} `.toLowerCase();
-  const sector = profile.sectors.filter((t) => story.topics.includes(t) || (SECTOR_WORDS[t] ?? []).some((w) => hay.includes(w))).length;
-  const types = profile.news_types.filter((t) => { const m = NEWS_TYPE_MATCH[t]; return m ? m.topics.some((x) => story.topics.includes(x)) || m.words.some((w) => hay.includes(w)) : hay.includes(` ${t.toLowerCase()}`); }).length;
+  const hay = norm(`${story.headline} ${story.entities.join(' ')} ${story.summary.map((x) => x.text).join(' ')}`);
+  const sector = profile.sectors.filter((t) => inSector(story, t, hay)).length;
+  const types = profile.news_types.filter((t) => { const m = NEWS_TYPE_MATCH[t]; return m ? m.topics.some((x) => story.topics.includes(x)) || m.words.some((w) => hasWord(hay, w)) : hasWord(hay, t); }).length;
   const trust = story.trust === 'Confirmed' ? 1.5 : story.trust === 'Developing' ? 0.5 : 0;
   const up = story.topics.reduce((n, t) => n + (learned.up.get(t) ?? 0), 0);
   const down = story.topics.reduce((n, t) => n + (learned.down.get(t) ?? 0), 0);
@@ -47,7 +52,7 @@ export async function buildUserBrief(profile: Profile, day: string, seenThreads:
     model: 'code',
     items: pool.slice(0, want).map(({ s }) => {
       const w = matches(s, profile.watchlist)[0];
-      const t = s.topics.find((x) => profile.sectors.includes(x));
+      const t = profile.sectors.find((x) => inSector(s, x));
       return w ? { storyId: s.id, why: `On your watchlist: ${w}.`, tag: 'Watchlist' } : t ? { storyId: s.id, why: `In your sector: ${t}.`, tag: 'Your sector' } : { storyId: s.id, why: 'Big story in your market today.', tag: 'Your market' };
     }),
   });

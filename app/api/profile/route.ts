@@ -1,9 +1,10 @@
 import { NextResponse } from 'next/server';
 import { currentUser, supabaseServer } from '@/lib/supabase/server';
-import { DELIVERY_TIMES, NEWS_TYPES, TOPICS } from '@/lib/topics';
+import { NEWS_TYPES, SECTORS, TOPICS } from '@/lib/topics';
+import { canonicalZone, validTime } from '@/lib/zones';
 
 function validZone(z: unknown): string {
-  const s = String(z ?? '').slice(0, 60);
+  const s = canonicalZone(String(z ?? '').slice(0, 60));
   try { new Intl.DateTimeFormat('en', { timeZone: s }); return s || 'Asia/Kolkata'; } catch { return 'Asia/Kolkata'; }
 }
 
@@ -21,7 +22,7 @@ export async function POST(req: Request) {
   const designation = String(b.designation ?? '').trim().slice(0, 60);
   const companyType = String(b.companyType ?? '').trim().slice(0, 80);
   if (!designation || !companyType) return NextResponse.json({ error: 'Designation and company type are needed.' }, { status: 400 });
-  const sectors = clip(b.sectors, TOPICS);
+  const sectors = clip(b.sectors, [...SECTORS, ...TOPICS]);
   if (!sectors.length) return NextResponse.json({ error: 'Keep at least one sector.' }, { status: 400 });
   const budget = [2, 5, 10].includes(Number(b.budgetMin)) ? Number(b.budgetMin) : 5;
 
@@ -38,7 +39,7 @@ export async function POST(req: Request) {
     location: String(b.location ?? '').trim().slice(0, 80) || null,
     country: String(b.country ?? '').trim().slice(0, 60) || null,
     coverage: ['home', 'asia', 'global'].includes(String(b.coverage)) ? String(b.coverage) : 'home',
-    delivery_time: (DELIVERY_TIMES as readonly string[]).includes(String(b.deliveryTime)) ? String(b.deliveryTime) : '07:00',
+    delivery_time: validTime(b.deliveryTime) ?? '07:00',
     timezone: validZone(b.timezone),
     updated_at: new Date().toISOString(),
   });

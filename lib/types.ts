@@ -15,6 +15,8 @@ export interface Source {
   wire?: string;
   /** Which API or feed we found it through. */
   via: string;
+  /** Byline, when the feed gives one ("Priya Sharma", "Larry Elliott and Graeme Wearden", "PTI"). */
+  author?: string;
 }
 
 export interface Fact {

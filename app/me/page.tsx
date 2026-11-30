@@ -3,9 +3,10 @@ import { redirect } from 'next/navigation';
 import { AiBadge } from '@/components/ai';
 import { Feedback } from '@/components/client';
 import { MeNav } from '@/components/me-nav';
-import { Footer, SampleBanner, TrustChip } from '@/components/ui';
+import { Footer, SampleBanner, TrustChip, Byline, DaySwitch } from '@/components/ui';
 import { days, formatDay, getStory, independentOutlets, meta, pickDay } from '@/lib/data';
 import { ensureUserBriefs, learnedNote, loadLearned, loadProfile, seenInRows } from '@/lib/reader';
+import { gmtLabel, timeLabel } from '@/lib/zones';
 import { supabaseConfigured } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
@@ -19,7 +20,7 @@ export default async function MyBrief({ searchParams }: { searchParams: Promise<
   if (!me.profile) redirect('/onboarding');
   const profile = me.profile;
   const sp = await searchParams;
-  const day = pickDay(sp.day);
+  const day = pickDay(sp.day, days[0]);
   const rows = await ensureUserBriefs(profile, day);
   const row = rows.find((r) => r.day === day);
   const all = row?.items ?? [];
@@ -37,7 +38,7 @@ export default async function MyBrief({ searchParams }: { searchParams: Promise<
         <SampleBanner />
         {sp.fresh && <div className="note"><span className="ic" aria-hidden="true">✓</span><p><b>Your brief is ready.</b> Précis AI picked these from today’s checked stories using the profile you just confirmed. Tap Useful or Not for me, and Friday’s brief will learn from it.</p></div>}
         <div className="stack" style={{ gap: 6 }}>
-          <p className="small muted">{formatDay(day)} · {profile.delivery_time ?? '07:00'} · {profile.designation}, {profile.company_name ? `${profile.company_name}, ` : ''}{profile.company_type}</p>
+          <p className="small muted">{formatDay(day)} · {timeLabel(profile.delivery_time)} {gmtLabel(profile.timezone || 'Asia/Kolkata')} · {profile.designation}, {profile.company_name ? `${profile.company_name}, ` : ''}{profile.company_type}</p>
           <div className="spread" style={{ alignItems: 'flex-end', gap: 12, flexWrap: 'wrap' }}>
             <h1>Your {budget}-minute brief</h1>
             <Link className="btn ghost" href="/onboarding">Edit my brief settings</Link>
@@ -54,6 +55,7 @@ export default async function MyBrief({ searchParams }: { searchParams: Promise<
           )}
         </div>
 
+        <DaySwitch day={day} href={(d) => `/me?day=${d}${sp.budget ? `&budget=${sp.budget}` : ''}`} />
         <div className="spread">
           <nav className="seg" aria-label="Reading budget">
             {BUDGETS.map((b) => <Link key={b} href={`/me?day=${day}&budget=${b}`} className={b === budget ? 'on' : ''}>{b} min</Link>)}
@@ -81,6 +83,7 @@ export default async function MyBrief({ searchParams }: { searchParams: Promise<
                   {seen && <span className="chip update">Update · in your {formatDay(seen.day)} brief</span>}
                 </div>
                 <h2>{s.headline}</h2>
+                <Byline story={s} />
                 <p className="why"><span aria-hidden="true" className="spark">✦ </span>{item.why}</p>
                 {seen ? (
                   <p className="changed"><b>New since {formatDay(seen.day)}</b> {s.whatChanged ?? s.summary[0]?.text}</p>

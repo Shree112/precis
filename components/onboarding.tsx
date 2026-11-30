@@ -7,7 +7,8 @@ import { useEffect, useState } from 'react';
 import { AiBadge } from '@/components/ai';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { countryOf, coverageLabel, type Coverage } from '@/lib/geo';
-import { DELIVERY_TIMES, NEWS_TYPES, SECTORS, type Profile } from '@/lib/topics';
+import { NEWS_TYPES, SECTORS, type Profile } from '@/lib/topics';
+import { canonicalZone, timeLabel, zoneLabel, zoneOptions } from '@/lib/zones';
 
 interface Draft { companyType: string; sectors: string[]; watchlist: string[]; newsTypes: string[]; budgetMin: number; note: string; model: string }
 
@@ -24,7 +25,7 @@ const EXAMPLES = [
   { designation: 'Product Manager', companyType: '', companyName: 'Media.net', location: 'Mumbai, India' },
 ];
 const isSector = (s: string) => (SECTORS as readonly string[]).includes(s);
-const timeLabel = (t: string) => { const [h, m] = t.split(':').map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const QUICK_TIMES = ['06:00', '07:00', '08:00', '09:00'];
 const AGENT_STEPS = ['Looking up your company and role', 'Choosing sectors that move your business', 'Finding companies, rivals and regulators in your market', 'Setting how much you have time to read'];
 
 export const DRAFT_KEY = 'precis:draft';
@@ -45,8 +46,14 @@ export function OnboardingForm({ existing, signedIn, canSave, detected, firstNam
   const [whatsapp, setWhatsapp] = useState(existing?.whatsapp_opt_in ?? false);
   const [phone, setPhone] = useState(existing?.whatsapp_number ?? '');
   const [deliveryTime, setDeliveryTime] = useState<string>(existing?.delivery_time ?? '07:00');
-  const [zone, setZone] = useState<string>(existing?.timezone ?? 'Asia/Kolkata');
-  useEffect(() => { if (!existing?.timezone) { try { setZone(Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Kolkata'); } catch { /* keep default */ } } }, [existing?.timezone]);
+  const [zone, setZone] = useState<string>(canonicalZone(existing?.timezone) || 'Asia/Kolkata');
+  const [deviceZone, setDeviceZone] = useState<string>('');
+  useEffect(() => {
+    let z = '';
+    try { z = canonicalZone(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch { /* unknown */ }
+    setDeviceZone(z);
+    if (!existing?.timezone && z) setZone(z);
+  }, [existing?.timezone]);
   const [note, setNote] = useState<string>(existing?.agent_note ?? '');
   const [drafted, setDrafted] = useState<{ sectors: string[]; watchlist: string[]; newsTypes: string[] } | null>(existing ? { sectors: existing.sectors, watchlist: existing.watchlist, newsTypes: existing.news_types } : null);
   const [newCo, setNewCo] = useState('');
@@ -245,12 +252,24 @@ export function OnboardingForm({ existing, signedIn, canSave, detected, firstNam
                 {[2, 5, 10].map((b) => <button type="button" key={b} role="radio" aria-checked={budget === b} className={budget === b ? 'on' : ''} onClick={() => setBudget(b)}>{b} min</button>)}
               </div>
               <p className="small muted">{budget === 2 ? 3 : budget === 5 ? 6 : 10} stories each morning</p>
-              <label className="row small" style={{ gap: 8, alignItems: 'center' }}>Send it at
-                <select className="field" style={{ width: 'auto', padding: '6px 10px' }} value={deliveryTime} onChange={(e) => setDeliveryTime(e.target.value)} aria-label="Delivery time">
-                  {DELIVERY_TIMES.map((t) => <option key={t} value={t}>{timeLabel(t)}</option>)}
-                </select>
-                <span className="muted">your time ({zone.replace(/_/g, ' ')})</span>
-              </label>
+            </section>
+
+            <section className="card stack" style={{ gap: 10 }}>
+              <h3>Delivery time</h3>
+              <div className="deliver">
+                <label className="stack" style={{ gap: 4 }}><span className="small muted">Time zone</span>
+                  <select className="field" value={zone} onChange={(e) => setZone(e.target.value)} aria-label="Time zone">
+                    {zoneOptions(zone, deviceZone).map((o) => <option key={o.value} value={o.value}>{o.label}{o.value === deviceZone ? ' (this device)' : ''}</option>)}
+                  </select>
+                </label>
+                <label className="stack" style={{ gap: 4 }}><span className="small muted">Time</span>
+                  <input className="field" type="time" step={300} value={deliveryTime} onChange={(e) => e.target.value && setDeliveryTime(e.target.value)} aria-label="Delivery time" />
+                </label>
+              </div>
+              <div className="row" style={{ gap: 6 }}>
+                {QUICK_TIMES.map((q) => <button type="button" key={q} className={`chip pick ${deliveryTime === q ? 'on' : ''}`} aria-pressed={deliveryTime === q} onClick={() => setDeliveryTime(q)}>{timeLabel(q)}</button>)}
+              </div>
+              <p className="small muted">Arrives at <b className="ink">{timeLabel(deliveryTime)}</b>, {zoneLabel(zone)}, every day{zone === deviceZone ? '. Time zone detected from this device' : ''}.</p>
               <label className="row small" style={{ gap: 8 }}><input type="checkbox" checked={whatsapp} onChange={(e) => setWhatsapp(e.target.checked)} /> Also send my brief on WhatsApp</label>
               {whatsapp && <input className="field" type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => { setPhone(e.target.value); setError(null); }} placeholder="WhatsApp number, e.g. +91 98765 43210" aria-label="WhatsApp number" />}
               <p className="small muted">Email is always on.</p>

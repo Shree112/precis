@@ -5,7 +5,7 @@ import { CopyText, SendWhatsApp } from '@/components/client';
 import { whatsappConfigured } from '@/lib/whatsapp-send';
 import { MeNav } from '@/components/me-nav';
 import { Footer } from '@/components/ui';
-import { getStory, pickDay, siteUrl } from '@/lib/data';
+import { getStory, pickDay, siteUrl, firstDay } from '@/lib/data';
 import { readerAsPersona, rowAsBrief } from '@/lib/me';
 import { ensureUserBriefs, loadProfile, seenInRows } from '@/lib/reader';
 import { supabaseConfigured } from '@/lib/supabase/server';
@@ -18,7 +18,7 @@ export default async function MyWhatsApp({ searchParams }: { searchParams: Promi
   const me = await loadProfile();
   if (!me) redirect('/login');
   if (!me.profile) redirect('/onboarding');
-  const day = pickDay((await searchParams).day);
+  const day = pickDay((await searchParams).day, firstDay);
   const rows = await ensureUserBriefs(me.profile, day);
   const base = siteUrl();
   const msg = buildWhatsApp(readerAsPersona(me.profile), rowAsBrief(rows.find((r) => r.day === day), day), getStory, base, {

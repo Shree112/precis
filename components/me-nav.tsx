@@ -11,9 +11,11 @@ export function MeNav({ day, view }: { day: string; view: 'brief' | 'email' | 'w
       <div className="wrap">
         <Link href="/" className="logo"><Logo /></Link>
         <div className="row">
-          <nav className="seg" aria-label="Day">
-            {days.map((d) => <Link key={d} href={`${base}?day=${d}`} className={d === day ? 'on' : ''}>{formatDay(d)}</Link>)}
-          </nav>
+          {view !== 'brief' && (
+            <nav className="seg" aria-label="Day">
+              {days.map((d) => <Link key={d} href={`${base}?day=${d}`} className={d === day ? 'on' : ''}>{formatDay(d)}</Link>)}
+            </nav>
+          )}
           <nav className="seg" aria-label="View">
             <Link href={`/me?day=${day}`} className={view === 'brief' ? 'on' : ''}>Brief</Link>
             <Link href={`/me/email?day=${day}`} className={view === 'email' ? 'on' : ''}>Email</Link>

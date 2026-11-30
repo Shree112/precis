@@ -55,7 +55,7 @@ for (const [di, day] of DAYS.entries()) {
       const id = `d${di + 1}a${++n}`;
       const body = clean(x.body);
       const wire = wireOf(body) || (x.isDuplicate ? 'Syndicated copy' : undefined);
-      articles.set(id, { id, day, feed: x.feed, outlet: x.outlet, title: clean(x.title), url: x.url, body, snip: snippet(x.summary || body), publishedAt: x.publishedAt, primary: Boolean(x.primary), wire, eventUri: x.eventUri, tok: tokens(x.title) });
+      articles.set(id, { id, day, feed: x.feed, outlet: x.outlet, title: clean(x.title), url: x.url, body, snip: snippet(x.summary || body), publishedAt: x.publishedAt, primary: Boolean(x.primary), wire, eventUri: x.eventUri, tok: tokens(x.title), ...(x.author ? { author: x.author } : {}) });
       byFeed[x.feed] = (byFeed[x.feed] || 0) + 1;
     }
   }
@@ -245,7 +245,7 @@ ${textOf(srcs)}`;
     backstory: clean(w.backstory || ''),
     facts: facts.map((f) => ({ id: f.id, text: clean(f.text), sourceIds: f.sourceIds.map((sid) => sidToId.get(sid)).filter(Boolean) })),
     sources: usedSrcs.map(({ sid, x }) => ({
-      id: sidToId.get(sid), outlet: x.outlet, title: x.title, url: x.url, snippet: x.snip, publishedAt: x.publishedAt, via: x.feed,
+      id: sidToId.get(sid), outlet: x.outlet, title: x.title, url: x.url, snippet: x.snip, publishedAt: x.publishedAt, via: x.feed, ...(x.author ? { author: x.author } : {}),
       ...(x.primary ? { primary: true } : {}), ...(x.wire ? { wire: x.wire } : {}), ...(maybePaywalled(x.url) ? { paywall: true } : {}),
     })),
     models: { writer: writerModel, critic: crit.model },

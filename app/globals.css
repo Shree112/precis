@@ -39,7 +39,7 @@ h1, h2, h3 { font-family: var(--display); color: var(--ink); font-weight: 500; l
 h1 { font-size: 46px; }
 h2 { font-size: 28px; }
 h3 { font-size: 22px; }
-h1 em, h2 em, .display em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+h1 em, h2 em, .display em { padding: 0 0.08em 0.12em 0; margin-right: -0.08em; -webkit-box-decoration-break: clone; box-decoration-break: clone; font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 p { margin: 0; }
 b, strong { color: var(--ink); font-weight: 600; }
 button { font: inherit; cursor: pointer; }
@@ -172,7 +172,7 @@ footer.foot a { color: var(--text); text-decoration-color: var(--line2); text-un
 .chip.pick.on { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
 
 /* Précis AI */
-.ai { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; color: var(--ink); background: linear-gradient(var(--card), var(--card)) padding-box, var(--grad) border-box; border: 1px solid transparent; }
+.ai { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; max-width: 100%; color: var(--ink); background: linear-gradient(var(--card), var(--card)) padding-box, var(--grad) border-box; border: 1px solid transparent; }
 .ai span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .agentbox { border: 1px solid transparent; background: linear-gradient(180deg, var(--card2), var(--card)) padding-box, linear-gradient(135deg, rgba(213, 18, 84, 0.55), rgba(66, 37, 166, 0.35), rgba(255, 255, 255, 0.06)) border-box; border-radius: var(--radius); padding: 20px 22px; }
 .steps { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
@@ -413,3 +413,51 @@ a.cite:hover { text-decoration: underline; }
 /* Walkthrough step 7: the WhatsApp bubble fades out instead of running past the controls. */
 .film .wt-wa { max-height: 330px; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
 @media (max-width: 760px) { .film .wt-wa { max-height: 170px; } }
+
+/* Onboarding: delivery time zone + time */
+.deliver { display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: 10px; }
+.deliver select.field, .deliver input.field { width: 100%; min-width: 0; }
+
+/* Byline under a story headline */
+.byline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; font-size: 12.5px; color: var(--muted); margin-top: -4px; }
+.byline > span + span::before { content: '·'; margin: 0 7px; opacity: 0.6; }
+.byline .o { color: var(--ink); font-weight: 600; letter-spacing: -0.01em; }
+
+/* ---------- Why Précis: compact options ---------- */
+.soon { font-size: 10.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line2); border-radius: 999px; padding: 1px 8px; margin-left: 10px; vertical-align: 3px; }
+/* B: small tiles with a marker */
+.whyTiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.whyTiles .t { border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 18px; background: var(--card); display: flex; flex-direction: column; gap: 6px; }
+.whyTiles .m { font-size: 22px; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); line-height: 1; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+.whyTiles .t:nth-child(-n+7) .m { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.whyTiles h3 { font-size: 15.5px; letter-spacing: -0.015em; }
+.whyTiles p { font-size: 13.5px; color: var(--muted); margin: 0; line-height: 1.5; }
+@media (max-width: 760px) {
+  /* Phones: a compact list, marker on the left, no boxes, no empty slot */
+  .whyTiles { grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--line2); }
+  .whyTiles .t { display: grid; grid-template-columns: 74px minmax(0, 1fr); column-gap: 12px; row-gap: 2px; padding: 14px 0; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+  .whyTiles .m { grid-row: span 2; font-size: 16px; margin: 2px 0 0; line-height: 1.3; }
+  .whyTiles h3 { font-size: 15px; }
+  .whyTiles p { font-size: 13.5px; }
+  .soon { font-size: 9.5px; margin-left: 8px; padding: 0 6px; }
+}
+@media (max-width: 460px) { .deliver { grid-template-columns: 1fr; } }
+@media (max-width: 380px) { .ai { white-space: normal; } .whyTiles .t { grid-template-columns: 62px minmax(0, 1fr); } .whyTiles .m { font-size: 14.5px; } }
+
+/* Sample-brief header on phones: keep reader, day and theme on one line where it fits */
+@media (max-width: 760px) and (min-width: 371px) {
+  .top .row:has(> nav.seg) { flex-wrap: nowrap; gap: 6px; }
+  .top nav.seg a { padding: 5px 9px; font-size: 12.5px; }
+}
+
+/* Hero badge: one line on desktop; on phones two lines, broken after "leaders," so the capsule hugs the text */
+.ai.heroBadge b { font-weight: inherit; }
+@media (max-width: 560px) {
+  .ai.heroBadge { display: inline-block; border-radius: 14px; line-height: 1.5; padding: 5px 13px; font-size: 10.5px; letter-spacing: 0.07em; }
+  .ai.heroBadge > span { margin-right: 4px; }
+  .ai.heroBadge b { display: block; padding-left: 15px; }
+}
+
+/* News day switch above the reading-time buttons */
+.dayswitch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.dayswitch .small a { color: var(--ink); }

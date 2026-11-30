@@ -1,5 +1,5 @@
 import type { Brief, Persona, Story } from './types';
-import { formatDay, independentOutlets, seenBefore } from './data';
+import { byline, formatDay, independentOutlets, seenBefore } from './data';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -35,6 +35,12 @@ export function renderEmail(persona: Persona, brief: Brief, getStory: (id: strin
   const url = (s: Story) => (opts.link ? opts.link(s) : `${base}/s/${s.id}?u=${persona.id}`);
   const seenOf = (s: Story) => (opts.seen ? opts.seen(s) : seenBefore(persona.id, s));
 
+  const by = (s: Story, size = 12.5) => {
+    const b = byline(s);
+    if (!b) return '';
+    const parts = [`<b style="color:${INK};font-weight:600">${esc(b.outlet)}</b>`, b.author ? `By ${esc(b.author)}` : '', b.more ? `+${b.more} more outlet${b.more > 1 ? 's' : ''}` : ''].filter(Boolean);
+    return `<div style="font-family:${SANS};font-size:${size}px;line-height:1.5;color:${MUTED};margin:6px 0 0">${parts.join(' &nbsp;·&nbsp; ')}</div>`;
+  };
   const [lead, ...rest] = items;
   const leadSeen = lead ? seenOf(lead.s) : undefined;
   const leadHtml = lead ? `
@@ -42,6 +48,7 @@ export function renderEmail(persona: Persona, brief: Brief, getStory: (id: strin
 <tr><td style="padding:10px 40px 30px">
 ${meta(lead.s, lead.item.tag, leadSeen)}
 <a href="${url(lead.s)}" style="font-family:${SERIF};font-size:27px;line-height:1.18;letter-spacing:-0.6px;font-weight:600;color:${INK};text-decoration:none">${esc(lead.s.headline)}</a>
+${by(lead.s, 13)}
 <div style="font-family:${SANS};font-size:14.5px;line-height:1.55;color:${INK};font-weight:500;margin:12px 0 0"><span style="color:${PURPLE}">&#10022;</span>&nbsp;${esc(lead.item.why)}</div>
 ${lead.s.whatChanged ? `<div style="font-family:${SANS};font-size:14.5px;line-height:1.6;color:${INK};background:#f7f6fa;border:1px solid ${LINE};border-radius:8px;padding:10px 14px;margin:16px 0 0"><b>${leadSeen ? `New since ${formatDay(leadSeen.day)}.` : 'What changed.'}</b> ${esc(lead.s.whatChanged)}</div>` : ''}
 ${leadSeen ? '' : `<div style="font-family:${SANS};font-size:15px;line-height:1.7;color:${TEXT};margin:14px 0 0">${esc(lead.s.summary.map((x) => x.text).join(' '))}</div>`}
@@ -59,6 +66,7 @@ ${leadSeen ? '' : `<div style="font-family:${SANS};font-size:15px;line-height:1.
 <td valign="top">
 ${meta(s, item.tag, seen)}
 <a href="${url(s)}" style="font-family:${SERIF};font-size:18px;line-height:1.3;letter-spacing:-0.3px;font-weight:600;color:${INK};text-decoration:none">${esc(s.headline)}</a>
+${by(s)}
 <div style="font-family:${SANS};font-size:13.5px;line-height:1.55;color:${INK};font-weight:500;margin:8px 0 0"><span style="color:${PURPLE}">&#10022;</span>&nbsp;${esc(item.why)}</div>
 <div style="font-family:${SANS};font-size:14.5px;line-height:1.65;color:${TEXT};margin:8px 0 0">${seen ? `<b style="color:${INK}">New since ${formatDay(seen.day)}:</b> ` : ''}${esc(line)}</div>
 <div style="margin:10px 0 0"><a href="${url(s)}" style="font-family:${SANS};font-size:12.5px;font-weight:600;color:${INK};text-decoration:none">Sources and detail&nbsp;&rarr;</a></div>
