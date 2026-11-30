@@ -1,6 +1,11 @@
 import { NextResponse } from 'next/server';
 import { currentUser, supabaseServer } from '@/lib/supabase/server';
-import { NEWS_TYPES, TOPICS } from '@/lib/topics';
+import { DELIVERY_TIMES, NEWS_TYPES, TOPICS } from '@/lib/topics';
+
+function validZone(z: unknown): string {
+  const s = String(z ?? '').slice(0, 60);
+  try { new Intl.DateTimeFormat('en', { timeZone: s }); return s || 'Asia/Kolkata'; } catch { return 'Asia/Kolkata'; }
+}
 
 export const runtime = 'nodejs';
 
@@ -33,6 +38,8 @@ export async function POST(req: Request) {
     location: String(b.location ?? '').trim().slice(0, 80) || null,
     country: String(b.country ?? '').trim().slice(0, 60) || null,
     coverage: ['home', 'asia', 'global'].includes(String(b.coverage)) ? String(b.coverage) : 'home',
+    delivery_time: (DELIVERY_TIMES as readonly string[]).includes(String(b.deliveryTime)) ? String(b.deliveryTime) : '07:00',
+    timezone: validZone(b.timezone),
     updated_at: new Date().toISOString(),
   });
   if (error) return NextResponse.json({ error: 'Could not save your profile. Try again.' }, { status: 500 });

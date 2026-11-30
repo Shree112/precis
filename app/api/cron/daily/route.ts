@@ -13,10 +13,25 @@ export const runtime = 'nodejs';
 export const maxDuration = 60;
 
 /**
- * The 7:00 brief. Vercel Cron calls this daily at 01:30 UTC (07:00 IST, see vercel.json) with
- * "Authorization: Bearer $CRON_SECRET". Every reader gets an email; readers who opted in to WhatsApp
+ * The morning brief. A GitHub Actions schedule calls this every 30 minutes (and Vercel Cron once a day
+ * as a backstop) with "Authorization: Bearer $CRON_SECRET"; each reader is sent at their own chosen
+ * time in their own time zone, once a day. Add ?force=1 to send to everyone now (for testing). Every reader gets an email; readers who opted in to WhatsApp
  * and gave a number also get the WhatsApp message. The prototype replays the latest day of real news.
  */
+/** Is it this reader's delivery time (or up to 90 minutes after it) where they live, and not yet sent today? */
+function dueNow(p: Profile): { due: boolean; localDate: string } {
+  const zone = p.timezone || 'Asia/Kolkata';
+  let parts: Record<string, string> = {};
+  try {
+    parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+  } catch { return { due: false, localDate: '' }; }
+  const localDate = `${parts.year}-${parts.month}-${parts.day}`;
+  const now = (Number(parts.hour) % 24) * 60 + Number(parts.minute);
+  const [h, m] = (p.delivery_time || '07:00').split(':').map(Number);
+  const diff = now - (h * 60 + m);
+  return { due: diff >= 0 && diff < 90 && p.last_sent_on !== localDate, localDate };
+}
+
 export async function GET(req: Request) {
   if (!process.env.CRON_SECRET || req.headers.get('authorization') !== `Bearer ${process.env.CRON_SECRET}`) {
     return NextResponse.json({ error: 'Not allowed' }, { status: 401 });
@@ -30,10 +45,13 @@ export async function GET(req: Request) {
   const { data: users } = await sb.auth.admin.listUsers({ perPage: 1000 });
   const emailOf = new Map((users?.users ?? []).map((u) => [u.id, u.email ?? '']));
   const started = Date.now();
-  const report = { readers: 0, emails: 0, whatsapp: 0, errors: [] as string[], skipped: 0 };
+  const report = { readers: 0, emails: 0, whatsapp: 0, errors: [] as string[], skipped: 0, notDue: 0 };
 
+  const force = new URL(req.url).searchParams.get('force') === '1';
   for (const p of (profiles ?? []) as Profile[]) {
     if (Date.now() - started > 50_000) { report.skipped += 1; continue; } // stay inside the function time limit
+    const due = dueNow(p);
+    if (!force && !due.due) { report.notDue += 1; continue; }
     report.readers += 1;
     try {
       const rows = await ensureUserBriefs(p, day, sb);
@@ -44,8 +62,8 @@ export async function GET(req: Request) {
       const link = (s: { id: string }) => `${base}/s/${s.id}?me=1`;
       const email = emailOf.get(p.user_id);
       if (email && mailConfigured()) {
-        const m = renderEmail(persona, rowAsBrief(row, day), getStory, base, { seen, link, openUrl: `${base}/me?day=${day}` });
-        await sendMail(email, m.subject, m.html);
+        const m = renderEmail(persona, rowAsBrief(row, day), getStory, base, { seen, link, openUrl: `${base}/me?day=${day}`, time: (p.delivery_time ?? '07:00').replace(/^0/, '') });
+        await sendMail(email, m.subject, m.html, m.text);
         report.emails += 1;
       }
       const to = normalisePhone(p.whatsapp_number ?? '');
@@ -55,6 +73,7 @@ export async function GET(req: Request) {
         const r = await sendWhatsApp(to, { firstName: persona.name.split(' ')[0], dayLabel: formatDay(day), stories, text: msg.text });
         if (r.ok) report.whatsapp += 1; else report.errors.push(`whatsapp ${p.user_id.slice(0, 6)}: ${r.error}`);
       }
+      await sb.from('profiles').update({ last_sent_on: due.localDate }).eq('user_id', p.user_id);
     } catch (e) {
       report.errors.push(`${p.user_id.slice(0, 6)}: ${e instanceof Error ? e.message : 'failed'}`);
     }

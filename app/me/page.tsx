@@ -37,8 +37,11 @@ export default async function MyBrief({ searchParams }: { searchParams: Promise<
         <SampleBanner />
         {sp.fresh && <div className="note"><span className="ic" aria-hidden="true">✓</span><p><b>Your brief is ready.</b> Précis AI picked these from today’s checked stories using the profile you just confirmed. Tap Useful or Not for me, and Friday’s brief will learn from it.</p></div>}
         <div className="stack" style={{ gap: 6 }}>
-          <p className="small muted">{formatDay(day)} · 7:00 · {profile.designation}, {profile.company_name ? `${profile.company_name}, ` : ''}{profile.company_type}</p>
-          <h1>Your {budget}-minute brief</h1>
+          <p className="small muted">{formatDay(day)} · {profile.delivery_time ?? '07:00'} · {profile.designation}, {profile.company_name ? `${profile.company_name}, ` : ''}{profile.company_type}</p>
+          <div className="spread" style={{ alignItems: 'flex-end', gap: 12, flexWrap: 'wrap' }}>
+            <h1>Your {budget}-minute brief</h1>
+            <Link className="btn ghost" href="/onboarding">Edit my brief settings</Link>
+          </div>
           {intake && (
             <p className="small muted">From <b className="ink">{intake.articles.toLocaleString('en-IN')}</b> articles → {intake.stories} stories → {intake.checked ?? intake.stories} written and fact-checked → your {items.length}.</p>
           )}

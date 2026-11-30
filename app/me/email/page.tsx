@@ -19,7 +19,7 @@ export default async function MyEmail({ searchParams }: { searchParams: Promise<
   const rows = await ensureUserBriefs(me.profile, day);
   const base = siteUrl();
   const { subject, html } = renderEmail(readerAsPersona(me.profile), rowAsBrief(rows.find((r) => r.day === day), day), getStory, base, {
-    seen: (s) => seenInRows(rows, s), link: (s) => `${base}/s/${s.id}?me=1`, openUrl: `${base}/me?day=${day}`,
+    seen: (s) => seenInRows(rows, s), link: (s) => `${base}/s/${s.id}?me=1`, openUrl: `${base}/me?day=${day}`, time: (me.profile.delivery_time ?? '07:00').replace(/^0/, ''),
   });
   return (
     <>

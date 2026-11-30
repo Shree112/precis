@@ -60,3 +60,8 @@ grant usage on schema public to anon, authenticated;
 grant select, insert, update, delete on public.profiles to authenticated;
 grant select, insert, update, delete on public.user_briefs to authenticated;
 grant insert on public.feedback to anon, authenticated;
+
+-- 30 Nov: reader-chosen delivery time
+alter table profiles add column if not exists delivery_time text default '07:00';
+alter table profiles add column if not exists timezone text default 'Asia/Kolkata';
+alter table profiles add column if not exists last_sent_on date;

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import nodemailer from 'nodemailer';
+import { sendMail } from '@/lib/mailer';
 import { getBrief, getPersona, getStory, pickDay, siteUrl } from '@/lib/data';
 import { renderEmail } from '@/lib/email';
 import { readerAsPersona, rowAsBrief } from '@/lib/me';
@@ -20,14 +20,14 @@ export async function POST(req: Request) {
   if (body.website) return NextResponse.json({ ok: true }); // honeypot field: bots fill it, people don't
 
   // A signed-in reader emailing their own brief to their own address.
-  let mine: { subject: string; html: string; to: string } | null = null;
+  let mine: { subject: string; html: string; text: string; to: string } | null = null;
   if (body.mode === 'me') {
     const me = await loadProfile();
     if (!me?.profile || !me.email) return NextResponse.json({ error: 'Sign in first.' }, { status: 401 });
     const d = pickDay(body.day);
     const rows = await ensureUserBriefs(me.profile, d);
     const r = renderEmail(readerAsPersona(me.profile), rowAsBrief(rows.find((x) => x.day === d), d), getStory, siteUrl(), {
-      seen: (s) => seenInRows(rows, s), link: (s) => `${siteUrl()}/s/${s.id}?me=1`, openUrl: `${siteUrl()}/me?day=${d}`,
+      seen: (s) => seenInRows(rows, s), link: (s) => `${siteUrl()}/s/${s.id}?me=1`, openUrl: `${siteUrl()}/me?day=${d}`, time: (me.profile.delivery_time ?? '07:00').replace(/^0/, ''),
     });
     mine = { ...r, to: me.email.toLowerCase() };
   }
@@ -47,16 +47,9 @@ export async function POST(req: Request) {
   if (today !== day) { day = today; total = 0; sent.clear(); }
   if (total >= PER_DAY || (sent.get(to) ?? 0) >= PER_ADDRESS) return NextResponse.json({ error: 'Daily sending limit reached for this demo. Try again tomorrow.' }, { status: 429 });
 
-  const { subject, html } = mine ?? renderEmail(persona!, brief!, getStory, siteUrl());
+  const { subject, html, text } = mine ?? renderEmail(persona!, brief!, getStory, siteUrl());
   try {
-    const transport = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user, pass } });
-    await transport.sendMail({
-      from: `Précis <${user}>`,
-      to,
-      subject: mine ? `Précis · ${subject}` : `[Précis demo] ${subject} (${persona!.name.split(' ')[0]}’s brief)`,
-      html,
-      text: `${subject}\n\nOpen the brief: ${mine ? `${siteUrl()}/me?day=${d}` : `${siteUrl()}/brief/${persona!.id}?day=${d}`}`,
-    });
+    await sendMail(to, mine ? subject : `${subject} (sample reader: ${persona!.name.split(' ')[0]})`, html, text);
     sent.set(to, (sent.get(to) ?? 0) + 1);
     total += 1;
     return NextResponse.json({ ok: true });

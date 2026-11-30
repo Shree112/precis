@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 import { AiBadge } from '@/components/ai';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { countryOf, coverageLabel, type Coverage } from '@/lib/geo';
-import { NEWS_TYPES, TOPICS, type Profile } from '@/lib/topics';
+import { DELIVERY_TIMES, NEWS_TYPES, SECTORS, type Profile } from '@/lib/topics';
 
 interface Draft { companyType: string; sectors: string[]; watchlist: string[]; newsTypes: string[]; budgetMin: number; note: string; model: string }
 
@@ -16,11 +16,15 @@ function Toggle({ on, label, onClick }: { on: boolean; label: string; onClick: (
 }
 
 const EXAMPLES = [
-  { designation: 'COO', companyType: '', companyName: 'Sona BLW', location: 'Bengaluru, India' },
+  { designation: 'COO', companyType: 'Auto components maker', companyName: '', location: 'Bengaluru, India' },
   { designation: 'Portfolio Manager', companyType: 'Asia equities fund', companyName: '', location: 'Singapore' },
+  { designation: 'CFO', companyType: 'Consumer goods company', companyName: '', location: 'Mumbai, India' },
+  { designation: 'Head of Strategy', companyType: 'Fintech company', companyName: '', location: 'Bengaluru, India' },
+  { designation: 'CEO', companyType: 'Logistics startup', companyName: '', location: 'Delhi, India' },
   { designation: 'Product Manager', companyType: '', companyName: 'Media.net', location: 'Mumbai, India' },
-  { designation: 'Head of Strategy', companyType: '', companyName: 'Razorpay', location: 'Bengaluru, India' },
 ];
+const isSector = (s: string) => (SECTORS as readonly string[]).includes(s);
+const timeLabel = (t: string) => { const [h, m] = t.split(':').map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
 const AGENT_STEPS = ['Looking up your company and role', 'Choosing sectors that move your business', 'Finding companies, rivals and regulators in your market', 'Setting how much you have time to read'];
 
 export const DRAFT_KEY = 'precis:draft';
@@ -34,12 +38,15 @@ export function OnboardingForm({ existing, signedIn, canSave, detected, firstNam
   const [location, setLocation] = useState(existing?.location ?? detected ?? '');
   const [coverage, setCoverage] = useState<Coverage>(existing?.coverage ?? 'home');
   const country = countryOf(location);
-  const [sectors, setSectors] = useState<string[]>(existing?.sectors ?? []);
+  const [sectors, setSectors] = useState<string[]>((existing?.sectors ?? []).filter(isSector));
   const [watchlist, setWatchlist] = useState<string[]>(existing?.watchlist ?? []);
   const [newsTypes, setNewsTypes] = useState<string[]>(existing?.news_types ?? []);
   const [budget, setBudget] = useState<number>(existing?.budget_min ?? 5);
   const [whatsapp, setWhatsapp] = useState(existing?.whatsapp_opt_in ?? false);
   const [phone, setPhone] = useState(existing?.whatsapp_number ?? '');
+  const [deliveryTime, setDeliveryTime] = useState<string>(existing?.delivery_time ?? '07:00');
+  const [zone, setZone] = useState<string>(existing?.timezone ?? 'Asia/Kolkata');
+  useEffect(() => { if (!existing?.timezone) { try { setZone(Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Kolkata'); } catch { /* keep default */ } } }, [existing?.timezone]);
   const [note, setNote] = useState<string>(existing?.agent_note ?? '');
   const [drafted, setDrafted] = useState<{ sectors: string[]; watchlist: string[]; newsTypes: string[] } | null>(existing ? { sectors: existing.sectors, watchlist: existing.watchlist, newsTypes: existing.news_types } : null);
   const [newCo, setNewCo] = useState('');
@@ -59,7 +66,7 @@ export function OnboardingForm({ existing, signedIn, canSave, detected, firstNam
       setDesignation(d.designation ?? ''); setCompanyType(d.companyType ?? ''); setCompanyName(d.companyName ?? '');
       if (d.location) setLocation(d.location);
       if (d.coverage) setCoverage(d.coverage);
-      setSectors(d.sectors); setWatchlist(d.watchlist ?? []); setNewsTypes(d.newsTypes ?? []); setBudget(d.budgetMin ?? 5);
+      setSectors((d.sectors ?? []).filter(isSector)); setWatchlist(d.watchlist ?? []); setNewsTypes(d.newsTypes ?? []); setBudget(d.budgetMin ?? 5);
       setDrafted({ sectors: d.sectors, watchlist: d.watchlist ?? [], newsTypes: d.newsTypes ?? [] });
       setStep('review');
     } catch { /* ignore a broken draft */ }
@@ -91,7 +98,7 @@ export function OnboardingForm({ existing, signedIn, canSave, detected, firstNam
 
   async function save() {
     if (!sectors.length) { setError('Keep at least one sector.'); return; }
-    const payload = { name: firstName ?? '', designation, companyType, companyName, location, country, coverage, sectors, watchlist, newsTypes, budgetMin: budget, whatsappOptIn: whatsapp, whatsappNumber: phone, agentNote: note };
+    const payload = { name: firstName ?? '', designation, companyType, companyName, location, country, coverage, sectors, watchlist, newsTypes, budgetMin: budget, whatsappOptIn: whatsapp, whatsappNumber: phone, agentNote: note, deliveryTime, timezone: zone };
     if (whatsapp && phone.replace(/\D/g, '').length < 10) { setError('Add the WhatsApp number to send the brief to, or turn WhatsApp off.'); return; }
     if (!signedIn) {
       if (!canSave) { setError('Saving isn’t switched on for this deployment yet.'); return; }
@@ -127,7 +134,7 @@ export function OnboardingForm({ existing, signedIn, canSave, detected, firstNam
     setNewCo('');
   }
 
-  const sectorOptions = Array.from(new Set([...(drafted?.sectors ?? []), ...TOPICS]));
+  const sectorOptions = Array.from(new Set([...(drafted?.sectors ?? []).filter(isSector), ...SECTORS]));
 
   return (
     <>
@@ -171,9 +178,18 @@ export function OnboardingForm({ existing, signedIn, canSave, detected, firstNam
           </>
         ) : (
           <>
-            <div className="row"><AiBadge label="Drafted by Précis AI" /></div>
-            <h1>Here’s what Précis AI drafted</h1>
-            <p className="small muted">Everything is pre-ticked. Tap to remove, add what’s missing, and you’re done.</p>
+            {existing ? (
+              <>
+                <h1>Your brief settings</h1>
+                <p className="small muted">Change your sectors, companies, news types, reading time or delivery time. Your next brief is rebuilt with them.</p>
+              </>
+            ) : (
+              <>
+                <div className="row"><AiBadge label="Drafted by Précis AI" /></div>
+                <h1>Here’s what Précis AI drafted</h1>
+                <p className="small muted">Everything is pre-ticked. Tap to remove, add what’s missing, and you’re done.</p>
+              </>
+            )}
             <p className="muted">{designation} · {companyName ? `${companyName}, ` : ''}{companyType} · <button type="button" className="linkbtn" onClick={() => setStep('who')}>change</button></p>
             {note && <p className="changed"><b>✦ Précis AI</b>{note}</p>}
 
@@ -206,7 +222,7 @@ export function OnboardingForm({ existing, signedIn, canSave, detected, firstNam
             </section>
 
             <section className="card stack" style={{ gap: 10 }}>
-              <h3>News types</h3>
+              <h3>News types <span className="small muted">(what kind of news, in any sector)</span></h3>
               <div className="row">{NEWS_TYPES.map((t) => <Toggle key={t} label={t} on={newsTypes.includes(t)} onClick={() => flip(newsTypes, setNewsTypes, t)} />)}</div>
             </section>
 
@@ -226,16 +242,23 @@ export function OnboardingForm({ existing, signedIn, canSave, detected, firstNam
             <section className="card stack" style={{ gap: 10 }}>
               <h3>Reading time each morning</h3>
               <div className="seg" role="radiogroup" aria-label="Reading budget">
-                {[2, 5, 10].map((b) => <button type="button" key={b} role="radio" aria-checked={budget === b} className={budget === b ? 'on' : ''} onClick={() => setBudget(b)}>{b} min · {b === 2 ? 3 : b === 5 ? 6 : 10} stories</button>)}
+                {[2, 5, 10].map((b) => <button type="button" key={b} role="radio" aria-checked={budget === b} className={budget === b ? 'on' : ''} onClick={() => setBudget(b)}>{b} min</button>)}
               </div>
-              <label className="row small" style={{ gap: 8 }}><input type="checkbox" checked={whatsapp} onChange={(e) => setWhatsapp(e.target.checked)} /> Also send my 7:00 brief on WhatsApp</label>
+              <p className="small muted">{budget === 2 ? 3 : budget === 5 ? 6 : 10} stories each morning</p>
+              <label className="row small" style={{ gap: 8, alignItems: 'center' }}>Send it at
+                <select className="field" style={{ width: 'auto', padding: '6px 10px' }} value={deliveryTime} onChange={(e) => setDeliveryTime(e.target.value)} aria-label="Delivery time">
+                  {DELIVERY_TIMES.map((t) => <option key={t} value={t}>{timeLabel(t)}</option>)}
+                </select>
+                <span className="muted">your time ({zone.replace(/_/g, ' ')})</span>
+              </label>
+              <label className="row small" style={{ gap: 8 }}><input type="checkbox" checked={whatsapp} onChange={(e) => setWhatsapp(e.target.checked)} /> Also send my brief on WhatsApp</label>
               {whatsapp && <input className="field" type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => { setPhone(e.target.value); setError(null); }} placeholder="WhatsApp number, e.g. +91 98765 43210" aria-label="WhatsApp number" />}
               <p className="small muted">Email is always on.</p>
             </section>
 
             {error && <p className="err">{error}</p>}
             {signedIn ? (
-              <button className="btn primary" onClick={save} disabled={busy}>{busy ? 'Précis AI is building your brief…' : 'Looks right: build my brief'}</button>
+              <button className="btn primary" onClick={save} disabled={busy}>{busy ? 'Précis AI is building your brief…' : existing ? 'Save and rebuild my brief' : 'Looks right: build my brief'}</button>
             ) : (
               <div className="stack" style={{ gap: 10 }}>
                 <button className="btn primary lg" onClick={tryNow} disabled={busy}>{busy ? 'Précis AI is building your brief…' : 'Looks right: show my brief now'}</button>

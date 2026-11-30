@@ -15,7 +15,10 @@ const ACCENT = '#d51254'; // Media.net razzmatazz pink
 const PURPLE = '#4225a6';
 const trustColor: Record<string, string> = { Confirmed: '#1d7a52', Reported: '#4a5d86', Developing: '#a26a12' };
 
-export interface RenderOpts { seen?: (s: Story) => Story | undefined; link?: (s: Story) => string; openUrl?: string }
+export interface RenderOpts { seen?: (s: Story) => Story | undefined; link?: (s: Story) => string; openUrl?: string; time?: string }
+
+/** Inline (cid) logo id; the mailer attaches the PNG under this id. */
+export const MARK_CID = 'precis-mark';
 
 const label = (t: string) => `<div style="font-family:${SANS};font-size:11px;letter-spacing:2px;text-transform:uppercase;color:${MUTED};font-weight:600">${t}</div>`;
 
@@ -28,7 +31,7 @@ function meta(s: Story, tag: string, seen?: Story) {
 export function renderEmail(persona: Persona, brief: Brief, getStory: (id: string) => Story | undefined, base: string, opts: RenderOpts = {}) {
   const first = persona.name.split(' ')[0];
   const items = brief.items.map((item) => ({ item, s: getStory(item.storyId) })).filter((x): x is { item: typeof x.item; s: Story } => Boolean(x.s));
-  const subject = items[0] ? `${items[0].s.headline} — and ${items.length - 1} more · Précis, ${formatDay(brief.day)}` : `Your brief · ${formatDay(brief.day)}`;
+  const subject = items[0] ? `Your Précis brief for ${formatDay(brief.day)}: ${items[0].s.headline}${items.length > 1 ? ` and ${items.length - 1} more` : ''}` : `Your Précis brief for ${formatDay(brief.day)}`;
   const url = (s: Story) => (opts.link ? opts.link(s) : `${base}/s/${s.id}?u=${persona.id}`);
   const seenOf = (s: Story) => (opts.seen ? opts.seen(s) : seenBefore(persona.id, s));
 
@@ -77,8 +80,8 @@ ${meta(s, item.tag, seen)}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;background:#ffffff;border:1px solid ${LINE}">
 <tr><td style="background:#0f0f10;padding:22px 40px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-<td style="font-family:${SERIF};font-size:24px;font-weight:700;letter-spacing:-1px;color:#f4f2f8;line-height:1;white-space:nowrap"><img src="${base}/mark-96.png" width="28" height="28" alt="" style="vertical-align:middle;margin-right:10px;border:1px solid #2a2a2e;border-radius:7px">Précis</td>
-<td align="right" style="font-family:${SANS};font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#9b98a3">${formatDay(brief.day)} · 7:00</td>
+<td style="font-family:${SERIF};font-size:24px;font-weight:700;letter-spacing:-1px;color:#f4f2f8;line-height:1;white-space:nowrap"><img src="${base}/mark-96.png" data-mark="1" width="28" height="28" alt="" style="vertical-align:middle;margin-right:10px;border:1px solid #2a2a2e;border-radius:7px">Précis</td>
+<td align="right" style="font-family:${SANS};font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#9b98a3">${formatDay(brief.day)} · ${opts.time ?? '7:00'}</td>
 </tr></table></td></tr>
 <tr><td style="height:3px;background:#d51254;line-height:3px;font-size:0">&nbsp;</td></tr>
 <tr><td style="padding:36px 40px 6px">${label(`The morning brief · for ${esc(persona.role)}, ${esc(persona.company)}`)}</td></tr>
@@ -87,13 +90,26 @@ ${intro}
 ${leadHtml}
 ${rest.length ? `<tr><td style="padding:8px 40px 4px;background:#ffffff">${label('Also today')}</td></tr>` : ''}
 ${restHtml}
-<tr><td style="padding:26px 40px 34px"><div style="border-top:1px solid ${LINE};padding-top:20px;font-family:${SERIF};font-size:14px;color:${TEXT}">— Selected by the Précis AI Editor; every line checked against its sources.</div></td></tr>
+<tr><td style="padding:26px 40px 34px"><div style="border-top:1px solid ${LINE};padding-top:20px;font-family:${SERIF};font-size:14px;color:${TEXT}">Selected by the Précis AI Editor. Every line is checked against its sources.</div></td></tr>
 </table>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px"><tr><td style="padding:20px 40px 0;font-family:${SANS};font-size:11.5px;line-height:1.7;color:${MUTED}">
 <span style="color:${trustColor.Confirmed}">&#9679;</span> Confirmed: two or more independent sources &nbsp; <span style="color:${trustColor.Reported}">&#9679;</span> Reported: one source &nbsp; <span style="color:${trustColor.Developing}">&#9679;</span> Developing: may change<br>
-<a href="${opts.openUrl ?? `${base}/brief/${persona.id}?day=${brief.day}`}" style="color:${MUTED}">Open in browser</a> &nbsp;·&nbsp; Change topics or time &nbsp;·&nbsp; Unsubscribe<br>
+<a href="${opts.openUrl ?? `${base}/brief/${persona.id}?day=${brief.day}`}" style="color:${MUTED}">Open in browser</a> &nbsp;·&nbsp; <a href="${base}/onboarding" style="color:${MUTED}">Change topics or time</a> &nbsp;·&nbsp; <a href="${base}/me" style="color:${MUTED}">Unsubscribe</a><br>
 Précis · a Media.net case prototype
 </td></tr></table>
 </td></tr></table></body></html>`;
-  return { subject, html };
+  const openUrl = opts.openUrl ?? `${base}/brief/${persona.id}?day=${brief.day}`;
+  const text = [
+    `Good morning${first ? `, ${first}` : ''}.`,
+    '',
+    `Your Précis brief for ${formatDay(brief.day)}: ${items.length} stories for ${persona.role}, ${persona.company}.`,
+    '',
+    ...items.map(({ item, s }, i) => `${i + 1}. ${s.headline} (${s.trust})\n   ${item.why}\n   ${url(s)}`),
+    '',
+    `Open the full brief: ${openUrl}`,
+    `Change topics or time: ${base}/onboarding`,
+    '',
+    'Précis, a Media.net case prototype',
+  ].join('\n');
+  return { subject, html, text };
 }

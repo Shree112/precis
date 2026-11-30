@@ -1,7 +1,7 @@
 import { stories } from './data';
 import { complete, llmConfigured } from './llm';
 import { geoScore } from './geo';
-import { SECTOR_WORDS, type Profile } from './topics';
+import { NEWS_TYPE_MATCH, SECTOR_WORDS, type Profile } from './topics';
 import type { BriefItem, Story } from './types';
 
 const TAGS: BriefItem['tag'][] = ['Watchlist', 'Your sector', 'Your market', 'Outside your bubble'];
@@ -20,11 +20,11 @@ export function scoreFor(profile: Profile, story: Story, learned: Learned = empt
   const watch = matches(story, profile.watchlist).length;
   const hay = ` ${story.headline} ${story.entities.join(' ')} ${story.summary.map((x) => x.text).join(' ')} `.toLowerCase();
   const sector = profile.sectors.filter((t) => story.topics.includes(t) || (SECTOR_WORDS[t] ?? []).some((w) => hay.includes(w))).length;
-  const types = matches(story, profile.news_types).length;
+  const types = profile.news_types.filter((t) => { const m = NEWS_TYPE_MATCH[t]; return m ? m.topics.some((x) => story.topics.includes(x)) || m.words.some((w) => hay.includes(w)) : hay.includes(` ${t.toLowerCase()}`); }).length;
   const trust = story.trust === 'Confirmed' ? 1.5 : story.trust === 'Developing' ? 0.5 : 0;
   const up = story.topics.reduce((n, t) => n + (learned.up.get(t) ?? 0), 0);
   const down = story.topics.reduce((n, t) => n + (learned.down.get(t) ?? 0), 0);
-  return Math.min(watch, 2) * 6 + Math.min(sector, 2) * 3 + Math.min(types, 1) + trust + Math.min(story.sources.length, 4) * 0.5 + Math.min(up, 2) * 1.5 - Math.min(down, 3) * 3 + geoScore(story, profile.country, profile.coverage ?? 'home');
+  return Math.min(watch, 2) * 6 + Math.min(sector, 2) * 3 + Math.min(types, 2) * 1.5 + trust + Math.min(story.sources.length, 4) * 0.5 + Math.min(up, 2) * 1.5 - Math.min(down, 3) * 3 + geoScore(story, profile.country, profile.coverage ?? 'home');
 }
 
 export interface UserBrief { items: BriefItem[]; model: string }
