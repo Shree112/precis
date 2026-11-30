@@ -210,6 +210,19 @@ export function OnboardingForm({ existing, signedIn, canSave, detected, firstNam
               <div className="row">{NEWS_TYPES.map((t) => <Toggle key={t} label={t} on={newsTypes.includes(t)} onClick={() => flip(newsTypes, setNewsTypes, t)} />)}</div>
             </section>
 
+            <section className="card stack" style={{ gap: 10, opacity: 0.6 }} aria-disabled="true">
+              <div className="row" style={{ justifyContent: 'space-between', alignItems: 'baseline' }}>
+                <h3>Off the clock <span className="small muted" style={{ fontWeight: 400 }}>(optional)</span></h3>
+                <span className="chip phase">Phase 2 · coming soon</span>
+              </div>
+              <p className="small muted">One story a day on something you enjoy, after your work stories. Nothing is picked for you.</p>
+              <div className="row">
+                {['Cricket', 'Football', 'Golf', 'F1', 'Tennis', 'Travel', 'Food & wine', 'Books', 'Movies', 'Fitness', 'Other…'].map((h) => (
+                  <span key={h} className="chip pick" style={{ cursor: 'not-allowed' }}>{h}</span>
+                ))}
+              </div>
+            </section>
+
             <section className="card stack" style={{ gap: 10 }}>
               <h3>Reading time each morning</h3>
               <div className="seg" role="radiogroup" aria-label="Reading budget">

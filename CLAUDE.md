@@ -13,17 +13,17 @@ Last updated: Mon 30 Nov 2026, 01:30 IST.
 | **Case deck**: cover + 7 content slides (5–7 page limit) | Final apart from the prototype URL | Claude artifact "Précis — Media.net APM Case Deck" (Slides type), https://claude.ai/artifact/Nb64DBoCCQo4f5JzF5E83X. Shree can re-upload or share it into the new account. |
 | **Hosted prototype** | Live | **https://precis-brief.vercel.app** |
 
-**Open item on the deck:** replace the two `[prototype URL]` placeholders (cover slide and slide 07 Rollout) with `https://precis-brief.vercel.app`.
+Deck (30 Nov, peer review): plain single-line titles, no subheadings (submission has no speaker notes), solutions rated H/M/L on Reach, Impact, Effort; Overall = R × I ÷ E (H=3, M=2, L=1): 4+ = MVP, 2–3.9 = Phase 2, under 2 = Phase 3; pain points show Scope + Severity columns with a 1–5 scale; mock-ups are live prototype screenshots in matching phone frames, big-event opt-in section on slide 03, prototype URL filled in.
 
 ### Deck structure (for reference)
 - Cover: logo, Précis, tagline, case topic, name lines, prototype URL placeholder
 - 01 Problem & users: market KPIs; personas Meera Iyer (COO, EV parts maker, Bengaluru) and James Tan (PM, Asia equities fund, Singapore) are MVP; Camila Souza and Oliver Hughes come later
 - 02 Pain points & MVP: severity × scope chart, pain table, RICE table S1–S15. MVP = S1–S7
 - 03 How it works: nightly shared pipeline (Ingest → Triage → Storyline → Writer → Critic → ~150 stories), per-user Editor at 7:00, Catch me up; summarization logic (5 rules), 3 filter layers, delivery (email primary, WhatsApp opt-in)
-- 04 Mock-ups & cost: 3 phone mock-ups, system architecture, cost per brief ≈ ₹1.6 realistic / ₹7.6 pessimistic
-- 05 Metrics: North Star = % of executives sent a brief that week who open 4+ and act on 1+ story (40% target)
+- 04 Mock-ups & cost: 3 phone mock-ups, system architecture, cost per brief ≈ ₹3.0 / $0.05 base, ₹7.6 / $0.13 high (licensed feed for all users; India rates + global $ columns)
+- 05 Metrics: North Star = number of executives who open 4+ briefs and act on 1+ story in a week (40 in beta by W8 → 400 at launch +3 months); negative metrics panel; contextual ads box moved to slide 03
 - 06 Evals: golden set, error codes
-- 07 Rollout: 12-week Gantt, gates, A/B tests, **9-row risk table** (copyright, feed limits, invented numbers, wire copies, story moves after 7:00, WhatsApp 1,024-character cap, wrong ranking, confidential watchlists, run fails/time zones), prototype panel
+- 07 Rollout: 12-week Gantt, gates, A/B tests, **8-row risk table** (copyright → paid licensed API, feed limits, invented numbers, wire copies, story moves after 7:00, WhatsApp 1,024-character cap, wrong ranking, run fails/time zones), prototype panel
 
 ### Solutions and phases (deck slide 02)
 | # | Solution | Phase |
