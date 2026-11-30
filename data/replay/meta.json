@@ -4,76 +4,77 @@
   "2026-11-26",
   "2026-11-27"
  ],
- "generatedAt": "2026-11-29T10:50:20.232Z",
+ "generatedAt": "2026-11-30T11:22:51.899Z",
  "intake": {
   "2026-11-26": {
-   "articles": 930,
-   "outlets": 69,
-   "stories": 124,
+   "articles": 911,
+   "outlets": 68,
+   "stories": 326,
    "byFeed": {
-    "NewsAPI.ai": 287,
-    "World News API": 86,
+    "NewsAPI.ai": 747,
+    "World News API": 85,
     "Guardian": 22
    },
-   "filteredByCode": 535,
-   "checked": 44
+   "filteredByCode": 57,
+   "checked": 52
   },
   "2026-11-27": {
-   "articles": 925,
-   "outlets": 66,
-   "stories": 147,
+   "articles": 884,
+   "outlets": 67,
+   "stories": 303,
    "byFeed": {
-    "NewsAPI.ai": 286,
-    "World News API": 86,
+    "NewsAPI.ai": 736,
+    "World News API": 85,
     "Guardian": 17
    },
-   "filteredByCode": 536,
-   "checked": 43
+   "filteredByCode": 46,
+   "checked": 46
   }
  },
  "models": [
-  "fast: gemini-3.5-flash-lite (2), gemini-3.1-flash-lite (6)",
-  "writer: gemini-3.6-flash (1), gemini-3.5-flash (2), gemini-3-flash-preview (14), openai/gpt-oss-120b (1)",
-  "critic: openai/gpt-oss-120b (24), qwen/qwen3.8-27b (31), openai/gpt-oss-20b (27), allam-2-7b (15), gemini-3.5-flash-lite (6)",
-  "editor: gemini-3.6-flash (2), gemini-3.5-flash (1), openai/gpt-oss-120b (1)"
+  "fast: gemini-3.5-flash-lite (12), gemini-3.1-flash-lite (1), gemini-3.1-flash-lite-preview (3)",
+  "writer: gemini-3-flash-preview (14), gemini-3.5-flash-lite (1), gemini-3.1-flash-lite (1), gemini-3.6-flash (2), openai/gpt-oss-120b (2)",
+  "critic: openai/gpt-oss-120b (28), qwen/qwen3.8-27b (48), openai/gpt-oss-20b (18), gemini-3.5-flash-lite (3), allam-2-7b (8)",
+  "editor: openai/gpt-oss-120b (2), gemini-3.5-flash (2)"
  ],
  "usage": {
   "fast": {
-   "gemini-3.5-flash-lite": 2,
-   "gemini-3.1-flash-lite": 6
+   "gemini-3.5-flash-lite": 12,
+   "gemini-3.1-flash-lite": 1,
+   "gemini-3.1-flash-lite-preview": 3
   },
   "writer": {
-   "gemini-3.6-flash": 1,
-   "gemini-3.5-flash": 2,
    "gemini-3-flash-preview": 14,
-   "openai/gpt-oss-120b": 1
+   "gemini-3.5-flash-lite": 1,
+   "gemini-3.1-flash-lite": 1,
+   "gemini-3.6-flash": 2,
+   "openai/gpt-oss-120b": 2
   },
   "critic": {
-   "openai/gpt-oss-120b": 24,
-   "qwen/qwen3.8-27b": 31,
-   "openai/gpt-oss-20b": 27,
-   "allam-2-7b": 15,
-   "gemini-3.5-flash-lite": 6
+   "openai/gpt-oss-120b": 28,
+   "qwen/qwen3.8-27b": 48,
+   "openai/gpt-oss-20b": 18,
+   "gemini-3.5-flash-lite": 3,
+   "allam-2-7b": 8
   },
   "editor": {
-   "gemini-3.6-flash": 2,
-   "gemini-3.5-flash": 1,
-   "openai/gpt-oss-120b": 1
+   "openai/gpt-oss-120b": 2,
+   "gemini-3.5-flash": 2
   }
  },
  "evals": {
-  "storiesWritten": 103,
-  "storiesDropped": 17,
-  "facts": 415,
-  "factsRejected": 12,
-  "sentences": 219,
-  "sentencesDroppedCritic": 9,
-  "sentencesDroppedNumbers": 52,
+  "storiesWritten": 105,
+  "storiesDropped": 19,
+  "facts": 409,
+  "factsRejected": 8,
+  "sentences": 243,
+  "sentencesDroppedCritic": 8,
+  "sentencesDroppedNumbers": 35,
   "whatChangedRejected": 2
  },
  "cache": {
-  "hits": 129,
-  "misses": 4
+  "hits": 120,
+  "misses": 26
  },
  "note": "Each brief dated D covers news published on D-1. Free developer tiers: NewsAPI.ai, World News API, Guardian Open Platform, plus RBI and SEBI press releases."
 }

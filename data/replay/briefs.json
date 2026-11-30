@@ -4,87 +4,107 @@
   "day": "2026-11-26",
   "items": [
    {
-    "storyId": "1-09",
-    "why": "Direct impact on cash flow from auto PLI payouts.",
+    "storyId": "1-10",
+    "why": "Higher PLI payouts boost EV demand, may raise parts orders.",
     "tag": "Your sector"
    },
    {
-    "storyId": "1-01",
-    "why": "Proposed US tariffs signal macro export/supply disruption.",
-    "tag": "Your market"
+    "storyId": "1-34",
+    "why": "Duty changes on steel/lithium could alter component costs.",
+    "tag": "Your sector"
    },
    {
-    "storyId": "1-10",
-    "why": "Strong auto retail growth signals higher OEM component demand.",
-    "tag": "Your market"
+    "storyId": "1-31",
+    "why": "TVS's ₹2,000 cr spend may drive demand for EV components.",
+    "tag": "Watchlist"
    },
    {
     "storyId": "1-02",
-    "why": "New 2W EV competitor investment in local supply chain.",
-    "tag": "Your sector"
-   },
-   {
-    "storyId": "1-41",
-    "why": "New entrant in Indian 2W EV space increases target OEM base.",
+    "why": "Two‑wheel sales surge, boosting potential orders for EV parts.",
     "tag": "Your market"
    },
    {
-    "storyId": "1-04",
-    "why": "New Big Tech duty of care law passed in Australia.",
-    "tag": "Outside your bubble"
+    "storyId": "1-12",
+    "why": "Tata Steel's deal review may affect steel prices for parts.",
+    "tag": "Your sector"
+   },
+   {
+    "storyId": "1-30",
+    "why": "Auto price hikes could compress margins, affect parts pricing.",
+    "tag": "Your market"
    }
   ],
-  "editorModel": "gemini-3.6-flash"
+  "editorModel": "openai/gpt-oss-120b"
  },
  {
   "personaId": "james",
   "day": "2026-11-26",
   "items": [
    {
-    "storyId": "1-01",
-    "why": "Proposed US tariffs on China and India impact key fund markets.",
-    "tag": "Your market"
-   },
-   {
-    "storyId": "1-30",
-    "why": "AI stock plunge directly affects TSMC and Samsung holdings.",
+    "storyId": "1-37",
+    "why": "Tech sector pullbacks impact core holdings TSMC, Samsung.",
     "tag": "Watchlist"
    },
    {
     "storyId": "1-29",
-    "why": "Major Indian fintech IPO renewal signals sentiment for India tech.",
-    "tag": "Your market"
+    "why": "New digital controls directly impact HDFC Bank and ICICI.",
+    "tag": "Watchlist"
    },
    {
     "storyId": "1-18",
-    "why": "Rising compliance costs and tariffs threaten $72B Indian exports.",
+    "why": "Strong foreign inflows and market rally boost India book.",
     "tag": "Your market"
    },
    {
-    "storyId": "1-17",
-    "why": "US inflation jump could delay Fed cuts, impacting Asia capital flows.",
+    "storyId": "1-51",
+    "why": "Major Indian fintech IPO benchmark affects India valuation.",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "1-25",
+    "why": "US tariff exemptions mitigate trade risks for India exposure.",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "1-11",
+    "why": "Rising US PCE inflation pressures global rates and Asian equity risk.",
     "tag": "Outside your bubble"
    }
   ],
-  "editorModel": "gemini-3.6-flash"
+  "editorModel": "gemini-3.5-flash"
  },
  {
   "personaId": "meera",
   "day": "2026-11-27",
   "items": [
    {
-    "storyId": "2-81",
-    "why": "Competitor Uno Minda expands e-axle capacity this fiscal.",
+    "storyId": "2-86",
+    "why": "Peer benchmark on protecting margins from input cost shifts.",
     "tag": "Watchlist"
    },
    {
-    "storyId": "2-63",
-    "why": "Supply chain shifts expected to squeeze customer margins.",
+    "storyId": "2-93",
+    "why": "Highlights margin resilience for component suppliers vs OEMs.",
     "tag": "Your sector"
    },
    {
-    "storyId": "2-58",
-    "why": "Strait of Hormuz mines and refinery strike push oil higher.",
+    "storyId": "2-85",
+    "why": "Key OEM customer consolidates its body-building supply chain.",
+    "tag": "Watchlist"
+   },
+   {
+    "storyId": "2-95",
+    "why": "Expanded charging infra drives EV adoption and OEM orders.",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "2-67",
+    "why": "Friction at TVS family ownership could impact key OEM client.",
+    "tag": "Watchlist"
+   },
+   {
+    "storyId": "2-88",
+    "why": "Proposed tariffs could disrupt broader export trade dynamics.",
     "tag": "Outside your bubble"
    }
   ],
@@ -95,34 +115,34 @@
   "day": "2026-11-27",
   "items": [
    {
-    "storyId": "2-59",
-    "why": "US tariffs raise risk for Indian exporters, hit Reliance",
+    "storyId": "2-88",
+    "why": "Tariffs could pressure Indian exporters, hit Reliance & IT.",
     "tag": "Your market"
    },
    {
-    "storyId": "2-46",
-    "why": "Retaliatory tariffs may pressure Indian import‑heavy firms",
+    "storyId": "2-60",
+    "why": "Rupee slip adds currency risk to India equity positions.",
     "tag": "Your market"
-   },
-   {
-    "storyId": "2-57",
-    "why": "Higher rates increase financing costs for Samsung",
-    "tag": "Watchlist"
-   },
-   {
-    "storyId": "2-86",
-    "why": "Tech rally may lift TSMC, Alibaba, Tencent",
-    "tag": "Watchlist"
    },
    {
     "storyId": "2-55",
-    "why": "Supply cut could tighten TSMC's component flow",
-    "tag": "Your sector"
+    "why": "RBI gold shift hints tighter liquidity, may dent sentiment.",
+    "tag": "Your market"
    },
    {
-    "storyId": "2-87",
-    "why": "AI‑driven demand may boost regional semiconductor orders",
-    "tag": "Your sector"
+    "storyId": "2-66",
+    "why": "US chip curbs may limit financing for TSMC & Samsung.",
+    "tag": "Watchlist"
+   },
+   {
+    "storyId": "2-94",
+    "why": "7.6% Q2 GDP forecast supports Indian growth, boosts equities.",
+    "tag": "Your market"
+   },
+   {
+    "storyId": "2-68",
+    "why": "Nvidia halts Asian shipments, raising Singapore cloud risk.",
+    "tag": "Outside your bubble"
    }
   ],
   "editorModel": "openai/gpt-oss-120b"
