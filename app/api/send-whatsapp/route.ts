@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
-import { formatDay, getStory, pickDay, siteUrl } from '@/lib/data';
+import { getStory, pickDay, siteUrl } from '@/lib/data';
 import { readerAsPersona, rowAsBrief } from '@/lib/me';
 import { ensureUserBriefs, loadProfile, seenInRows } from '@/lib/reader';
 import { buildWhatsApp } from '@/lib/whatsapp';
-import { normalisePhone, sendWhatsApp, storyLine, whatsappConfigured } from '@/lib/whatsapp-send';
+import { normalisePhone, sendWhatsApp, whatsappConfigured } from '@/lib/whatsapp-send';
 
 export const runtime = 'nodejs';
 
@@ -28,12 +28,7 @@ export async function POST(req: Request) {
   const base = siteUrl();
   const persona = readerAsPersona(me.profile);
   const msg = buildWhatsApp(persona, rowAsBrief(row, day), getStory, base, { seen: (s) => seenInRows(rows, s), link: (s) => `${base}/s/${s.id}?me=1` });
-  const stories = (row?.items ?? []).slice(0, 6).map((it, i) => {
-    const s = getStory(it.storyId);
-    return { line: s ? storyLine(i + 1, s.headline, s.trust, it.why, `${base}/s/${s.id}`) : '' };
-  }).filter((x) => x.line);
-
-  const r = await sendWhatsApp(to, { firstName: persona.name.split(' ')[0], dayLabel: formatDay(day), stories, text: msg.text });
+  const r = await sendWhatsApp(to, { params: msg.params, short: msg.short, text: msg.text });
   if (!r.ok) return NextResponse.json({ error: r.error }, { status: 502 });
   sent.set(me.userId, [...recent, now]);
   return NextResponse.json({ ok: true, to: `+${to.slice(0, 2)} ••••• ${to.slice(-4)}`, mode: r.mode });

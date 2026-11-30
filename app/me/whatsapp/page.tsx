@@ -37,7 +37,7 @@ export default async function MyWhatsApp({ searchParams }: { searchParams: Promi
             <SendWhatsApp day={day} enabled={whatsappConfigured()} hasNumber={Boolean(me.profile.whatsapp_number)} />
             <div className="card stack" style={{ gap: 8 }}>
               <div className="spread"><span className="small muted">Template body</span><span className={msg.fits ? 'ok' : 'err'}>{msg.chars.toLocaleString('en-IN')} / {WHATSAPP_BODY_LIMIT.toLocaleString('en-IN')} characters</span></div>
-              <p className="small">One message, readable without a tap: each story with its trust label and why it matters to you. Full summaries stay on the web.</p>
+              <p className="small">One message, readable without a tap: {msg.short ? 'your 2-minute brief as 3 stories, each with its trust label and why it matters to you' : '6 stories, each with its trust label and a link (why-you lines on the web)'}. WhatsApp caps a message at 1,024 characters, so 10-minute readers also get 6 here; the full brief is on the web.</p>
               <p className="small">{whatsappConfigured() ? <><span className="ok">Real:</span> sent through the WhatsApp Cloud API to your number.</> : <><span className="mock">Not yet switched on:</span> sending through the WhatsApp Cloud API.</>}</p>
             </div>
             <div className="row"><CopyText text={msg.text} label="Copy message text" /></div>

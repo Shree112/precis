@@ -119,14 +119,13 @@ export function Walkthrough(f: FilmProps) {
 
         {/* 4 · Brief */}
         <div className={`scene ${scene === 3 ? 'on' : ''}`}>
-          <div className="stack" style={{ gap: 12 }}>
+          <div className="stack" style={{ gap: 10 }}>
             <span className="eyebrow accent">Step 4 · Tomorrow, 7:00</span>
-            <h2>Good morning, {f.first}.</h2>
+            <h2 style={{ marginBottom: 2 }}>Good morning, {f.first}.</h2>
             {f.stories.slice(0, 3).map((s, i) => (
-              <div key={s.headline} className="card pop" style={{ padding: 16, animationDelay: `${0.2 + i * 0.35}s` }}>
-                <div className="row" style={{ gap: 8 }}><span className="num">{i + 1}</span><span className={`chip ${s.trust}`}>{s.trust}</span><span className="chip tag">{s.tag}</span></div>
-                <p className="ink" style={{ fontWeight: 500, marginTop: 8, letterSpacing: '-0.01em' }}>{s.headline}</p>
-                <p className="why small" style={{ marginTop: 4 }}><span className="spark">✦</span> {s.why}</p>
+              <div key={s.headline} className="card pop" style={{ padding: '10px 14px', animationDelay: `${0.2 + i * 0.35}s` }}>
+                <div className="row" style={{ gap: 8, flexWrap: 'nowrap', alignItems: 'flex-start' }}><span className="num">{i + 1}</span><span className="ink" style={{ fontWeight: 500, letterSpacing: '-0.01em', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', minWidth: 0, flex: 1 }}>{s.headline}</span><span className={`chip ${s.trust}`} style={{ flexShrink: 0 }}>{s.trust}</span></div>
+                <p className="why small" style={{ marginTop: 4, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}><span className="spark">✦</span> {s.why} <span className="muted">· {s.tag}</span></p>
               </div>
             ))}
           </div>
@@ -170,7 +169,7 @@ export function Walkthrough(f: FilmProps) {
               <h2>In your inbox and on WhatsApp.</h2>
               <p className="muted">One editorial email and one WhatsApp message at 7:00. Every story links to its sources, and the brief learns from what you mark useful.</p>
             </div>
-            <div className="wa-bubble pop" style={{ fontSize: 12.5, maxHeight: 330, overflow: 'hidden', animationDelay: '0.3s', marginLeft: 8 }}>{f.whatsapp}<span className="wa-time">7:00 am</span></div>
+            <div className="wa-bubble pop wt-wa" style={{ fontSize: 12.5, overflow: 'hidden', animationDelay: '0.3s', marginLeft: 8 }}>{f.whatsapp}<span className="wa-time">7:00 am</span></div>
           </div>
         </div>
       </div>

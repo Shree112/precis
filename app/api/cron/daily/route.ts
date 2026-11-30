@@ -7,7 +7,7 @@ import { ensureUserBriefs, seenInRows } from '@/lib/reader';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import type { Profile } from '@/lib/topics';
 import { buildWhatsApp } from '@/lib/whatsapp';
-import { normalisePhone, sendWhatsApp, storyLine, whatsappConfigured } from '@/lib/whatsapp-send';
+import { normalisePhone, sendWhatsApp, whatsappConfigured } from '@/lib/whatsapp-send';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -69,8 +69,7 @@ export async function GET(req: Request) {
       const to = normalisePhone(p.whatsapp_number ?? '');
       if (p.whatsapp_opt_in && to && whatsappConfigured()) {
         const msg = buildWhatsApp(persona, rowAsBrief(row, day), getStory, base, { seen, link });
-        const stories = row.items.slice(0, 6).map((it, i) => { const s = getStory(it.storyId); return { line: s ? storyLine(i + 1, s.headline, s.trust, it.why, `${base}/s/${s.id}`) : '' }; }).filter((x) => x.line);
-        const r = await sendWhatsApp(to, { firstName: persona.name.split(' ')[0], dayLabel: formatDay(day), stories, text: msg.text });
+        const r = await sendWhatsApp(to, { params: msg.params, short: msg.short, text: msg.text });
         if (r.ok) report.whatsapp += 1; else report.errors.push(`whatsapp ${p.user_id.slice(0, 6)}: ${r.error}`);
       }
       await sb.from('profiles').update({ last_sent_on: due.localDate }).eq('user_id', p.user_id);
