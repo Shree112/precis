@@ -80,7 +80,7 @@ export default async function Landing() {
         <section className="hero">
           <div className="wrap wide heroGrid" style={{ paddingBottom: 0 }}>
             <div className="stack" style={{ gap: 26 }}>
-              <span className="ai rise" style={{ alignSelf: 'flex-start' }}><span aria-hidden="true">✦</span> Précis AI · for leaders in India &amp; Asia</span>
+              <span className="ai rise" style={{ alignSelf: 'flex-start' }}><span aria-hidden="true">✦</span> Précis AI · for business leaders, wherever you are</span>
               <h1 className="display rise d1">The morning,<br /><em>distilled.</em></h1>
               <p className="lede rise d2">Précis AI reads 1,000+ business articles overnight, checks every line against its sources, and hands you the six stories that matter most to you and your company, before your first meeting.</p>
               <div className="row rise d3" style={{ gap: 12, alignItems: 'flex-start' }}>
