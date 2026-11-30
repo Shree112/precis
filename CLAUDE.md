@@ -2,7 +2,46 @@
 
 Read this first. It records everything built so far for Shree's **Media.net APM case study** (Topic 2: "Summarize 1,000+ daily news articles for executives using GPT; define summarization logic, filters and delivery format"), where everything lives, and what is left.
 
-Last updated: Mon 30 Nov 2026, 13:45 IST.
+Last updated: Mon 30 Nov 2026, 16:15 IST. **Start with §0 (latest session), then §5 (what's left).**
+
+---
+
+## 0. Latest session (30 Nov, 15:00–16:15 IST): what changed and where things stand
+
+Everything below is committed and pushed (`4944a8b` "Sectors, any delivery time with time zone, compact Why Précis, bylines, Thursday-first brief, phone fixes") and live on Vercel. Local folder was clean after the push.
+
+**1. More sectors (onboarding + ranking).** `lib/topics.ts` `SECTORS` now has 30 industries. Added: Metals & mining, Chemicals, Agriculture, Fintech, Insurance, Shipping & ports, Travel & hospitality, Healthcare, Defence. Each has a word list in `SECTOR_WORDS`, so they rank without changing the pipeline's Triage tags. Free-text "Other" sector was discussed and **dropped on purpose** (the replay pool is ~60 stories/day, so a niche custom sector would show a thin brief in a demo); it is a possible Phase 2 interview line only.
+- Sector and news-type matching is now **whole-word** (`norm()` + `hasWord()` in `lib/topics.ts`, used by `scoreFor`/`inSector` in `lib/editor.ts`). Before, "rice" matched "price", "port" matched "report"/"exports", "LIC" matched "public". A word ending in a space or hyphen means whole word only; otherwise it matches a word start (stems like "advertis").
+- `/api/profile` accepts `SECTORS ∪ TOPICS`. `/api/draft-profile` fallback rules cover the new sectors (insurance, metals/steel, chemicals, agri, defence, hotels/travel, shipping/ports).
+- In the current replay, Healthcare, Chemicals, Insurance and Pharma have 0 stories; a reader who picks only those still gets a full brief from other signals.
+
+**2. Delivery time: any time + time zone.** New `lib/zones.ts`: ~28 IANA zones labelled by GMT offset ("GMT+5:30 · India"), `canonicalZone()` (Chrome reports `Asia/Calcutta`; mapped to `Asia/Kolkata`), `timeLabel()` ("7:30 pm"), `validTime()` (HH:MM). Onboarding has its own "Delivery time" card: time zone select (left, defaults to the device zone, marked "(this device)") + native time input (any time, 5-min steps) + quick picks 6/7/8/9 am. Stacks into one column under 460 px. `DELIVERY_TIMES` was removed. `/me` header shows "7:00 am GMT+5:30"; emails show the 12-hour time.
+- `/api/cron/daily` `dueNow()` now handles slots near midnight (a 23:45 slot checked at 00:15 counts as yesterday's slot, so no miss and no double send). Tested.
+
+**3. Landing "Why Précis" redesign (option B chosen).** `FEATURES` replaced by `WHY` in `app/page.tsx`: 9 small tiles, each with a marker ("2 · 5 · 10", "20 → 1", "30 sec", "6 + why", "[1] [2]", "Δ", "7:00", "Ask", "1 tap"), title and one line; no "Précis AI" badges; S11 Ask and S8 Forward carry a small "Preview" tag. Desktop/tablet: 3 per row. **Phones (≤760 px): compact list** (marker left, title + line right, thin rules, no boxes, ~775 px for all nine). Shree tried a 2×2 + "See all 9" variant and chose the compact list instead. CSS: `.whyTiles` in `app/globals.css`. Old `.features` CSS is unused but left in.
+
+**4. Author bylines.** `Source.author?` in `lib/types.ts`. `scripts/pull.mjs` `authorOf()` reads NewsAPI.ai `authors[]`, World News API `authors`/`author`, Guardian `fields.byline` (added `byline` to show-fields); drops emails/links/junk, max two names. `scripts/build-replay.mjs` carries `author` into each source. `byline(story)` in `lib/data.ts` picks the first non-filing source with an author and counts the other outlets. Shown as "Mint · By Priya Sharma · +3 more outlets" under each headline on brief cards (`<Byline>` in `components/ui.tsx`; sample, `/me`, `/try`), in the email (`lib/email.ts`), and "By …" next to each source on the story page. Until the replay is rebuilt, cards show outlet + count only.
+- **Build replay run #7** was started from Chrome at ~16:08 IST with `refetch = newsapi,worldnews,guardian` (re-pulls with authors and replaces the openpr.com press-release-heavy NewsAPI.ai cache). About 15 min; it commits `data/replay/*.json` to `main`. **Check it:** green run, `data/replay/meta.json` intake (~800 real articles/day expected, far fewer `filteredByCode`), how many sources have `author`, and that sample briefs still have 6 stories. Then `git pull` locally before any new push. If it failed (Gemini free-tier quota), re-run with empty `refetch` the next day after 13:30 IST.
+
+**5. Brief pages open on Thursday; day switch moved.** `pickDay(day, fallback)` + `firstDay` in `lib/data.ts`. `/me`, `/me/email`, `/me/whatsapp`, `/try`, `/brief/[persona]` default to **Thu 26 Nov** so readers see Thursday, then Friday's "what changed". The Thu/Fri switch moved out of the header into `<DaySwitch>` (`components/ui.tsx`), placed just above the 2/5/10-minute buttons, with "Then open Fri, 27 Nov: stories you've seen show only what changed." `MeNav` keeps the day switch only on the Email and WhatsApp views; `TopBar` has `dayInHeader={false}` on sample briefs. Landing links to sample briefs still pass the latest day explicitly.
+
+**6. Phone and screen-size fixes.** Checked every page (landing, onboarding both steps, sample briefs, story pages, trial brief, email, WhatsApp, login, about, privacy) at 320, 360, 390, 414, 768, 1024, 1280, 1440 px in Paper and Midnight with a Playwright script that flags any element past the screen edge, even inside clipped containers: 0 issues. `/me` not checked (needs a login; same card styles). Fixes made:
+- Hero badge ("Précis AI · for business leaders, wherever you are") was cut off on phones; now a two-line capsule under 560 px (`.ai.heroBadge`, the second line is a `<b>`).
+- Gradient headline words (`h1/h2 em`) clipped their last letter ("every story" lost the y's tail); now padded.
+- `.ai` badges have `max-width: 100%` and wrap under 380 px (the story page "Written and fact-checked by Précis AI" overflowed at 320).
+- Sample-brief header keeps reader + theme on one line from 371 to 760 px.
+
+**7. WhatsApp status (checked 15:20 IST in WhatsApp Manager, Précis account).** `precis_brief` and `precis_brief_short`: still **In review**. `hello_world` (Meta sample): **Active**. Idea not yet done: send `hello_world` from the Précis number to test token, phone ID, balance and delivery before the real templates are approved.
+
+**8. Email lands in spam (diagnosed, not fixed).** Cause is sender reputation, not content: a brand-new Gmail sending via SMTP, and every link points to the shared `vercel.app` domain. Headers are already right (plain-text part, List-Unsubscribe, Reply-To, inline logo). Options put to Shree, **no decision yet**: (a) recipients mark "Not spam" / add to contacts; (b) a note after sign-up and after "Send to my inbox": "Your first brief may land in spam; mark it Not spam" (~10 min, free); (c) own domain (~₹100–800/yr) + Resend free plan with SPF/DKIM/DMARC (~1 hour; also gives the site a real address). Recommendation: (b) now; (c) only if a proper domain is wanted anyway.
+
+**9. Working setup notes.**
+- Claude in Chrome only connects when the extension is signed into the **same Claude account and organisation as the chat**. When it showed "connected" but Claude saw no browsers, that was the cause.
+- How Claude worked this session: cloned the public repo in the cloud workspace, built and tested there (`next build`, Playwright screenshots), then wrote changed files into `C:\Users\ahuja\Desktop\precis` through the desktop-app folder link (`device_commit_files`); Shree pushed from PowerShell. The desktop-app Linux shell has no GitHub login, so it cannot push; git commands there that delete lock files also fail without delete permission.
+- Next.js 16 `next build` writes an `AGENTS.md` into the repo root; it is not part of the project, don't commit it.
+
+**Open decisions for Shree:** spam fix (b and/or c above); whether to drop the "Only what's new" / Delivery sections on phones to shorten the landing page (~7,600 px tall on a phone; Delivery ~1,300 px, Walkthrough ~1,200, Updates ~950).
+
 
 ---
 
@@ -42,7 +81,12 @@ Deck changes on 30 Nov (voice-note peer review): 8 pain points (5 Must, 2 Should
 | S9 | Outlet controls | Phase 2 |
 | S10 | Sponsored card | Phase 2 |
 | S11 | Ask Précis | Phase 2 (built as preview) |
-| S12–S15 | Urgent alerts, audio, premium sources, regional language | Phase 3 |
+| S12 | Big-event section (opt-in) | Phase 2 |
+| S13 | Off the clock: one hobby story | Phase 2 (greyed "coming soon" card in onboarding) |
+| S14 | Urgent alerts, only if critical | Phase 3 |
+| S15 | Premium sources via newsletters | Phase 3 |
+
+The deck (v2, Media.net APM Case Deck PDF) is the source of truth for pain points (8) and solutions (15). The prototype follows it; do not add greyed-out features the deck does not list.
 
 ---
 
@@ -163,12 +207,14 @@ Deck changes on 30 Nov (voice-note peer review): 8 pain points (5 Must, 2 Should
 
 ## 5. What's left (in order)
 
-1. **WhatsApp go-live:** wait for `precis_brief` and `precis_brief_short` to show **Active** (WhatsApp Manager → Message templates, Précis account). Then on the live site: Profile → turn on WhatsApp + enter a number → `/me/whatsapp` → Send. If it errors, read the message (common: template not approved, token lacks the Précis WABA, payment). Display name "Précis" may still be under review (messages still arrive, shown from the number).
+1. **WhatsApp go-live:** (still In review at 15:20 IST 30 Nov; `hello_world` is Active and can be used to test the send path now) wait for `precis_brief` and `precis_brief_short` to show **Active** (WhatsApp Manager → Message templates, Précis account). Then on the live site: Profile → turn on WhatsApp + enter a number → `/me/whatsapp` → Send. If it errors, read the message (common: template not approved, token lacks the Précis WABA, payment). Display name "Précis" may still be under review (messages still arrive, shown from the number).
 2. When a WhatsApp send works: change slide 07's prototype box from "mocked: WhatsApp send" to say WhatsApp sending is real; optionally update `/about`'s real-vs-mocked table.
-3. **End-to-end test as a new user:** /onboarding (check industry-only sectors, pre-ticked news types, delivery-time picker) → create account → /me (Edit my brief settings) → Useful / Not for me → Fri → story Ask → /me/email "Send to my inbox" (check subject, logo, spam) → /me/whatsapp. Then test the scheduled job with the `?force=1` curl above, and check the "Deliver briefs" Action runs every 30 min.
-4. **Refresh the news:** run "Build replay" with `refetch = newsapi` (after 13:30 IST, when Gemini's quota resets) to replace the press-release-heavy cached pull. Check `data/replay/meta.json`. Pull before pushing afterwards.
+3. **End-to-end test as a new user:** /onboarding (check the 30 sectors, pre-ticked news types, time zone + any-time delivery picker) → create account → /me (Edit my brief settings) → Useful / Not for me → Fri → story Ask → /me/email "Send to my inbox" (check subject, logo, spam) → /me/whatsapp. Then test the scheduled job with the `?force=1` curl above, and check the "Deliver briefs" Action runs every 30 min.
+4. **Check Build replay run #7** (started 16:08 IST 30 Nov, `refetch = newsapi,worldnews,guardian`): see §0 item 4. Then `git pull` locally. Update the deck's funnel numbers (slide 03) or the landing funnel if the new intake differs a lot.
 5. Renew the WhatsApp token before ~29 Jan 2027 (System users → precis-bot → Generate token: app Precis Brief, whatsapp_business_messaging + whatsapp_business_management) and update Vercel.
-6. Optional: `GROQ_API_KEY` in Vercel; landing walkthrough still uses "COO · Sona BLW" for Meera's sample (company name); geography filter; North Star event logging; outlet block (S9).
+6. **Spam:** decide between the in-app "check spam" note and an own domain + Resend (§0 item 8).
+7. **`/about` is stale:** its real-vs-mocked table still says the scheduled email send is off (it is live via the "Deliver briefs" Action) and WhatsApp sending is not connected (code is live; only template approval is pending).
+8. Optional: `GROQ_API_KEY` in Vercel; landing walkthrough still uses "COO · Sona BLW" for Meera's sample (company name); geography filter; North Star event logging; outlet block (S9).
 
 ### Interview talking points already prepared
 - Free tiers → replay; production = paid feed, same pipeline, about 10–15 min a night, then about 5–10 s per reader for the Editor
