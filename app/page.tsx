@@ -85,7 +85,7 @@ export default async function Landing() {
               <p className="lede rise d2">Précis AI reads 1,000+ business articles overnight, checks every line against its sources, and hands you the six stories that matter most to you and your company, before your first meeting.</p>
               <div className="row rise d3" style={{ gap: 12, alignItems: 'flex-start' }}>
                 {user ? <Link className="btn primary lg" href="/me">Open my brief</Link> : <GoogleButton />}
-                {!user && <Link className="btn lg" href="/onboarding">Try setup first</Link>}
+                {!user && <Link className="btn lg try" href="/onboarding">Try it, no sign-up</Link>}
               </div>
               <div className="signals rise d4"><span>Free while in preview</span><span>Thirty-second setup</span><span>Email &amp; WhatsApp at 7:00</span></div>
             </div>
