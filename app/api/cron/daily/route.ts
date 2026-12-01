@@ -53,7 +53,7 @@ export async function GET(req: Request) {
 
   const day = days[days.length - 1];
   const base = siteUrl();
-  const { data: profiles } = await sb.from('profiles').select('*').limit(200);
+  const { data: profiles } = await sb.from('profiles').select('*').limit(200); if (!(profiles ?? []).length) { const { error: pe } = await sb.from('profiles').select('user_id').limit(1); return NextResponse.json({ error: 'Could not read readers: SUPABASE_SERVICE_ROLE_KEY must be the secret key, not the publishable one', detail: pe?.message ?? 'no rows visible' }, { status: 500 }); }
   const { data: users } = await sb.auth.admin.listUsers({ perPage: 1000 });
   const emailOf = new Map((users?.users ?? []).map((u) => [u.id, u.email ?? '']));
   const started = Date.now();
