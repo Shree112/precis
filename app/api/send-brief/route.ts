@@ -3,7 +3,7 @@ import { sendMail } from '@/lib/mailer';
 import { getBrief, getPersona, getStory, pickDay, siteUrl } from '@/lib/data';
 import { renderEmail } from '@/lib/email';
 import { readerAsPersona, rowAsBrief } from '@/lib/me';
-import { timeLabel } from '@/lib/zones';
+import { nowIn, timeLabel } from '@/lib/zones';
 import { ensureUserBriefs, loadProfile, seenInRows } from '@/lib/reader';
 
 export const runtime = 'nodejs';
@@ -16,7 +16,7 @@ const PER_ADDRESS = 3;
 const PER_DAY = Number(process.env.EMAIL_DAILY_CAP || 40);
 
 export async function POST(req: Request) {
-  let body: { personaId?: string; day?: string; to?: string; website?: string; mode?: string };
+  let body: { personaId?: string; day?: string; to?: string; website?: string; mode?: string; tz?: string };
   try { body = await req.json(); } catch { return NextResponse.json({ error: 'Bad request' }, { status: 400 }); }
   if (body.website) return NextResponse.json({ ok: true }); // honeypot field: bots fill it, people don't
 
@@ -28,7 +28,7 @@ export async function POST(req: Request) {
     const d = pickDay(body.day);
     const rows = await ensureUserBriefs(me.profile, d);
     const r = renderEmail(readerAsPersona(me.profile), rowAsBrief(rows.find((x) => x.day === d), d), getStory, siteUrl(), {
-      seen: (s) => seenInRows(rows, s), link: (s) => `${siteUrl()}/s/${s.id}?me=1`, openUrl: `${siteUrl()}/me?day=${d}`, time: timeLabel(me.profile.delivery_time),
+      seen: (s) => seenInRows(rows, s), link: (s) => `${siteUrl()}/s/${s.id}?me=1`, openUrl: `${siteUrl()}/me?day=${d}`, time: timeLabel(nowIn(me.profile.timezone || body.tz || 'Asia/Kolkata')), // a manual send shows when it was actually sent
     });
     mine = { ...r, to: me.email.toLowerCase() };
   }
@@ -48,7 +48,7 @@ export async function POST(req: Request) {
   if (today !== day) { day = today; total = 0; sent.clear(); }
   if (total >= PER_DAY || (sent.get(to) ?? 0) >= PER_ADDRESS) return NextResponse.json({ error: 'Daily sending limit reached for this demo. Try again tomorrow.' }, { status: 429 });
 
-  const { subject, html, text } = mine ?? renderEmail(persona!, brief!, getStory, siteUrl());
+  const { subject, html, text } = mine ?? renderEmail(persona!, brief!, getStory, siteUrl(), { time: timeLabel(nowIn(body.tz || 'Asia/Kolkata')) });
   try {
     await sendMail(to, mine ? subject : `${subject} (sample reader: ${persona!.name.split(' ')[0]})`, html, text);
     sent.set(to, (sent.get(to) ?? 0) + 1);

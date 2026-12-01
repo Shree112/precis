@@ -79,3 +79,14 @@ export const validTime = (t: unknown): string | null => {
   const m = String(t ?? '').match(/^([01]\d|2[0-3]):([0-5]\d)$/);
   return m ? `${m[1]}:${m[2]}` : null;
 };
+
+/** The current wall-clock time ("HH:MM") in a time zone, for "sent at" lines. */
+export function nowIn(zone: string, at = new Date()): string {
+  const z = canonicalZone(zone) || 'Asia/Kolkata';
+  try {
+    const p = new Intl.DateTimeFormat('en-GB', { timeZone: z, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(at);
+    const h = p.find((x) => x.type === 'hour')?.value ?? '07';
+    const m = p.find((x) => x.type === 'minute')?.value ?? '00';
+    return `${h}:${m}`;
+  } catch { return '07:00'; }
+}

@@ -145,7 +145,7 @@ export function SendBrief({ personaId, day, myEmail }: { personaId?: string; day
     if (!myEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(to.trim())) { setError('Enter a valid email address.'); return; }
     setState('busy'); setError(null);
     try {
-      const r = await fetch('/api/send-brief', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(myEmail ? { mode: 'me', day, website: hp } : { personaId, day, to, website: hp }) });
+      const r = await fetch('/api/send-brief', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...(myEmail ? { mode: 'me' } : { personaId, to }), day, website: hp, tz: Intl.DateTimeFormat().resolvedOptions().timeZone }) });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || 'Something went wrong');
       setState('done');
