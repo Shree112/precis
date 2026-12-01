@@ -12,4 +12,4 @@ jobs:
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
-          curl -fsS --max-time 90 -H "Authorization: Bearer $CRON_SECRET" https://precis-brief.vercel.app/api/cron/daily
+          curl --fail-with-body -sS --max-time 90 -H "Authorization: Bearer $CRON_SECRET" https://precis-brief.vercel.app/api/cron/daily
