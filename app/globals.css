@@ -1,3 +1,7 @@
+
+/* Landing: the no-sign-up trial button gets a brand outline so it holds its own next to the dark Google button */
+.btn.try { border: 1.5px solid var(--violet); color: var(--violet); font-weight: 600; }
+.btn.try:hover { border-color: var(--violet); background: rgba(155, 126, 255, 0.1); }
 /* Précis design system: quiet, dark, premium. Media.net palette (darkest #0f0f10, purple #4225a6 / #9b7eff, razzmatazz #d51254, titan white, magnolia) and DM Sans. */
 :root {
   --bg: #0f0f10;
