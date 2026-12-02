@@ -9,6 +9,7 @@ import type { Profile } from '@/lib/topics';
 import { buildWhatsApp } from '@/lib/whatsapp';
 import { normalisePhone, sendWhatsApp, whatsappConfigured } from '@/lib/whatsapp-send';
 import { timeLabel } from '@/lib/zones';
+import { unsubUrl } from '@/lib/unsub';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -73,8 +74,9 @@ export async function GET(req: Request) {
       const seen = (s: Parameters<typeof seenInRows>[1]) => seenInRows(rows, s);
       const link = (s: { id: string }) => `${base}/s/${s.id}?me=1`;
       const email = emailOf.get(p.user_id);
-      if (email && mailConfigured()) {
-        const m = renderEmail(persona, rowAsBrief(row, day), getStory, base, { seen, link, openUrl: `${base}/me?day=${day}`, time: timeLabel(p.delivery_time) });
+      const emailOn = (p as { email_opt_in?: boolean | null }).email_opt_in !== false; // off only after Unsubscribe
+      if (email && emailOn && mailConfigured()) {
+        const m = renderEmail(persona, rowAsBrief(row, day), getStory, base, { seen, link, openUrl: `${base}/me?day=${day}`, time: timeLabel(p.delivery_time), unsubUrl: unsubUrl(base, p.user_id) });
         await sendMail(email, m.subject, m.html, m.text);
         report.emails += 1;
       }
