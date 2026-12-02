@@ -15,7 +15,7 @@ const ACCENT = '#d51254'; // Media.net razzmatazz pink
 const PURPLE = '#4225a6';
 const trustColor: Record<string, string> = { Confirmed: '#1d7a52', Reported: '#4a5d86', Developing: '#a26a12' };
 
-export interface RenderOpts { seen?: (s: Story) => Story | undefined; link?: (s: Story) => string; openUrl?: string; time?: string }
+export interface RenderOpts { seen?: (s: Story) => Story | undefined; link?: (s: Story) => string; openUrl?: string; time?: string; unsubUrl?: string }
 
 /** Inline (cid) logo id; the mailer attaches the PNG under this id. */
 export const MARK_CID = 'precis-mark';
@@ -102,7 +102,7 @@ ${restHtml}
 </table>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px"><tr><td style="padding:20px 40px 0;font-family:${SANS};font-size:11.5px;line-height:1.7;color:${MUTED}">
 <span style="color:${trustColor.Confirmed}">&#9679;</span> Confirmed: two or more independent sources &nbsp; <span style="color:${trustColor.Reported}">&#9679;</span> Reported: one source &nbsp; <span style="color:${trustColor.Developing}">&#9679;</span> Developing: may change<br>
-<a href="${opts.openUrl ?? `${base}/brief/${persona.id}?day=${brief.day}`}" style="color:${MUTED}">Open in browser</a> &nbsp;·&nbsp; <a href="${base}/onboarding" style="color:${MUTED}">Change topics or time</a> &nbsp;·&nbsp; <a href="${base}/me" style="color:${MUTED}">Unsubscribe</a><br>
+<a href="${opts.openUrl ?? `${base}/brief/${persona.id}?day=${brief.day}`}" style="color:${MUTED}">Open in browser</a> &nbsp;·&nbsp; <a href="${base}/onboarding" style="color:${MUTED}">Change topics or time</a> &nbsp;·&nbsp; <a href="${opts.unsubUrl ?? `${base}/me`}" style="color:${MUTED}">Unsubscribe</a><br>
 Précis · a Media.net case prototype
 </td></tr></table>
 </td></tr></table></body></html>`;
@@ -116,6 +116,7 @@ Précis · a Media.net case prototype
     '',
     `Open the full brief: ${openUrl}`,
     `Change topics or time: ${base}/onboarding`,
+    ...(opts.unsubUrl ? [`Unsubscribe: ${opts.unsubUrl}`] : []),
     '',
     'Précis, a Media.net case prototype',
   ].join('\n');
