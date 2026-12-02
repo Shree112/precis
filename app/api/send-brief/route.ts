@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { sendMail } from '@/lib/mailer';
 import { getBrief, getPersona, getStory, pickDay, siteUrl } from '@/lib/data';
 import { renderEmail } from '@/lib/email';
+import { unsubUrl } from '@/lib/unsub';
 import { readerAsPersona, rowAsBrief } from '@/lib/me';
 import { nowIn, timeLabel } from '@/lib/zones';
 import { ensureUserBriefs, loadProfile, seenInRows } from '@/lib/reader';
@@ -21,7 +22,7 @@ export async function POST(req: Request) {
   if (body.website) return NextResponse.json({ ok: true }); // honeypot field: bots fill it, people don't
 
   // A signed-in reader emailing their own brief to their own address.
-  let mine: { subject: string; html: string; text: string; to: string } | null = null;
+  let mine: { subject: string; html: string; text: string; to: string; unsub: string } | null = null;
   if (body.mode === 'me') {
     const me = await loadProfile();
     if (!me?.profile || !me.email) return NextResponse.json({ error: 'Sign in first.' }, { status: 401 });
@@ -29,8 +30,9 @@ export async function POST(req: Request) {
     const rows = await ensureUserBriefs(me.profile, d);
     const r = renderEmail(readerAsPersona(me.profile), rowAsBrief(rows.find((x) => x.day === d), d), getStory, siteUrl(), {
       seen: (s) => seenInRows(rows, s), link: (s) => `${siteUrl()}/s/${s.id}?me=1`, openUrl: `${siteUrl()}/me?day=${d}`, time: timeLabel(nowIn(me.profile.timezone || body.tz || 'Asia/Kolkata')), // a manual send shows when it was actually sent
+      unsubUrl: unsubUrl(siteUrl(), me.userId),
     });
-    mine = { ...r, to: me.email.toLowerCase() };
+    mine = { ...r, to: me.email.toLowerCase(), unsub: unsubUrl(siteUrl(), me.userId) };
   }
   const to = mine ? mine.to : (body.to ?? '').trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(to) || to.length > 120) return NextResponse.json({ error: 'Enter a valid email address.' }, { status: 400 });
@@ -50,7 +52,7 @@ export async function POST(req: Request) {
 
   const { subject, html, text } = mine ?? renderEmail(persona!, brief!, getStory, siteUrl(), { time: timeLabel(nowIn(body.tz || 'Asia/Kolkata')) });
   try {
-    await sendMail(to, mine ? subject : `${subject} (sample reader: ${persona!.name.split(' ')[0]})`, html, text);
+    await sendMail(to, mine ? subject : `${subject} (sample reader: ${persona!.name.split(' ')[0]})`, html, text, mine?.unsub);
     sent.set(to, (sent.get(to) ?? 0) + 1);
     total += 1;
     return NextResponse.json({ ok: true });
