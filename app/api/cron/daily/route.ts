@@ -77,7 +77,7 @@ export async function GET(req: Request) {
       const emailOn = (p as { email_opt_in?: boolean | null }).email_opt_in !== false; // off only after Unsubscribe
       if (email && emailOn && mailConfigured()) {
         const m = renderEmail(persona, rowAsBrief(row, day), getStory, base, { seen, link, openUrl: `${base}/me?day=${day}`, time: timeLabel(p.delivery_time), unsubUrl: unsubUrl(base, p.user_id) });
-        await sendMail(email, m.subject, m.html, m.text);
+        await sendMail(email, m.subject, m.html, m.text, unsubUrl(base, p.user_id));
         report.emails += 1;
       }
       const to = normalisePhone(p.whatsapp_number ?? '');
