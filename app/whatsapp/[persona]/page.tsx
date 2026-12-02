@@ -36,7 +36,7 @@ export default async function WhatsAppPage({ params, searchParams }: { params: P
               <p className="small">WhatsApp caps a business-initiated template at 1,024 characters, so each story gets one line here and the full summary stays on the web. If a brief ever runs long, the lowest-ranked story is dropped, never cut mid-line.</p>
             </div>
             <div className="card stack" style={{ gap: 8 }}>
-              <p className="small"><span className="mock">Mocked:</span> sending. The real version goes through the WhatsApp Cloud API with an approved template, only to users who opted in.</p>
+              <p className="small"><span className="ok">Real:</span> sending. Each morning the message goes out through the WhatsApp Cloud API with an approved template, only to readers who opted in.</p>
               <p className="small"><span className="ok">Real:</span> the message text is built from today’s brief, and every link opens the real story page.</p>
             </div>
             <div className="row">
