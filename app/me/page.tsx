@@ -13,7 +13,7 @@ export const dynamic = 'force-dynamic';
 
 const BUDGETS = [2, 5, 10] as const;
 
-export default async function MyBrief({ searchParams }: { searchParams: Promise<{ day?: string; budget?: string; repicked?: string; fresh?: string }> }) {
+export default async function MyBrief({ searchParams }: { searchParams: Promise<{ day?: string; budget?: string; repicked?: string; fresh?: string; emailon?: string }> }) {
   if (!supabaseConfigured()) redirect('/login');
   const me = await loadProfile();
   if (!me) redirect('/login');
@@ -37,6 +37,8 @@ export default async function MyBrief({ searchParams }: { searchParams: Promise<
       <main className="wrap stack" style={{ paddingTop: 18 }}>
         <SampleBanner />
         {sp.fresh && <div className="note"><span className="ic" aria-hidden="true">✓</span><p><b>Your brief is ready.</b> Précis AI picked these from today’s checked stories using the profile you just confirmed. Tap Useful or Not for me, and Friday’s brief will learn from it.</p></div>}
+        {(profile as { email_opt_in?: boolean | null }).email_opt_in === false && <div className="note" style={{ alignItems: 'center' }}><span className="ic" aria-hidden="true">✉</span><p style={{ flex: 1 }}><b>Your daily email is off.</b> You can still read your brief here.</p><form method="post" action="/api/email-on"><button type="submit" className="btn">Turn email back on</button></form></div>}
+        {sp.emailon && <div className="note"><span className="ic" aria-hidden="true">✓</span><p><b>Email is back on.</b> Your next brief arrives at {timeLabel(profile.delivery_time)}.</p></div>}
         <div className="stack" style={{ gap: 6 }}>
           <p className="small muted">{formatDay(day)} · {timeLabel(profile.delivery_time)} {gmtLabel(profile.timezone || 'Asia/Kolkata')} · {profile.designation}, {profile.company_name ? `${profile.company_name}, ` : ''}{profile.company_type}</p>
           <div className="spread" style={{ alignItems: 'flex-end', gap: 12, flexWrap: 'wrap' }}>
