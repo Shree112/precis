@@ -13,8 +13,8 @@ const rows: [string, string, string][] = [
   ['Your own brief', 'Real', 'The Editor agent picks your stories from the same checked pool, day by day, with incremental updates against your own earlier brief.'],
   ['Learning from Useful / Not for me', 'Real', 'Taps shift topic weights for briefs built afterwards, and the Editor is told what you liked and skipped.'],
   ['Forward on WhatsApp', 'Real', 'Opens WhatsApp with the text ready (wa.me link). Shown as a Phase 2 preview, matching the roadmap.'],
-  ['7:00 WhatsApp message', 'Mocked', 'The exact text is built and checked against the 1,024-character template limit; sending through the WhatsApp Cloud API is not wired up.'],
-  ['7:00 email', 'Real', 'The email shown is the real HTML; “Send to my inbox” sends it through Gmail. The scheduled 7:00 send is not switched on.'],
+  ['7:00 WhatsApp message', 'Real', 'Sent every morning through the WhatsApp Cloud API with an approved Meta template, to readers who opted in and gave a number. The text is checked against the 1,024-character template limit.'],
+  ['7:00 email', 'Real', 'The email shown is the real HTML; “Send to my inbox” sends it through Gmail. A scheduled job sends each reader’s brief every morning at the time they chose.'],
 
   ['Ads, paid plans, Slack/Teams', 'Mocked', 'Not built; Phase 2 on the roadmap.'],
 ];
