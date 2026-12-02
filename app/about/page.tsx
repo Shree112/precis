@@ -7,7 +7,7 @@ const rows: [string, string, string][] = [
   ['Summaries, trust labels, “What changed”', 'Real', 'Written by the same agent pipeline the deck describes (Triage → Storyline → Writer → Critic → Editor), run once on the replay days.'],
   ['Six picks per reader, why-you lines', 'Real', 'Editor agent ranks the day’s stories for Meera and James separately.'],
   ['Story page, sources, Read original', 'Real', 'Every summary line links to the sources it came from; Read original opens the publisher’s page.'],
-  ['Ask Précis AI / Catch me up', 'Real (Phase 2 preview)', 'Live model call (Gemini free tier, Groq fallback), answering only from the story’s sources.'],
+  ['Ask Précis AI / Catch me up', 'Real (Phase 2 preview)', 'An agent with retrieval (RAG): it turns your question into searches, retrieves from every story and source in the replay plus this story’s earlier storyline, and answers with [n] citations. Gemini free tier, Groq fallback.'],
   ['Sign-in and saved profile', 'Real', 'Supabase Auth and Postgres with row-level security: each reader sees only their own profile, briefs and taps.'],
   ['AI-assisted onboarding', 'Real', 'An agent drafts sectors, watchlist, news types and reading time from designation + company type; you can try it before signing up.'],
   ['Your own brief', 'Real', 'The Editor agent picks your stories from the same checked pool, day by day, with incremental updates against your own earlier brief.'],
